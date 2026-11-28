@@ -1,0 +1,29 @@
+DOC-F1 superseded-hash verification. Confirms the record's claim that every
+superseded original is preserved byte-for-byte under
+proof/UI-D11/superseded/ with matching sha256 sidecars, and that all 11
+superseded hashes match the pre-change wave base 8d263a5 (wave/ui-f head
+before UI-D11 landed). All commands 2026-11-28, quoted verbatim.
+
+== A. Sidecars verify the preserved files byte-for-byte (11/11) ==
+
+$ cd workstreams/modeler/ui/proof/UI-D11/superseded
+$ ls *.sha256 | wc -l
+11
+
+for s in *.sha256; do sha256sum -c "$s"; done
+(11 files, all: OK)
+
+== B. Every superseded hash matches the pre-change wave base 8d263a5 ==
+
+The superseded files lived at their original proof paths in 8d263a5:
+  UI-D2/ui-d2-flat.png, UI-D2/ui-d2-shaded.png, UI-D2/ui-d2-smooth.png,
+  UI-D2/ui-d2-transparent-50.png, UI-D7/ui-d7-{Front,Left,Right,Top,Bottom,Iso}-gpu-400x300.png,
+  ui-a2/frame.png (the launch frame).
+
+For each superseded file, the 8d263a5 blob at the original path was sha256'd
+and compared to the sidecar. Result:
+
+== matched 11/11 superseded hashes against 8d263a5 ==
+
+This independently re-confirms the orchestrator's 11-of-11 hash claim for the
+pre-change wave base 8d263a5.

@@ -1,0 +1,56 @@
+DOC-F1 landing-fact verification. Every value written into the wave-ui-f
+record below was produced by one of these commands on 2026-11-28, quoted
+verbatim. Repo: isolith, branch doc/wave-f-record cut from main 1edbf63.
+
+== 1. PR number and merge commit (expect PR #43, merge 1edbf63, checkpoint af13b2b) ==
+
+$ git log -1 --format='%h %p %s' github/main
+1edbf63 a68505d af13b2b Merge pull request #43 from isolith-project/checkpoint/wave-ui-f-eaedab0
+
+$ git log -1 --format='%h %p %s' af13b2b
+af13b2b a68505d 92601fd checkpoint(wave-ui-f): drafting lane - cards UI-F1..UI-F4 and UI-D11
+
+checkpoint af13b2b parents = a68505d (main) + 92601fd (wave/ui-f head). Matches card.
+
+== 2. Annotated tag wave-ui-f dereferences to the checkpoint ==
+
+$ git ls-remote github refs/tags/wave-ui-f
+63a831456292002b1a4f4120378318724ea67cb9	refs/tags/wave-ui-f
+
+$ git ls-remote github refs/tags/wave-ui-f^{}
+af13b2b6dafa2c901cb562157ab9542aa6ec8d69	refs/tags/wave-ui-f^{}
+
+$ git cat-file -t 63a831456292002b1a4f4120378318724ea67cb9
+tag
+
+$ git cat-file -p 63a831456292002b1a4f4120378318724ea67cb9
+object af13b2b6dafa2c901cb562157ab9542aa6ec8d69
+type commit
+tag wave-ui-f
+tagger Don Allen <don@redonealpha.com> 1795895156 -0800
+
+Tag object 63a83145... is an annotated tag whose object is the checkpoint
+af13b2b6dafa2c901cb562157ab9542aa6ec8d69. Matches card ("wave-ui-f -> af13b2b").
+
+== 3. Gitea mirror matches github main and the same tag object ==
+
+$ git ls-remote gitea refs/heads/main refs/tags/wave-ui-f
+1edbf639acdbadb357bce23a84e5ab3db8ed7816	refs/heads/main
+63a831456292002b1a4f4120378318724ea67cb9	refs/tags/wave-ui-f
+
+github main: 1edbf639acdbadb357bce23a84e5ab3db8ed7816 == gitea main.
+GitHub tag object 63a83145... == Gitea tag object 63a83145.... Matches card.
+
+== 4. github/wave/ui-g equals github main ==
+
+$ git ls-remote github refs/heads/wave/ui-g
+1edbf639acdbadb357bce23a84e5ab3db8ed7816	refs/heads/wave/ui-g
+
+wave/ui-g == github main == 1edbf63. Matches card.
+
+== Values written into the record (full -> short form used) ==
+
+PR: #43
+MAIN: 1edbf639acdbadb357bce23a84e5ab3db8ed7816 (short 1edbf63)
+CHECKPOINT: af13b2b6dafa2c901cb562157ab9542aa6ec8d69 (short af13b2b)
+TAG: 63a831456292002b1a4f4120378318724ea67cb9 (short 63a8314)
