@@ -38,10 +38,10 @@ depth-sort branch) IS an ancestor of the wave head (audit
   tree is byte-identical to the wave tree; `git diff --stat` HEAD vs
   `github/wave/ui-f` is empty. The six-leg gate therefore measures the same
   tree as the checkpoint merged head.
-- Landing: PR #<PR> merged as `<MAIN>` (`github/main`), annotated tag
-  `wave-ui-f` (`<TAG>`) -> checkpoint `<CHECKPOINT>`, Gitea mirror
-  fast-forwarded to `<MAIN>` with the tag, and `github/wave/ui-g` created at
-  `<MAIN>`. Transcripts `proof/UI-F5/transcripts/landing/`.
+- Landing: PR #43 merged as `1edbf63` (`github/main`), annotated tag
+  `wave-ui-f` (`63a8314`) -> checkpoint `af13b2b`, Gitea mirror
+  fast-forwarded to `1edbf63` with the tag, and `github/wave/ui-g` created at
+  `1edbf63`. Transcripts `proof/UI-F5/transcripts/landing/`.
 - The UI-F5 record (this file, the README row, `proof/UI-F5/`) is folded into
   the single checkpoint commit and re-committed onto the wave branch, per the
   wave-close convention.
@@ -77,6 +77,49 @@ genuinely proves the whole capability:
 
 The register JSON and markdown were updated together and `scope_register_check`
 stays green.
+
+## Renderer contract change in this wave (UI-D11)
+
+UI-D11 (t_bba02e33, reverse-Z depth replacing the CPU painter sort, ADR
+Option B) merged mid-wave onto `wave/ui-f` at `4e5c347` and is part of this
+checkpoint, so the renderer contract wave F ships is the depth-correct one.
+The record must say so: eleven committed GPU goldens and the launch frame
+moved on purpose, and a reader of this file alone would otherwise read the
+moved goldens as unexplained drift.
+
+What changed (`proof/UI-D11/PROOF.md`): a reverse-Z D32Float depth attachment;
+an opaque pass drawn first with depth test on and depth write on; the
+transparent set drawn after with depth test on and depth write off,
+entity-sorted back to front; and an id pass sharing the same depth semantics
+so the topmost id equals the topmost colour fragment. The CPU painter sort no
+longer determines which surface wins on the GPU path (it still exists on the
+full rebuild path and is harmless there).
+
+Why (`proof/UI-D11/stage1/numbers.txt` and the PROOF.md tables): the painter
+was measured painting the wrong surface on 18003 of 55192 compared pixels
+(32.62 percent) on interpenetrating walls and on 8189 of 35443 (23.10 percent)
+on a concave L crossing a wall, against an independent f64 camera-ray oracle,
+with a 384 of 39845 (0.96 percent) disjoint-box control validating the oracle.
+After the change the same scenes resolve at 0.17 percent worst pose and
+0.00 percent (regression gate, `proof/UI-D11/PROOF.md`). Performance is
+context, not the justification: UI-D10 already met the 16.6 ms budget at p95
+6.366 ms, and the depth pipeline measured p95 6.491841 ms after
+(`proof/UI-D5/perf.json`).
+
+The regolden, 11 frames moved, each with its pixel-diff count in
+`proof/UI-D11/PROOF.md`: UI-D2 `flat`, `shaded`, `smooth` and `transparent-50`;
+UI-D7 `Front`, `Left`, `Right`, `Top`, `Bottom` and `Iso`; and the ui-a2
+launch frame. UI-D2 `edges` and UI-D7 `Back` and `all-culled` re-rendered
+byte-identical. Every superseded original is preserved byte-for-byte under
+`proof/UI-D11/superseded/` with sha256 sidecars, and the 11 of 11 superseded
+hashes were confirmed against the pre-change wave base `8d263a5` (re-derived
+independently for this card in
+`proof/DOC-F1/transcripts/02-superseded-verify.txt`).
+
+Scope note: the UI-F1 to UI-F4 card screenshots inside those cards were
+captured before the change, so the four wave-F screenshots recorded in this
+file are the first frames from the depth-correct pipeline. The older card
+images are the pre-fix evidence and are intentionally kept.
 
 ## Screenshots (acceptance)
 
