@@ -1,0 +1,9 @@
+alice first check out        : 200 alice
+bob second check out status  : 409
+bob refusal (quoted)         : lock already held by alice (expires 1795912041983ms)
+check in assigned revision   : 2
+reopen latest status         : 200
+reopen bytes sha256          : 0d6540823379db24712638c8ba7a63a06f7832a4adf760cdf16bdf80b9495afe
+written  bytes sha256        : 0d6540823379db24712638c8ba7a63a06f7832a4adf760cdf16bdf80b9495afe
+bytes match what was written : True
+reopen names bracket-mk3     : True

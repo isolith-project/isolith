@@ -53,6 +53,15 @@ oep-analysis = { path = "../oep-analysis" }
 # fixture) - no second layout engine. Path crate, already a workspace member
 # and already in the licensing tally; no new third-party dependency.
 oep-drafting = { path = "../oep-drafting" }
+# UI-G1 UI-VAULT (ORCHESTRATOR ADDENDUM 2026-11-27): the vault panel is an HTTP
+# client of the PDM service and drives it through `PdmClient` plus `PdmAdapter`,
+# so oep-app takes a path dependency on oep-pdm (the crate that already owns
+# both). PdmClient is a std-only HTTP/1.1 client speaking the P8 REST API v1
+# contract - no reqwest/ureq/hyper is added anywhere. Path crate, already a
+# workspace member and already in the licensing tally (AGPL-3.0 per the
+# boundary map; the PDM integration is the P8 server lane, see
+# docs/licensing-boundary.md); no new third-party dependency enters Cargo.lock.
+oep-pdm = { path = "../oep-pdm" }
 
 [features]
 default = []
