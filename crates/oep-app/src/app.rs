@@ -264,6 +264,17 @@ impl App {
     }
 }
 
+impl Drop for App {
+    /// UI-G1 UI-VAULT: tearing the app root down also tears down the spawned
+    /// local `oep-pdm` child (the local vault). This covers every exit path,
+    /// including the kittest harness-drop that never reaches `on_exit`, and is
+    /// a cheap no-op when no local service was started. Redundant with the
+    /// `on_exit` stop below by design: at most one child can be registered.
+    fn drop(&mut self) {
+        panels::vault::stop_local_service();
+    }
+}
+
 impl eframe::App for App {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         if self.smoke && !self.closing {
@@ -291,6 +302,12 @@ impl eframe::App for App {
         // already calls; it draws nothing until that card fills it.
         panels::doc::show(ui.ctx(), self);
 
+        // UI-G1 UI-VAULT: the PDM vault panel (browse / open / check out /
+        // check in and the connection model). Self-contained overlay + the
+        // status-bar readout, drawn after the doc layer exactly like the
+        // palette. Wiring only: the panel owns all its state.
+        panels::vault::show(ui.ctx(), self);
+
         // The one input table (UI-B1 UI-INPUT-ROUTER) runs LAST so every
         // panel-owned key wins first this frame (palette Ctrl+K, doc panel
         // Escape + Ctrl+O/S/R, viewport drags); only key presses no panel
@@ -316,5 +333,9 @@ impl eframe::App for App {
                 self.persist_layout();
             }
         }
+        // UI-G1 UI-VAULT: a real window close stops the spawned local `oep-pdm`
+        // (the local vault is this host's child process; it is torn down on
+        // exit and reopened on next launch from the same persist dir).
+        panels::vault::stop_local_service();
     }
 }

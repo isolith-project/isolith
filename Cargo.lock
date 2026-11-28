@@ -2945,6 +2945,7 @@ dependencies = [
  "oep-drafting",
  "oep-geo",
  "oep-import",
+ "oep-pdm",
  "oep-shell",
  "oep-sketch",
  "oep-ui-theme",

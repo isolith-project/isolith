@@ -1,0 +1,8 @@
+# UI-G1 full gate on the card tree (ui/g1-vault)
+# head: 1edbf639acdbadb357bce23a84e5ab3db8ed7816
+# branch: ui/g1-vault
+# rustc: rustc 1.98.1 (48a229cea 2026-09-01), cargo: cargo 1.98.1 (797e8a9bc 2026-08-05)
+# date: 2026-11-28T15:37:47-08:00
+
+## clippy note
+The card's clippy leg is 'clippy all targets -D warnings --keep-going'. As a cargo flag, --keep-going MUST precede the '--' separator: `cargo clippy --workspace --all-targets --keep-going -- -D warnings`. Passing it after '--' routes it to clippy-driver, which is an unrecognized-option failure (documented in the first 02-clippy transcript overwrite). The green leg used the correct placement.
