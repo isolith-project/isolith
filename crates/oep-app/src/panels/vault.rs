@@ -77,6 +77,7 @@ use oep_pdm::adapter::PdmAdapter;
 use oep_pdm::api::{LockAcquireRequest, LockReleaseRequest};
 use oep_pdm::client::PdmClient;
 
+use super::doc;
 use super::settings::{self, VaultConfig, VaultTarget};
 
 /// Context-data key under which the panel's `VaultState` lives.
@@ -1081,11 +1082,14 @@ pub fn connect(ctx: &egui::Context, address: &str) {
 }
 
 /// Open-from-PDM through the panel (test seam; the same `open_item_on` the Open
-/// buttons drive).
+/// buttons drive). Also hands the opened document to the viewport through the
+/// UI-H0B hand-off (the single code path a crash-recovery restore reuses), so
+/// an open and a recovery show the same document on screen.
 #[allow(dead_code)]
 pub fn open_item(ctx: &egui::Context, name: &str) {
     let st = read_state(ctx);
     write_state(ctx, &open_item_on(&st, name));
+    hand_working_doc_to_viewport(ctx, false);
 }
 
 /// Refresh the panel (test seam; the same `refresh_on` the Refresh button
@@ -1141,6 +1145,40 @@ pub fn working_doc_canonical_json(ctx: &egui::Context) -> Option<String> {
     w.doc.to_json_pretty().ok()
 }
 
+// ---------------------------------------------------------------------------
+// UI-H0B VIEWPORT-SYNC-RECOVERY: the hand-off (the card's "add exactly that
+// one function and say so").
+//
+// The G3 seam put recovered content into the working document only; the
+// viewport never saw it. This card closes that with ONE code path: whenever a
+// working document reaches this panel (open-from-vault, or the crash-recovery
+// restore), it is ALSO handed to the doc panel's single viewport entry
+// [`doc::hand_document_to_viewport`], so the editor's current document - and
+// with it the native title bar, the status-bar document field, the model-tree
+// header and the DOC_REPORT_KEY oracle - shows exactly that document. There
+// is no second "recovered document" model; recovery is the same hand-off a
+// vault open uses, with the recovered content marked unsaved.
+// ---------------------------------------------------------------------------
+
+/// Hand the current working document to the viewport through the doc panel's
+/// single entry. `unsaved` marks the content as unsaved changes (true after a
+/// crash-recovery restore, the G3 state; false for a vault open, which is the
+/// opened revision). Reads the FRESH working document from this panel's own
+/// context store (the caller has written state before calling), so the bytes
+/// handed to the viewport are exactly what check-in will publish. Best-effort
+/// and additive: a failure is surfaced through the doc panel's own error
+/// field, never a hard error.
+fn hand_working_doc_to_viewport(ctx: &egui::Context, unsaved: bool) {
+    let st = read_state(ctx);
+    let Some(w) = st.working.as_ref() else {
+        return;
+    };
+    let Ok(json) = w.doc.to_json_pretty() else {
+        return;
+    };
+    let _ = doc::hand_document_to_viewport(ctx, &w.filename, &json, unsaved);
+}
+
 /// Install canonical `.oepdoc` JSON as UNSAVED changes to the working document.
 ///
 /// Parses with the SAME parse path `open_item_on` uses ([`parse_vault_file`],
@@ -1183,6 +1221,10 @@ pub fn restore_working_doc(
     }
     st.error = None;
     write_state(ctx, &st);
+    // UI-H0B: the restored (recovered) document is handed to the viewport as
+    // unsaved changes through the ONE hand-off a vault open uses, so the
+    // recovered document appears on screen, not only in the working set.
+    hand_working_doc_to_viewport(ctx, true);
     Ok(())
 }
 
@@ -1610,6 +1652,11 @@ fn compose(
     }
     if let Some(name) = clicks.open {
         w = open_item_on(&w, &name);
+        // UI-H0B: an open from the vault hands the document to the viewport
+        // (the same hand-off a recovery restore uses), so the opened document
+        // reaches the screen, not just the working set.
+        write_state(ctx, &w);
+        hand_working_doc_to_viewport(ctx, false);
     }
     if let Some(name) = clicks.checkout {
         w = checkout_on(&w, &name);

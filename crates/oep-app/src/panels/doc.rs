@@ -390,3 +390,46 @@ pub fn show(ctx: &egui::Context, app: &mut App) {
         }
     }
 }
+
+// ---------------------------------------------------------------------------
+// UI-H0B VIEWPORT-SYNC-RECOVERY: the ONE hand-off entry the viewport needs.
+//
+// The crash-recovery gap (G3 Limits) was that recovered content landed only in
+// the VAULT working document; the user was asked to check in a document they
+// could not see. This single function closes it: it makes a canonical document
+// the EDITOR'S current document exactly as if the user had opened that vault
+// item - the doc panel adopts it as its live model, so the native title bar,
+// the status-bar document field and the model-tree header all name it, and the
+// DOC_REPORT_KEY oracle publishes its file name and content hash (the doc
+// panel's report, the sanctioned viewport observable). The recovered content
+// is marked UNSAVED (saved_hash = None, dirty star on), the same
+// unsaved-changes state G3 established.
+//
+// This is the single code path: open-from-vault (`vault::open_item`) and the
+// recovery offer both route through `vault`'s hand-off into this one entry, so
+// the viewport never renders a separate "recovered document" model.
+#[allow(dead_code)]
+pub fn hand_document_to_viewport(
+    ctx: &egui::Context,
+    file_name: &str,
+    canonical_json: &str,
+    unsaved: bool,
+) -> Result<(), String> {
+    let document = oep_import::Document::from_json_pretty(canonical_json)
+        .map_err(|e| format!("oepdoc parse failed: {e}"))?;
+    let hash = doc_io::document_hash(&document);
+    let mut state = read_state(ctx);
+    state.file_name = file_name.to_string();
+    state.document = Some(document);
+    state.current_hash = hash;
+    state.saved_hash = if unsaved { None } else { Some(hash) };
+    state.recent_open = false;
+    state.last_error = None;
+    let title = format!("{} - {}", config::APP_NAME, state.display_name());
+    if title != state.last_title {
+        ctx.send_viewport_cmd(egui::ViewportCommand::Title(title.clone()));
+        state.last_title = title;
+    }
+    write_state(ctx, &state);
+    Ok(())
+}
