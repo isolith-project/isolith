@@ -308,6 +308,11 @@ impl eframe::App for App {
         // palette. Wiring only: the panel owns all its state.
         panels::vault::show(ui.ctx(), self);
 
+        // UI-G2 UI-HISTORY-PANEL: the revision history + restore panel, drawn
+        // beside the vault overlay over the same connection. Wiring only: the
+        // panel reads the vault report oracle and owns all its state.
+        panels::history::show(ui.ctx(), self);
+
         // The one input table (UI-B1 UI-INPUT-ROUTER) runs LAST so every
         // panel-owned key wins first this frame (palette Ctrl+K, doc panel
         // Escape + Ctrl+O/S/R, viewport drags); only key presses no panel

@@ -42,6 +42,12 @@ pub mod sheet;
 // child process lives in this module's slot.
 pub mod vault;
 
+// UI-G2 UI-HISTORY-PANEL: the revision history + restore panel, rendered
+// beside the vault overlay from app.rs (same connection, same adapter, same
+// vault). Reads the vault panel's report oracle every frame; this module never
+// edits vault.rs.
+pub mod history;
+
 // The settings surface (UI-E6): `src/settings.rs`, reached by the panels as
 // `panels::settings`. Registered in this module so no sibling file (app.rs,
 // main.rs) has to change to host the settings surface.
