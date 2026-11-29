@@ -1,0 +1,4 @@
+# leg 2: cargo clippy --workspace --all-targets --keep-going -- -D warnings
+    Checking oep-app v0.1.0 (/home/r1a/isolith-main/.worktrees/ui-h0a/crates/oep-app)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.27s
+LEG2_CLIPPY_RC=0

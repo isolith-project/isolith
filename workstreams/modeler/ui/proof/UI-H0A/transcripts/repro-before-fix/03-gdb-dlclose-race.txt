@@ -1,0 +1,675 @@
+warning: Missing auto-load script at offset 0 in section .debug_gdb_scripts
+of file /home/r1a/isolith-main/.worktrees/ui-h0a/target/debug/deps/layout-2b8cb71f27caa7ec.
+Use `info auto-load python-scripts [REGEXP]' to list them.
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.ubuntu.com>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/aarch64-linux-gnu/libthread_db.so.1".
+
+running 184 tests
+[New Thread 0xfffff7ceefe0 (LWP 1227428)]
+[Thread 0xfffff7ceefe0 (LWP 1227428) exited]
+[New Thread 0xfffff7adefe0 (LWP 1227429)]
+[New Thread 0xfffff78cefe0 (LWP 1227430)]
+[New Thread 0xfffff76befe0 (LWP 1227431)]
+[Thread 0xfffff78cefe0 (LWP 1227430) exited]
+[Thread 0xfffff7adefe0 (LWP 1227429) exited]
+[New Thread 0xfffff74aefe0 (LWP 1227432)]
+[Thread 0xfffff76befe0 (LWP 1227431) exited]
+[New Thread 0xfffff729efe0 (LWP 1227433)]
+[Thread 0xfffff74aefe0 (LWP 1227432) exited]
+[Thread 0xfffff729efe0 (LWP 1227433) exited]
+[New Thread 0xfffff708efe0 (LWP 1227434)]
+[New Thread 0xfffff6e7efe0 (LWP 1227435)]
+[Thread 0xfffff708efe0 (LWP 1227434) exited]
+[Thread 0xfffff6e7efe0 (LWP 1227435) exited]
+[New Thread 0xfffff6c6efe0 (LWP 1227436)]
+[New Thread 0xfffff6a5efe0 (LWP 1227437)]
+[New Thread 0xfffff684efe0 (LWP 1227438)]
+[Thread 0xfffff6c6efe0 (LWP 1227436) exited]
+[New Thread 0xfffff663efe0 (LWP 1227439)]
+[New Thread 0xfffff542dfe0 (LWP 1227440)]
+[Thread 0xfffff542dfe0 (LWP 1227440) exited]
+[New Thread 0xfffff521dfe0 (LWP 1227441)]
+[New Thread 0xfffff500dfe0 (LWP 1227442)]
+[Thread 0xfffff521dfe0 (LWP 1227441) exited]
+[Thread 0xfffff500dfe0 (LWP 1227442) exited]
+[Thread 0xfffff663efe0 (LWP 1227439) exited]
+[Thread 0xfffff6a5efe0 (LWP 1227437) exited]
+[New Thread 0xfffff4dfdfe0 (LWP 1227443)]
+[New Thread 0xfffff4bedfe0 (LWP 1227444)]
+[Thread 0xfffff4dfdfe0 (LWP 1227443) exited]
+[Thread 0xfffff4bedfe0 (LWP 1227444) exited]
+[New Thread 0xfffff49ddfe0 (LWP 1227445)]
+[Thread 0xfffff49ddfe0 (LWP 1227445) exited]
+[New Thread 0xfffff47cdfe0 (LWP 1227446)]
+[Thread 0xfffff47cdfe0 (LWP 1227446) exited]
+[New Thread 0xfffff45bdfe0 (LWP 1227447)]
+test app::autosave::tests::envelope_refuses_corrupt_json ... [okThread 0xfffff45bdfe0 (LWP 1227447)
+ exited]
+[New Thread 0xfffff7ceefe0 (LWP 1227448)]
+test app::autosave::tests::envelope_refuses_unknown_format ... ok
+[New Thread 0xfffff7adefe0 (LWP 1227449)]
+[test app::autosave::tests::envelope_refuses_unknown_version ... Thread 0xfffff7ceefe0 (LWP 1227448)ok exited]
+
+[Thread 0xfffff7adefe0 (LWP 1227449) exited]
+[New Thread 0xfffff78cefe0 (LWP 1227450)]
+test app::autosave::tests::envelope_round_trips_through_json ... ok
+[Thread 0xfffff78cefe0 (LWP 1227450) exited]
+[New Thread 0xfffff76befe0 (LWP 1227451)]
+test app::autosave::tests::envelope_with_escapes_round_trips ... ok
+[Thread 0xfffff76befe0 (LWP 1227451) exited]
+[New Thread 0xfffff74aefe0 (LWP 1227452)]
+test app::autosave::tests::fnv_matches_the_engine_scheme ... ok
+[Thread 0xfffff74aefe0 (LWP 1227452) exited]
+[New Thread 0xfffff729efe0 (LWP 1227453)]
+test app::autosave::tests::format_utc_matches_reference_vectors ... ok
+[Thread 0xfffff729efe0 (LWP 1227453) exited]
+[New Thread 0xfffff708efe0 (LWP 1227454)]
+test app::autosave::tests::interval_override_clamps_to_minimum ... ok
+[Thread 0xfffff708efe0 (LWP 1227454) exited]
+[New Thread 0xfffff6e7efe0 (LWP 1227455)]
+test app::autosave::tests::load_missing_recovery_yields_none ... ok
+[Thread 0xfffff6e7efe0 (LWP 1227455) exited]
+[New Thread 0xfffff6c6efe0 (LWP 1227456)]
+test app::panels::assy_tree::doc_io::history::tests::boundary_undo_at_bottom_and_redo_at_top_are_noops ... ok
+[Thread 0xfffff6c6efe0 (LWP 1227456) exited]
+[New Thread 0xfffff542dfe0 (LWP 1227457)]
+test app::panels::assy_tree::doc_io::history::tests::bounded_capacity_drops_the_oldest ... ok
+[New Thread 0xfffff521dfe0 (LWP 1227458)]
+[test app::autosave::tests::load_refuses_hash_mismatch ... Thread 0xfffff542dfe0 (LWP 1227457)ok exited]
+
+[Thread 0xfffff521dfe0 (LWP 1227458) exited]
+[New Thread 0xfffff6a5efe0 (LWP 1227459)]
+test app::autosave::tests::write_and_load_full_round_trip ... ok
+[Thread 0xfffff6a5efe0 (LWP 1227459) exited]
+[New Thread 0xfffff663efe0 (LWP 1227460)]
+test app::panels::assy_tree::doc_io::history::tests::different_drag_id_opens_a_fresh_entry ... ok
+[Thread 0xfffff663efe0 (LWP 1227460) exited]
+[New Thread 0xfffff500dfe0 (LWP 1227461)]
+test app::panels::assy_tree::doc_io::history::tests::discrete_commands_never_coalesce ... ok
+[New Thread 0xfffff4dfdfe0 (LWP 1227462)]
+test app::panels::assy_tree::doc_io::history::tests::fifty_same_drag_commands_coalesce_into_one_entry ... ok
+[Thread 0xfffff4dfdfe0 (LWP 1227462) exited]
+[New Thread 0xfffff4bedfe0 (LWP 1227463)]
+test app::panels::assy_tree::doc_io::history::tests::new_edit_after_undo_truncates_the_redo_branch ... ok
+[New Thread 0xfffff49ddfe0 (LWP 1227464)]
+test app::panels::assy_tree::doc_io::history::tests::same_drag_id_after_end_drag_starts_a_new_entry ... ok
+[Thread 0xfffff4bedfe0 (LWP 1227463) exited]
+[Thread 0xfffff49ddfe0 (LWP 1227464) exited]
+[New Thread 0xfffff47cdfe0 (LWP 1227465)]
+test app::panels::assy_tree::doc_io::history::tests::undo_and_redo_return_the_exact_hashes ... ok
+[New Thread 0xfffff45bdfe0 (LWP 1227466)]
+test app::panels::contrast_test::every_region_frame_carries_stroke_and_fill_distinct_from_window_surface ... ok
+[New Thread 0xfffff7ceefe0 (LWP 1227467)]
+test app::panels::doc::doc_io::history::tests::boundary_undo_at_bottom_and_redo_at_top_are_noops ... ok
+[Thread 0xfffff47cdfe0 (LWP 1227465) exited]
+[New Thread 0xfffff7adefe0 (LWP 1227468)]
+test app::panels::doc::doc_io::history::tests::bounded_capacity_drops_the_oldest ... ok
+[Thread 0xfffff500dfe0 (LWP 1227461) exited]
+[New Thread 0xfffff78cefe0 (LWP 1227469)]
+test app::panels::doc::doc_io::history::tests::different_drag_id_opens_a_fresh_entry ... ok
+[Thread 0xfffff78cefe0 (LWP 1227469) exited]
+[New Thread 0xfffff76befe0 (LWP 1227470)]
+test app::panels::doc::doc_io::history::tests::discrete_commands_never_coalesce ... ok
+[New Thread 0xfffff74aefe0 (LWP 1227471)]
+test app::panels::doc::doc_io::history::tests::fifty_same_drag_commands_coalesce_into_one_entry ... ok
+[Thread 0xfffff74aefe0 (LWP 1227471) exited]
+[New Thread 0xfffff729efe0 (LWP 1227472)]
+test app::panels::doc::doc_io::history::tests::new_edit_after_undo_truncates_the_redo_branch ... ok
+[New Thread 0xfffff708efe0 (LWP 1227473)]
+test app::panels::doc::doc_io::history::tests::same_drag_id_after_end_drag_starts_a_new_entry ... ok
+[Thread 0xfffff729efe0 (LWP 1227472) exited]
+[Thread 0xfffff708efe0 (LWP 1227473) exited]
+[New Thread 0xfffff6e7efe0 (LWP 1227474)]
+test app::panels::doc::doc_io::history::tests::undo_and_redo_return_the_exact_hashes ... ok
+[Thread 0xfffff6e7efe0 (LWP 1227474) exited]
+[New Thread 0xfffff6c6efe0 (LWP 1227475)]
+test app::panels::nav_cube::tests::camera_quaternion_matches_target_orientation_to_1e9 ... ok
+[Thread 0xfffff6c6efe0 (LWP 1227475) exited]
+[New Thread 0xfffff542dfe0 (LWP 1227476)]
+test app::panels::nav_cube::tests::cube_rect_is_clear_of_shading_card ... ok
+[Thread 0xfffff542dfe0 (LWP 1227476) exited]
+[New Thread 0xfffff521dfe0 (LWP 1227477)]
+test app::panels::nav_cube::tests::current_face_at_four_isometric_corners ... ok
+[New Thread 0xfffff6a5efe0 (LWP 1227478)]
+test app::panels::nav_cube::tests::current_face_matches_literal_standard_views ... ok
+[New Thread 0xfffff663efe0 (LWP 1227479)]
+test app::panels::nav_cube::tests::edge_and_corner_directions_are_analytic ... ok
+[Thread 0xfffff6a5efe0 (LWP 1227478) exited]
+[Thread 0xfffff663efe0 (LWP 1227479) exited]
+[New Thread 0xfffff4dfdfe0 (LWP 1227480)]
+test app::panels::nav_cube::tests::edge_and_corner_tables_are_geometrically_sound ... ok
+[Thread 0xfffff4dfdfe0 (LWP 1227480) exited]
+[New Thread 0xfffff4bedfe0 (LWP 1227481)]
+test app::panels::nav_cube::tests::projection_is_flush_and_centred ... ok
+[Thread 0xfffff4bedfe0 (LWP 1227481) exited]
+[New Thread 0xfffff49ddfe0 (LWP 1227482)]
+test app::panels::nav_cube::tests::resolve_picks_each_target_at_its_own_point ... ok
+[Thread 0xfffff49ddfe0 (LWP 1227482) exited]
+[New Thread 0xfffff47cdfe0 (LWP 1227483)]
+test app::panels::nav_cube::tests::each_target_resolves_at_its_own_pose ... ok
+[Thread 0xfffff47cdfe0 (LWP 1227483) exited]
+[New Thread 0xfffff500dfe0 (LWP 1227484)]
+test app::panels::properties::dimensions::tests::measure_last_line_from_the_sketch_oracle ... ok
+[Thread 0xfffff500dfe0 (LWP 1227484) exited]
+[New Thread 0xfffff78cefe0 (LWP 1227485)]
+test app::panels::properties::dimensions::tests::place_with_no_line_is_an_honest_noop ... ok
+[Thread 0xfffff78cefe0 (LWP 1227485) exited]
+[New Thread 0xfffff74aefe0 (LWP 1227486)]
+test app::panels::properties::dimensions::tests::resolve_arithmetic_precedence_and_parentheses ... ok
+[New Thread 0xfffff729efe0 (LWP 1227487)]
+test app::panels::properties::dimensions::tests::resolve_bare_name_through_the_variable_table ... ok
+[Thread 0xfffff74aefe0 (LWP 1227486) exited]
+[Thread 0xfffff76befe0 (LWP 1227470) exited]
+[Thread 0xfffff729efe0 (LWP 1227487) exited]
+[New Thread 0xfffff708efe0 (LWP 1227488)]
+test app::panels::properties::dimensions::tests::resolve_malformed_expressions_are_named ... ok
+[Thread 0xfffff708efe0 (LWP 1227488) exited]
+[New Thread 0xfffff6e7efe0 (LWP 1227489)]
+test app::panels::properties::dimensions::tests::resolve_unknown_variable_is_named ... ok
+[Thread 0xfffff6e7efe0 (LWP 1227489) exited]
+[New Thread 0xfffff6c6efe0 (LWP 1227490)]
+test app::panels::properties::dimensions::tests::resolve_width_times_factor ... ok
+[Thread 0xfffff6c6efe0 (LWP 1227490) exited]
+[New Thread 0xfffff542dfe0 (LWP 1227491)]
+test app::panels::properties::doc_io::history::tests::boundary_undo_at_bottom_and_redo_at_top_are_noops ... ok
+[Thread 0xfffff542dfe0 (LWP 1227491) exited]
+[New Thread 0xfffff6a5efe0 (LWP 1227492)]
+test app::panels::properties::doc_io::history::tests::bounded_capacity_drops_the_oldest ... ok
+[Thread 0xfffff6a5efe0 (LWP 1227492) exited]
+[New Thread 0xfffff663efe0 (LWP 1227493)]
+test app::panels::properties::doc_io::history::tests::different_drag_id_opens_a_fresh_entry ... ok
+[Thread 0xfffff521dfe0 (LWP 1227477) exited]
+[Thread 0xfffff663efe0 (LWP 1227493) exited]
+[New Thread 0xfffff4dfdfe0 (LWP 1227494)]
+test app::panels::properties::doc_io::history::tests::discrete_commands_never_coalesce ... ok
+[New Thread 0xfffff4bedfe0 (LWP 1227495)]
+test app::panels::properties::doc_io::history::tests::fifty_same_drag_commands_coalesce_into_one_entry ... ok
+[New Thread 0xfffff49ddfe0 (LWP 1227496)]
+test app::panels::properties::doc_io::history::tests::new_edit_after_undo_truncates_the_redo_branch ... ok
+[Thread 0xfffff49ddfe0 (LWP 1227496) exited]
+[New Thread 0xfffff47cdfe0 (LWP 1227497)]
+test app::panels::properties::doc_io::history::tests::same_drag_id_after_end_drag_starts_a_new_entry ... ok
+[Thread 0xfffff47cdfe0 (LWP 1227497) exited]
+[New Thread 0xfffff500dfe0 (LWP 1227498)]
+test app::panels::properties::doc_io::history::tests::undo_and_redo_return_the_exact_hashes ... ok
+[Thread 0xfffff500dfe0 (LWP 1227498) exited]
+[Thread 0xfffff7ceefe0 (LWP 1227467) exited]
+[New Thread 0xfffff78cefe0 (LWP 1227499)]
+test app::panels::properties::feature_preview::history::tests::boundary_undo_at_bottom_and_redo_at_top_are_noops ... ok
+[New Thread 0xfffff74aefe0 (LWP 1227500)]
+[Thread 0xfffff78cefe0 (LWP 1227499) exited]
+test app::panels::properties::dimensions::tests::place_sets_width_and_drives_the_document_volume ... ok
+[New Thread 0xfffff76befe0 (LWP 1227501)]
+[Thread 0xfffff74aefe0 (LWP 1227500) exited]
+test app::panels::properties::feature_preview::history::tests::bounded_capacity_drops_the_oldest ... [okThread 0xfffff7adefe0 (LWP 1227468)
+ exited]
+[New Thread 0xfffff729efe0 (LWP 1227502)]
+test app::panels::properties::feature_preview::history::tests::different_drag_id_opens_a_fresh_entry ... ok
+[New Thread 0xfffff708efe0 (LWP 1227503)]
+test app::panels::properties::feature_preview::history::tests::discrete_commands_never_coalesce ... ok
+[Thread 0xfffff76befe0 (LWP 1227501) exited]
+[New Thread 0xfffff6e7efe0 (LWP 1227504)]
+test app::panels::properties::feature_preview::history::tests::fifty_same_drag_commands_coalesce_into_one_entry ... ok[
+Thread 0xfffff729efe0 (LWP 1227502) exited]
+[Thread 0xfffff6e7efe0 (LWP 1227504) exited]
+[Thread 0xfffff4dfdfe0 (LWP 1227494) exited]
+[New Thread 0xfffff6c6efe0 (LWP 1227505)]
+test app::panels::properties::feature_preview::history::tests::new_edit_after_undo_truncates_the_redo_branch ... ok
+[New Thread 0xfffff542dfe0 (LWP 1227506)]
+test app::panels::properties::feature_preview::history::tests::same_drag_id_after_end_drag_starts_a_new_entry ... ok
+[Thread 0xfffff6c6efe0 (LWP 1227505) exited]
+[New Thread 0xfffff6a5efe0 (LWP 1227507)]
+test app::panels::properties::dimensions::tests::unknown_variable_error_names_the_variable ... ok
+[Thread 0xfffff542dfe0 (LWP 1227506) exited]
+[Thread 0xfffff4bedfe0 (LWP 1227495) exited]
+[New Thread 0xfffff521dfe0 (LWP 1227508)]
+test app::panels::properties::feature_preview::history::tests::undo_and_redo_return_the_exact_hashes ... ok
+[New Thread 0xfffff663efe0 (LWP 1227509)]
+test app::panels::properties::feature_preview::tests::feature_tokens_are_registry_validated ... ok
+[New Thread 0xfffff49ddfe0 (LWP 1227510)]
+test app::panels::properties::feature_preview::tests::geometry_parses_a_closed_loop ... ok
+[Thread 0xfffff49ddfe0 (LWP 1227510) exited]
+[New Thread 0xfffff47cdfe0 (LWP 1227511)]
+test app::panels::properties::dimensions::tests::edit_width_times_factor_moves_the_volume ... ok
+[Thread 0xfffff47cdfe0 (LWP 1227511) exited]
+[New Thread 0xfffff7ceefe0 (LWP 1227512)]
+test app::panels::properties::feature_preview::tests::open_chain_is_not_a_closed_loop ... ok
+[Thread 0xfffff7ceefe0 (LWP 1227512) exited]
+[Thread 0xfffff45bdfe0 (LWP 1227466) exited]
+[New Thread 0xfffff500dfe0 (LWP 1227513)]
+test app::panels::settings::tests::help_text_explains_flag_and_conservative_default ... ok
+[Thread 0xfffff500dfe0 (LWP 1227513) exited]
+[New Thread 0xfffff78cefe0 (LWP 1227514)]
+test app::panels::properties::dimensions::tests::invalid_expression_refused_and_leaves_everything_untouched ... ok
+[Thread 0xfffff78cefe0 (LWP 1227514) exited]
+[New Thread 0xfffff7adefe0 (LWP 1227515)]
+test app::panels::settings::tests::nav_cube_click_to_align_defaults_off ... ok
+[Thread 0xfffff7adefe0 (LWP 1227515) exited]
+[New Thread 0xfffff74aefe0 (LWP 1227516)]
+test app::panels::settings::tests::settings_round_trip_through_context_store ... ok
+[Thread 0xfffff74aefe0 (LWP 1227516) exited]
+[New Thread 0xfffff76befe0 (LWP 1227517)]
+test app::panels::settings::tests::vault_config_missing_or_malformed_falls_back_to_none ... ok
+[Thread 0xfffff6a5efe0 (LWP 1227507) exited]
+[Thread 0xfffff76befe0 (LWP 1227517) exited]
+[New Thread 0xfffff729efe0 (LWP 1227518)]
+test app::panels::sheet::annotate::tests::annotation_json_is_deterministic ... ok
+[Thread 0xfffff729efe0 (LWP 1227518) exited]
+[New Thread 0xfffff6e7efe0 (LWP 1227519)]
+test app::panels::properties::feature_preview::tests::closed_loop_clone_extrudes_and_reports_volume ... ok
+[New Thread 0xfffff4dfdfe0 (LWP 1227520)]
+test app::panels::sheet::annotate::tests::fnv_matches_the_waves_hash_constant ... ok
+[Thread 0xfffff708efe0 (LWP 1227503) exited]
+[New Thread 0xfffff6c6efe0 (LWP 1227521)]
+test app::panels::properties::feature_preview::tests::closed_loop_clone_revolves ... ok
+[New Thread 0xfffff4bedfe0 (LWP 1227522)]
+test app::panels::sheet::annotate::tests::leader_and_note_json_round_trip_byte_identical ... ok
+[New Thread 0xfffff542dfe0 (LWP 1227523)]
+test app::panels::sheet::doc_io::history::tests::boundary_undo_at_bottom_and_redo_at_top_are_noops ... ok
+[New Thread 0xfffff49ddfe0 (LWP 1227524)]
+test app::panels::sheet::doc_io::history::tests::bounded_capacity_drops_the_oldest ... ok
+[New Thread 0xfffff47cdfe0 (LWP 1227525)]
+test app::panels::sheet::doc_io::history::tests::different_drag_id_opens_a_fresh_entry ... ok
+[Thread 0xfffff49ddfe0 (LWP 1227524) exited]
+[Thread 0xfffff47cdfe0 (LWP 1227525) exited]
+[New Thread 0xfffff7ceefe0 (LWP 1227526)]
+test app::panels::properties::dimensions::tests::driven_volume_is_5_times_width_squared ... ok
+[Thread 0xfffff7ceefe0 (LWP 1227526) exited]
+[Thread 0xfffff663efe0 (LWP 1227509) exited]
+[New Thread 0xfffff45bdfe0 (LWP 1227527)]
+test app::panels::sheet::doc_io::history::tests::discrete_commands_never_coalesce ... ok
+[Thread 0xfffff6e7efe0 (LWP 1227519) exited]
+[Thread 0xfffff4bedfe0 (LWP 1227522) exited]
+[New Thread 0xfffff500dfe0 (LWP 1227528)]
+test app::panels::sheet::doc_io::history::tests::fifty_same_drag_commands_coalesce_into_one_entry ... ok
+[New Thread 0xfffff78cefe0 (LWP 1227529)]
+test app::panels::sheet::doc_io::history::tests::new_edit_after_undo_truncates_the_redo_branch ... ok
+[Thread 0xfffff521dfe0 (LWP 1227508) exited]
+[New Thread 0xfffff7adefe0 (LWP 1227530)]
+test app::panels::sheet::doc_io::history::tests::same_drag_id_after_end_drag_starts_a_new_entry ... ok
+[Thread 0xfffff4dfdfe0 (LWP 1227520) exited]
+[Thread 0xfffff542dfe0 (LWP 1227523) exited]
+[New Thread 0xfffff74aefe0 (LWP 1227531)]
+test app::panels::sheet::annotate::tests::place_dimension_writes_a_width_record_to_the_sheet ... ok
+[Thread 0xfffff74aefe0 (LWP 1227531) exited]
+[Thread 0xfffff6c6efe0 (LWP 1227521) exited]
+[New Thread 0xfffff6a5efe0 (LWP 1227532)]
+test app::panels::sheet::doc_io::history::tests::undo_and_redo_return_the_exact_hashes ... ok
+[Thread 0xfffff6a5efe0 (LWP 1227532) exited]
+[New Thread 0xfffff76befe0 (LWP 1227533)]
+test app::panels::sheet::drawing_export::tests::empty_document_renders_no_sheet_honestly ... ok
+[Thread 0xfffff76befe0 (LWP 1227533) exited]
+[Thread 0xfffff500dfe0 (LWP 1227528) exited]
+[New Thread 0xfffff729efe0 (LWP 1227534)]
+test app::panels::settings::tests::vault_config_round_trips_through_text_and_file ... ok
+[Thread 0xfffff729efe0 (LWP 1227534) exited]
+[New Thread 0xfffff708efe0 (LWP 1227535)]
+test app::panels::sheet::tests::legal_placement_matches_layout_seam ... ok
+[Thread 0xfffff708efe0 (LWP 1227535) exited]
+[New Thread 0xfffff49ddfe0 (LWP 1227536)]
+test app::panels::sheet::tests::scale_mapping_round_trips ... ok
+[Thread 0xfffff7adefe0 (LWP 1227530) exited]
+[Thread 0xfffff49ddfe0 (LWP 1227536) exited]
+[New Thread 0xfffff47cdfe0 (LWP 1227537)]
+test app::panels::sheet::tests::third_angle_forbids_first_angle_top_placement ... [okThread 0xfffff45bdfe0 (LWP 1227527)
+ exited]
+[Thread 0xfffff47cdfe0 (LWP 1227537) exited]
+[New Thread 0xfffff7ceefe0 (LWP 1227538)]
+test app::panels::sheet::annotate::tests::title_block_is_bound_to_the_document_part_name_property ... ok
+[Thread 0xfffff7ceefe0 (LWP 1227538) exited]
+[New Thread 0xfffff663efe0 (LWP 1227539)]
+test app::panels::sheet::drawing_export::tests::export_writes_and_reports_or_fails_named_without_partial_file ... ok
+[Thread 0xfffff78cefe0 (LWP 1227529) exited]
+[New Thread 0xfffff6e7efe0 (LWP 1227540)]
+test app::panels::sheet::drawing_export::tests::writers_serialize_the_same_element_count_as_the_preview ... ok
+[Thread 0xfffff663efe0 (LWP 1227539) exited]
+[Thread 0xfffff6e7efe0 (LWP 1227540) exited]
+[New Thread 0xfffff4bedfe0 (LWP 1227541)]
+test app::panels::sheet::annotate::tests::re_driven_dimension_numbers_agree_at_multiple_widths ... ok
+[Thread 0xfffff4bedfe0 (LWP 1227541) exited]
+[New Thread 0xfffff521dfe0 (LWP 1227542)]
+test app::panels::sheet::drawing_export::tests::panel_render_matches_the_committed_fixture ... ok
+[New Thread 0xfffff4dfdfe0 (LWP 1227543)]
+test app::panels::sheet::tests::bracket_fixture_round_trips_through_canonical_bytes ... ok
+[Thread 0xfffff521dfe0 (LWP 1227542) exited]
+[Thread 0xfffff4dfdfe0 (LWP 1227543) exited]
+[New Thread 0xfffff542dfe0 (LWP 1227544)]
+test app::panels::sheet::drawing_export::tests::rederived_graph_replays_to_the_fixture_mesh ... ok
+[New Thread 0xfffff6c6efe0 (LWP 1227545)]
+[Thread 0xfffff542dfe0 (LWP 1227544) exited]
+test app::panels::tree::doc_io::history::tests::boundary_undo_at_bottom_and_redo_at_top_are_noops ... ok
+[Thread 0xfffff6c6efe0 (LWP 1227545) exited]
+[New Thread 0xfffff74aefe0 (LWP 1227546)]
+test app::panels::tree::doc_io::history::tests::bounded_capacity_drops_the_oldest ... ok
+[Thread 0xfffff74aefe0 (LWP 1227546) exited]
+[New Thread 0xfffff6a5efe0 (LWP 1227547)]
+test app::panels::tree::doc_io::history::tests::different_drag_id_opens_a_fresh_entry ... ok
+[New Thread 0xfffff76befe0 (LWP 1227548)]
+[Thread 0xfffff6a5efe0 (LWP 1227547) exited]
+test app::panels::sheet::views::tests::detail_extents_match_analytic_at_requested_scale ... ok
+[New Thread 0xfffff500dfe0 (LWP 1227549)]
+test app::panels::tree::doc_io::history::tests::discrete_commands_never_coalesce ... ok
+[New Thread 0xfffff729efe0 (LWP 1227550)]
+test app::panels::tree::doc_io::history::tests::fifty_same_drag_commands_coalesce_into_one_entry ... ok
+[Thread 0xfffff729efe0 (LWP 1227550) exited]
+[New Thread 0xfffff708efe0 (LWP 1227551)]
+test app::panels::sheet::views::tests::section_hatch_is_nonzero_and_matches_analytic ... ok
+[Thread 0xfffff708efe0 (LWP 1227551) exited]
+[New Thread 0xfffff7adefe0 (LWP 1227552)]
+test app::panels::tree::doc_io::history::tests::new_edit_after_undo_truncates_the_redo_branch ... ok
+[New Thread 0xfffff49ddfe0 (LWP 1227553)]
+test app::panels::sheet::views::tests::base_drag_moves_projected_by_exact_delta ... ok
+[Thread 0xfffff7adefe0 (LWP 1227552) exited]
+[New Thread 0xfffff45bdfe0 (LWP 1227554)]
+test app::panels::tree::doc_io::history::tests::same_drag_id_after_end_drag_starts_a_new_entry ... [okThread 0xfffff49ddfe0 (LWP 1227553)
+ exited]
+[Thread 0xfffff45bdfe0 (LWP 1227554) exited]
+[New Thread 0xfffff47cdfe0 (LWP 1227555)]
+test app::panels::tree::doc_io::history::tests::undo_and_redo_return_the_exact_hashes ... ok
+[New Thread 0xfffff7ceefe0 (LWP 1227556)]
+test app::panels::sheet::views::tests::projected_top_offset_is_x_aligned_from_layout_seam ... ok
+[Thread 0xfffff47cdfe0 (LWP 1227555) exited]
+[Thread 0xfffff7ceefe0 (LWP 1227556) exited]
+[New Thread 0xfffff78cefe0 (LWP 1227557)]
+test app::panels::vault::port_tests::local_port_override_pins_or_falls_back ... ok
+[New Thread 0xfffff663efe0 (LWP 1227558)]
+test app::panels::viewport::features::history::tests::boundary_undo_at_bottom_and_redo_at_top_are_noops ... ok
+[Thread 0xfffff663efe0 (LWP 1227558) exited]
+[New Thread 0xfffff6e7efe0 (LWP 1227559)]
+test app::panels::viewport::features::history::tests::bounded_capacity_drops_the_oldest ... ok
+[New Thread 0xfffff4bedfe0 (LWP 1227560)]
+test app::panels::viewport::features::history::tests::different_drag_id_opens_a_fresh_entry ... ok
+[Thread 0xfffff6e7efe0 (LWP 1227559) exited]
+[New Thread 0xfffff521dfe0 (LWP 1227561)]
+test app::panels::viewport::features::history::tests::discrete_commands_never_coalesce ... ok
+[New Thread 0xfffff4dfdfe0 (LWP 1227562)]
+test app::panels::viewport::features::history::tests::fifty_same_drag_commands_coalesce_into_one_entry ... ok[
+Thread 0xfffff76befe0 (LWP 1227548) exited]
+[Thread 0xfffff500dfe0 (LWP 1227549) exited]
+[New Thread 0xfffff542dfe0 (LWP 1227563)]
+[Thread 0xfffff4bedfe0 (LWP 1227560) exited]
+[Thread 0xfffff542dfe0 (LWP 1227563) exited]
+test app::panels::viewport::features::history::tests::new_edit_after_undo_truncates_the_redo_branch ... ok
+[Thread 0xfffff78cefe0 (LWP 1227557) exited]
+[New Thread 0xfffff6c6efe0 (LWP 1227564)]
+test app::panels::viewport::features::history::tests::same_drag_id_after_end_drag_starts_a_new_entry ... [okThread 0xfffff4dfdfe0 (LWP 1227562)
+ exited]
+[New Thread 0xfffff74aefe0 (LWP 1227565)]
+test app::panels::viewport::features::history::tests::undo_and_redo_return_the_exact_hashes ... ok
+[New Thread 0xfffff6a5efe0 (LWP 1227566)]
+test app::panels::viewport::features::tests::feature_tokens_are_registry_validated ... ok
+[Thread 0xfffff6c6efe0 (LWP 1227564) exited]
+[New Thread 0xfffff729efe0 (LWP 1227567)]
+test app::panels::viewport::features::tests::geometry_parses_a_closed_loop ... ok
+[New Thread 0xfffff708efe0 (LWP 1227568)]
+test app::panels::viewport::features::tests::open_chain_is_not_a_closed_loop ... ok
+[Thread 0xfffff708efe0 (LWP 1227568) exited]
+[Thread 0xfffff729efe0 (LWP 1227567) exited]
+[New Thread 0xfffff7adefe0 (LWP 1227569)]
+test app::panels::viewport::nav::tests::committed_section_numbers_match_literals ... ok
+[Thread 0xfffff7adefe0 (LWP 1227569) exited]
+[New Thread 0xfffff49ddfe0 (LWP 1227570)]
+test app::panels::viewport::pick_gpu::tests::min_box_constant_is_positive ... ok
+[Thread 0xfffff49ddfe0 (LWP 1227570) exited]
+[New Thread 0xfffff45bdfe0 (LWP 1227571)]
+test app::panels::viewport::pick_gpu::tests::scene_of_defaults_to_the_demo_scene ... ok
+[Thread 0xfffff45bdfe0 (LWP 1227571) exited]
+[New Thread 0xfffff47cdfe0 (LWP 1227572)]
+test app::panels::viewport::pick_gpu::tests::scene_override_key_is_respected ... ok
+[Thread 0xfffff47cdfe0 (LWP 1227572) exited]
+[New Thread 0xfffff7ceefe0 (LWP 1227573)]
+test app::panels::viewport::sketch::constraints::tests::apply_with_no_target_is_an_honest_noop ... ok
+[Thread 0xfffff7ceefe0 (LWP 1227573) exited]
+[New Thread 0xfffff663efe0 (LWP 1227574)]
+test app::panels::viewport::sketch::constraints::tests::coincident_cost_matches_the_solver ... ok
+[Thread 0xfffff663efe0 (LWP 1227574) exited]
+[New Thread 0xfffff6e7efe0 (LWP 1227575)]
+test app::panels::viewport::features::tests::closed_loop_clone_extrudes_and_reports_volume ... ok
+[Thread 0xfffff6e7efe0 (LWP 1227575) exited]
+[New Thread 0xfffff76befe0 (LWP 1227576)]
+test app::panels::viewport::features::tests::closed_loop_clone_revolves ... ok
+[Thread 0xfffff76befe0 (LWP 1227576) exited]
+[New Thread 0xfffff500dfe0 (LWP 1227577)]
+test app::panels::viewport::sketch::constraints::tests::dof_matches_the_solver_on_the_tool_path ... ok
+[Thread 0xfffff500dfe0 (LWP 1227577) exited]
+[New Thread 0xfffff4bedfe0 (LWP 1227578)]
+test app::panels::viewport::sketch::constraints::tests::kinds_are_stable_and_describe_their_targets ... ok
+[New Thread 0xfffff542dfe0 (LWP 1227579)]
+test app::panels::viewport::sketch::constraints::tests::apply_and_remove_drive_the_whole_tool_path ... ok
+[Thread 0xfffff4bedfe0 (LWP 1227578) exited]
+[Thread 0xfffff542dfe0 (LWP 1227579) exited]
+[New Thread 0xfffff78cefe0 (LWP 1227581)]
+test app::panels::viewport::sketch::constraints::tests::inconsistent_set_is_a_named_conflict_not_a_partial_solve ... ok
+[Thread 0xfffff74aefe0 (LWP 1227565) exited]
+[New Thread 0xfffff4dfdfe0 (LWP 1227582)]
+test app::panels::viewport::sketch::constraints::tests::length_dim_expression_round_trips_through_the_seam ... ok
+[Thread 0xfffff78cefe0 (LWP 1227581) exited]
+[Thread 0xfffff4dfdfe0 (LWP 1227582) exited]
+[New Thread 0xfffff6c6efe0 (LWP 1227583)]
+test app::panels::viewport::sketch::constraints::tests::targets_resolve_the_last_committed_entities ... ok
+[New Thread 0xfffff729efe0 (LWP 1227584)]
+test app::panels::viewport::sketch::constraints::tests::unknown_target_is_a_named_error ... ok
+[Thread 0xfffff6c6efe0 (LWP 1227583) exited]
+[New Thread 0xfffff708efe0 (LWP 1227585)]
+test app::panels::viewport::sketch::history::tests::boundary_undo_at_bottom_and_redo_at_top_are_noops ... ok
+[Thread 0xfffff729efe0 (LWP 1227584) exited]
+[Thread 0xfffff708efe0 (LWP 1227585) exited]
+[New Thread 0xfffff7adefe0 (LWP 1227586)]
+test app::panels::viewport::sketch::history::tests::bounded_capacity_drops_the_oldest ... ok
+[New Thread 0xfffff49ddfe0 (LWP 1227587)]
+test app::panels::viewport::sketch::history::tests::different_drag_id_opens_a_fresh_entry ... ok
+[Thread 0xfffff7adefe0 (LWP 1227586) exited]
+[New Thread 0xfffff45bdfe0 (LWP 1227588)]
+test app::panels::viewport::sketch::history::tests::discrete_commands_never_coalesce ... ok
+[Thread 0xfffff49ddfe0 (LWP 1227587) exited]
+[Thread 0xfffff45bdfe0 (LWP 1227588) exited]
+[Thread 0xfffff6a5efe0 (LWP 1227566) exited]
+[New Thread 0xfffff47cdfe0 (LWP 1227589)]
+test app::panels::viewport::sketch::history::tests::fifty_same_drag_commands_coalesce_into_one_entry ... ok
+[New Thread 0xfffff7ceefe0 (LWP 1227590)]
+test app::panels::viewport::sketch::history::tests::new_edit_after_undo_truncates_the_redo_branch ... ok
+[Thread 0xfffff47cdfe0 (LWP 1227589) exited]
+[Thread 0xfffff7ceefe0 (LWP 1227590) exited]
+[New Thread 0xfffff663efe0 (LWP 1227591)]
+test app::panels::viewport::sketch::history::tests::same_drag_id_after_end_drag_starts_a_new_entry ... ok
+[Thread 0xfffff663efe0 (LWP 1227591) exited]
+[New Thread 0xfffff6e7efe0 (LWP 1227592)]
+test app::panels::viewport::sketch::history::tests::undo_and_redo_return_the_exact_hashes ... ok
+[Thread 0xfffff521dfe0 (LWP 1227561) exited]
+[New Thread 0xfffff76befe0 (LWP 1227593)]
+test app::panels::viewport::sketch::snap::tests::closest_point_on_a_segment_is_clamped ... ok
+[Thread 0xfffff6e7efe0 (LWP 1227592) exited]
+[New Thread 0xfffff500dfe0 (LWP 1227594)]
+test app::panels::viewport::sketch::snap::tests::every_kind_has_a_distinct_id_and_label ... ok
+[Thread 0xfffff76befe0 (LWP 1227593) exited]
+[New Thread 0xfffff4bedfe0 (LWP 1227595)]
+test app::panels::viewport::sketch::snap::tests::priority_order_is_explicit_and_ranked ... ok
+[Thread 0xfffff500dfe0 (LWP 1227594) exited]
+[New Thread 0xfffff542dfe0 (LWP 1227596)]
+test app::panels::viewport::sketch::constraints::tests::redundant_constraint_reports_over_constrained_named_state ... ok
+[Thread 0xfffff4bedfe0 (LWP 1227595) exited]
+[New Thread 0xfffff74aefe0 (LWP 1227597)]
+[Thread 0xfffff542dfe0 (LWP 1227596) exited]
+test app::panels::viewport::sketch::snap::tests::segment_crossings_are_found_exactly ... ok
+[Thread 0xfffff74aefe0 (LWP 1227597) exited]
+[New Thread 0xfffff78cefe0 (LWP 1227598)]
+test app::panels::viewport::sketch::snap::tests::toggle_token_is_a_sk_family_command_token ... ok
+[Thread 0xfffff78cefe0 (LWP 1227598) exited]
+[New Thread 0xfffff4dfdfe0 (LWP 1227599)]
+test app::panels::viewport::sketch::tests::every_plane_has_consistent_axes ... ok
+[Thread 0xfffff4dfdfe0 (LWP 1227599) exited]
+[New Thread 0xfffff6c6efe0 (LWP 1227600)]
+test app::panels::viewport::sketch::tests::nearest_and_most_frontal_plane_wins ... ok
+[Thread 0xfffff6c6efe0 (LWP 1227600) exited]
+[New Thread 0xfffff729efe0 (LWP 1227601)]
+test app::panels::viewport::sketch::tests::orientation_looks_along_the_normal ... ok
+[Thread 0xfffff729efe0 (LWP 1227601) exited]
+[New Thread 0xfffff708efe0 (LWP 1227602)]
+test app::panels::viewport::sketch::tests::plane_uv_round_trips_a_world_point_on_the_plane ... ok
+[New Thread 0xfffff7adefe0 (LWP 1227603)]
+test app::panels::viewport::sketch::tests::report_keeps_uib3_fields_and_carries_doc_counts ... ok
+[Thread 0xfffff708efe0 (LWP 1227602) exited]
+[New Thread 0xfffff49ddfe0 (LWP 1227604)]
+test app::panels::viewport::sketch::constraints::tests::removing_restores_the_prior_dof ... ok
+[Thread 0xfffff7adefe0 (LWP 1227603) exited]
+[New Thread 0xfffff6a5efe0 (LWP 1227605)]
+test app::panels::viewport::sketch::tests::vertical_normal_never_degenerates ... [okThread 0xfffff49ddfe0 (LWP 1227604)
+ exited]
+[New Thread 0xfffff45bdfe0 (LWP 1227606)]
+test app::panels::viewport::sketch::tools::tests::adding_geometry_changes_the_document_hash ... ok
+[New Thread 0xfffff47cdfe0 (LWP 1227607)]
+test app::panels::viewport::sketch::tools::tests::circle_tool_commits_centre_and_radius ... ok
+[New Thread 0xfffff7ceefe0 (LWP 1227608)]
+[Thread 0xfffff6a5efe0 (LWP 1227605) exited]
+test app::panels::viewport::sketch::tools::tests::completion_counts_are_the_cards ... ok
+[New Thread 0xfffff663efe0 (LWP 1227609)]
+test app::panels::viewport::sketch::constraints::tests::driver_reports_over_constrained_and_remove_heals ... ok
+[New Thread 0xfffff521dfe0 (LWP 1227610)]
+test app::panels::viewport::sketch::tools::tests::emitted_command_tokens_are_registry_validated ... ok
+[New Thread 0xfffff6e7efe0 (LWP 1227611)]
+test app::panels::viewport::sketch::tools::tests::escape_cancels_one_step_then_the_second_leaves_the_tool ... ok
+[New Thread 0xfffff76befe0 (LWP 1227612)]
+test app::panels::viewport::sketch::tools::tests::every_tool_has_a_distinct_key_and_id ... ok
+test app::panels::viewport::sketch::tools::tests::four_clicks_build_a_closed_rectangle_and_reset ... ok
+test app::panels::viewport::sketch::tools::tests::line_tool_commits_two_points_and_one_line ... ok
+test app::panels::viewport::sketch::tools::tests::placing_a_vertex_rearms_the_one_cancel ... ok
+test app::panels::viewport::sketch::tools::tests::point_tool_commits_one_point ... ok
+test app::panels::viewport::sketch::tools::tests::polyline_defers_commit_until_finish ... ok
+test app::panels::viewport::sketch::tools::tests::polyline_single_vertex_finishes_as_a_point ... ok
+test app::panels::viewport::sketch::tools::tests::preview_is_tool_state_until_the_gesture_completes ... ok
+test app::panels::viewport::sketch::tools::tests::sketch_doc_assigns_ids_and_hashes_deterministically ... ok
+test config::tests::missing_or_malformed_config_falls_back_safely ... ok
+test config::tests::regions_partition_window_without_overlap_at_acceptance_sizes ... ok
+test config::tests::shell_layout_round_trips_same_sizes ... ok
+test theme::guard::the_guard_tools_themselves_detect_literals ... ok
+[Thread 0xfffff76befe0 (LWP 1227612) exited]
+test theme::guard::no_strong_text_outside_theme_rs ... ok
+[Thread 0xfffff6e7efe0 (LWP 1227611) exited]
+test theme::guard::no_raw_hex_or_direct_colour_construction_in_crates_oep_app_src ... ok
+[Thread 0xfffff521dfe0 (LWP 1227610) exited]
+test app::autosave::tests::size_bound_is_enforced_at_write ... [okThread 0xfffff684efe0 (LWP 1227438)
+ exited]
+[New Thread 0xffffdfffefe0 (LWP 1227635)]
+[New Thread 0xffffcbffefe0 (LWP 1227636)]
+[New Thread 0xffffcb7eefe0 (LWP 1227637)]
+[New Thread 0xffffc058efe0 (LWP 1227638)]
+[New Thread 0xffffba4aefe0 (LWP 1227639)]
+[New Thread 0xffffb9c9efe0 (LWP 1227640)]
+[New Thread 0xffffb948efe0 (LWP 1227659)]
+[New Thread 0xffffb8c7efe0 (LWP 1227660)]
+[New Thread 0xffffabb8efe0 (LWP 1227679)]
+[New Thread 0xffffaaf7efe0 (LWP 1227682)]
+[New Thread 0xffffaa76efe0 (LWP 1227683)]
+[New Thread 0xffffa9f5efe0 (LWP 1227684)]
+[New Thread 0xffffa974efe0 (LWP 1227686)]
+[New Thread 0xffffa8f3efe0 (LWP 1227691)]
+[New Thread 0xffff7fffefe0 (LWP 1227693)]
+[New Thread 0xffff7f7eefe0 (LWP 1227694)]
+[New Thread 0xffff7efdefe0 (LWP 1227697)]
+[New Thread 0xffff7decefe0 (LWP 1227700)]
+[New Thread 0xffff7d5befe0 (LWP 1227701)]
+[New Thread 0xffff7cdaefe0 (LWP 1227702)]
+[New Thread 0xffff53ffefe0 (LWP 1227703)]
+[New Thread 0xffff537eefe0 (LWP 1227736)]
+[New Thread 0xffff52edefe0 (LWP 1227737)]
+[New Thread 0xffff526cefe0 (LWP 1227738)]
+[New Thread 0xffff51cdefe0 (LWP 1227739)]
+[New Thread 0xffff5106afe0 (LWP 1227740)]
+[New Thread 0xffff2bffefe0 (LWP 1227741)]
+[New Thread 0xffff2b7eefe0 (LWP 1227742)]
+[New Thread 0xffff2afdefe0 (LWP 1227744)]
+[New Thread 0xffff2a5cefe0 (LWP 1227745)]
+[New Thread 0xffff29c3efe0 (LWP 1227746)]
+[New Thread 0xffff2942efe0 (LWP 1227747)]
+[New Thread 0xffff289befe0 (LWP 1227748)]
+[Thread 0xffffa974efe0 (LWP 1227686) exited]
+[Thread 0xffffa9f5efe0 (LWP 1227684) exited]
+[Thread 0xffffaaf7efe0 (LWP 1227682) exited]
+[Thread 0xffffaa76efe0 (LWP 1227683) exited]
+[Thread 0xffff7efdefe0 (LWP 1227697) exited]
+[Thread 0xffff7f7eefe0 (LWP 1227694) exited]
+[Thread 0xffffa8f3efe0 (LWP 1227691) exited]
+[Thread 0xffff7fffefe0 (LWP 1227693) exited]
+[Thread 0xffff2afdefe0 (LWP 1227744) exited]
+[Thread 0xffff2b7eefe0 (LWP 1227742) exited]
+[Thread 0xffff5106afe0 (LWP 1227740) exited]
+[Thread 0xffff2bffefe0 (LWP 1227741) exited]
+[Thread 0xffff53ffefe0 (LWP 1227703) exited]
+[Thread 0xffff7cdaefe0 (LWP 1227702) exited]
+[Thread 0xffff7decefe0 (LWP 1227700) exited]
+[Thread 0xffff7d5befe0 (LWP 1227701) exited]
+test regions_are_in_the_documented_spatial_positions ... [okThread 0xfffff663efe0 (LWP 1227609)
+ exited]
+[Thread 0xffffba4aefe0 (LWP 1227639) exited]
+[Thread 0xffffc058efe0 (LWP 1227638) exited]
+[Thread 0xffffcbffefe0 (LWP 1227636) exited]
+[Thread 0xffffcb7eefe0 (LWP 1227637) exited]
+[Thread 0xffffabb8efe0 (LWP 1227679) exited]
+[Thread 0xffffb8c7efe0 (LWP 1227660) exited]
+[Thread 0xffffb9c9efe0 (LWP 1227640) exited]
+[Thread 0xffffb948efe0 (LWP 1227659) exited]
+[Thread 0xffff51cdefe0 (LWP 1227739) exited]
+[Thread 0xffff526cefe0 (LWP 1227738) exited]
+[Thread 0xffff537eefe0 (LWP 1227736) exited]
+[Thread 0xffff52edefe0 (LWP 1227737) exited]
+[test persisted_layout_round_trips_and_app_restores_same_sizes ... Thread 0xfffff47cdfe0 (LWP 1227607)ok exited]
+
+[Thread 0xffff289befe0 (LWP 1227748) exited]
+[Thread 0xffff2942efe0 (LWP 1227747) exited]
+[Thread 0xffff2a5cefe0 (LWP 1227745) exited]
+[Thread 0xffff29c3efe0 (LWP 1227746) exited]
+[New Thread 0xffff29c3efe0 (LWP 1227816)]
+[New Thread 0xffff2a5cefe0 (LWP 1227817)]
+[New Thread 0xffff2942efe0 (LWP 1227818)]
+[New Thread 0xffff289befe0 (LWP 1227820)]
+
+Thread 181 "region_geometry" received signal SIGSEGV, Segmentation fault.
+[Switching to Thread 0xfffff7ceefe0 (LWP 1227608)]
+0x0000fffff41f46e8 in ?? () from /lib/aarch64-linux-gnu/libvulkan.so.1
+#0  0x0000fffff41f46e8 in ?? () from /lib/aarch64-linux-gnu/libvulkan.so.1
+#1  0x0000fffff41ec9e0 [PAC] in ?? () from /lib/aarch64-linux-gnu/libvulkan.so.1
+#2  0x0000fffff41e2dcc [PAC] in ?? () from /lib/aarch64-linux-gnu/libvulkan.so.1
+#3  0x0000aaaaabba0624 [PAC] in ash::extensions_generated::ext::debug_utils::Device::set_debug_utils_object_name (self=0xffffcd9d0348, name_info=0xfffff7ce0e50) at /home/r1a/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ash-0.38.0+1.3.281/src/extensions/ext/debug_utils.rs:15
+#4  0x0000aaaaabab1c1c in wgpu_hal::vulkan::DeviceShared::set_object_name<ash::vk::definitions::Buffer> (self=0xffffcd9d0320, object=..., name=...) at src/vulkan/device.rs:68
+#5  0x0000aaaaabac675c in wgpu_hal::vulkan::device::{impl#3}::create_buffer (self=0xffffcca7eee0, desc=0xfffff7ce1788) at src/vulkan/device.rs:1060
+#6  0x0000aaaaab8f62cc in wgpu_hal::dynamic::device::{impl#0}::create_buffer<wgpu_hal::vulkan::Device> (self=0xffffcca7eee0, desc=0xfffff7ce1788) at /home/r1a/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wgpu-hal-30.0.2/src/dynamic/device.rs:190
+#7  0x0000aaaaab93ce94 in wgpu_core::resource::StagingBuffer::new (device=0xfffff7ce3718, size=...) at src/resource.rs:1273
+#8  0x0000aaaaab85a878 in wgpu_core::device::resource::Device::init_default_external_texture_params_buffer (self=0xfffff7ce3718) at src/device/resource.rs:604
+#9  0x0000aaaaab857fe4 in wgpu_core::device::resource::Device::late_init_resources_with_queue (self=0xfffff7ce3718) at src/device/resource.rs:658
+#10 0x0000aaaaaba953fc in wgpu_core::instance::Adapter::create_device_and_queue_from_hal (self=0xfffff7ce4b98, hal_device=..., desc=0xfffff7ce4548, instance_flags=...) at src/instance.rs:883
+#11 0x0000aaaaaba94bf0 in wgpu_core::instance::Adapter::create_device_and_queue (self=0xfffff7ce4b98, desc=0xfffff7ce4f68, instance_flags=...) at src/instance.rs:953
+
+=== THREAD 179 fram?_ canot switch statically; use info threads ===
+  Id   Target Id                                             Frame 
+  1    Thread 0xfffff7ff1020 (LWP 1227404) "layout-2b8cb71f" syscall () at ../sysdeps/unix/sysv/linux/aarch64/syscall.S:38
+  179  Thread 0xfffff45bdfe0 (LWP 1227606) "five_regions_re" _dl_close_worker (map=<optimized out>, map@entry=0xffffe40b2d40, force=force@entry=false) at ./elf/dl-close.c:741
+* 181  Thread 0xfffff7ceefe0 (LWP 1227608) "region_geometry" 0x0000fffff41f46e8 in ?? () from /lib/aarch64-linux-gnu/libvulkan.so.1
+  186  Thread 0xffffdfffefe0 (LWP 1227635) "persisted_layou" 0x0000fffff7d71d4c in __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0xffffdfffe620, op=393, expected=0, futex_word=0xfffff04a0e78) at ./nptl/futex-internal.c:57
+  219  Thread 0xffff29c3efe0 (LWP 1227816) "[vkcf] Analysis" 0x0000fffff7d71d4c in __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0xffffcdaef868) at ./nptl/futex-internal.c:57
+  220  Thread 0xffff2a5cefe0 (LWP 1227817) "[vkrt] Analysis" 0x0000fffff7d71d4c in __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0xffff2a5ce690, op=393, expected=0, futex_word=0xffffcc08f068) at ./nptl/futex-internal.c:57
+  221  Thread 0xffff2942efe0 (LWP 1227818) "[vkps] Update"   0x0000fffff7d71d4c in __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0xffff2942e680, op=393, expected=0, futex_word=0xffffcc08f0d8) at ./nptl/futex-internal.c:57
+  222  Thread 0xffff289befe0 (LWP 1227820) "region_geometry" 0x0000fffff7d71d4c in __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0xffff289be650, op=393, expected=0, futex_word=0xffffcc06ada8) at ./nptl/futex-internal.c:57
+[Switching to thread 179 (Thread 0xfffff45bdfe0 (LWP 1227606))]
+#0  _dl_close_worker (map=<optimized out>, map@entry=0xffffe40b2d40, force=force@entry=false) at ./elf/dl-close.c:741
+warning: 741	./elf/dl-close.c: No such file or directory
+#0  _dl_close_worker (map=<optimized out>, map@entry=0xffffe40b2d40, force=force@entry=false) at ./elf/dl-close.c:741
+#1  0x0000fffff7fc0310 in _dl_close (_map=0xffffe40b2d40) at ./elf/dl-close.c:793
+#2  0x0000fffff7fbf33c in __GI__dl_catch_exception (exception=exception@entry=0xfffff45af788, operate=0xfffff7fc02d0 <_dl_close>, args=0xffffe40b2d40) at ./elf/dl-catch.c:237
+#3  0x0000fffff7fbf45c in _dl_catch_error (objname=objname@entry=0xfffff45af7b8, errstring=errstring@entry=0xfffff45af7c0, mallocedp=mallocedp@entry=0xfffff45af7b7, operate=<optimized out>, args=<optimized out>) at ./elf/dl-catch.c:256
+#4  0x0000fffff7d70ea4 in _dlerror_run (operate=<optimized out>, args=<optimized out>) at ./dlfcn/dlerror.c:138
+#5  0x0000fffff7d70bc0 in __dlclose (handle=<optimized out>) at ./dlfcn/dlclose.c:31
+#6  0x0000fffff4215748 in vkEnumeratePhysicalDevices () from /lib/aarch64-linux-gnu/libvulkan.so.1
+#7  0x0000aaaaabbf830c [PAC] in ash::instance::{impl#3}::enumerate_physical_devices::{closure#0} (count=0xfffff45afe24, data=0xffffe4709220) at /home/r1a/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ash-0.38.0+1.3.281/src/instance.rs:498
+#8  0x0000aaaaabb87f08 in ash::prelude::read_into_uninitialized_vector<u32, ash::vk::definitions::PhysicalDevice, ash::instance::{impl#3}::enumerate_physical_devices::{closure_env#0}> (f=...) at /home/r1a/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ash-0.38.0+1.3.281/src/prelude.rs:57
+#9  0x0000aaaaabbf9350 in ash::instance::Instance::enumerate_physical_devices (self=0xffffe408ab80) at /home/r1a/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ash-0.38.0+1.3.281/src/instance.rs:497
+#10 0x0000aaaaabad0d58 in wgpu_hal::vulkan::instance::{impl#4}::enumerate_adapters (self=0xffffe4024750, _surface_hint=...) at src/vulkan/instance.rs:946
+#11 0x0000aaaaab8f9850 in wgpu_hal::dynamic::instance::{impl#2}::enumerate_adapters<wgpu_hal::vulkan::Instance> (self=0xffffe4024750, surface_hint=...) at /home/r1a/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wgpu-hal-30.0.2/src/dynamic/instance.rs:61
+#12 0x0000aaaaaba8e988 in wgpu_core::instance::Instance::request_adapter (self=0xffffe55e6410, desc=0xfffff45b39e0, backends=...) at src/instance.rs:503
+#13 0x0000aaaaab997458 in wgpu_core::global::Global::request_adapter (self=0xffffe55e6410, desc=0xfffff45b4a38, backends=..., id_in=...) at src/instance.rs:1169
+#14 0x0000aaaaab799d50 in wgpu::backend::wgpu_core::{impl#9}::request_adapter (self=0xffffe402eb00, options=0xfffff45b4bf8) at src/backend/wgpu_core.rs:862
