@@ -32,7 +32,6 @@ mod config;
 #[allow(dead_code)]
 mod theme;
 
-
 #[path = "common/mod.rs"]
 #[allow(dead_code)]
 mod common;
@@ -365,8 +364,7 @@ fn id_buffer_pick_equals_analytic_ray_pick_for_20_sampled_points() {
     let cam = oep_viewer::Camera::framed(&bounds);
     let (w, h) = (800.0, 600.0);
 
-    let gpu = common::ctx()
-        .expect("a GPU adapter is required for the id-buffer acceptance");
+    let gpu = common::ctx().expect("a GPU adapter is required for the id-buffer acceptance");
     let pass = oep_viewer::gpu::idbuffer::IdPass::new(gpu, scene.clone(), cam, 800, 600)
         .expect("id pass resources created");
 

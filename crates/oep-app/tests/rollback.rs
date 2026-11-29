@@ -41,7 +41,6 @@ mod config;
 #[allow(dead_code)]
 mod theme;
 
-
 #[path = "common/mod.rs"]
 #[allow(dead_code)]
 mod common;
