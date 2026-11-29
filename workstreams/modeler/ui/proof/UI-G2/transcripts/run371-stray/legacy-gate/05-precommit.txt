@@ -1,0 +1,17 @@
+# bash scripts/gate/precommit-gate.sh (leg 5)
+# rc is the LAST line
+== quality gate: ui-g2 ==
+  [run]  pytest
+  [ok]   pytest (559 passed, 28 skipped, 2 warnings in 310.12s (0:05:10))
+  [run]  cargo test
+  [FAIL] cargo test
+running 172 tests
+....................................................................................... 87/172
+...................................................................................error: test failed, to rerun pass `-p oep-app --test layout`
+
+Caused by:
+  process didn't exit successfully: `/home/r1a/isolith-main/.worktrees/ui-g2/target/debug/deps/layout-2b8cb71f27caa7ec --quiet` (signal: 11, SIGSEGV: invalid memory reference)
+  [skip] no UI files staged
+  [skip] render mode not configured
+== gate FAIL ==
+LEG5_PRECOMMIT_RC=1
