@@ -1,0 +1,27 @@
+# python3 -m pytest tests/ -q (leg 4)
+........................................................................ [ 12%]
+.......s................................................................ [ 24%]
+sssssss....ssssss....................................................... [ 36%]
+...........................................................s............ [ 49%]
+.............................................................s.......... [ 61%]
+............................s......s..............................s..... [ 73%]
+..................................ssssssss.......s...................... [ 85%]
+........................................................................ [ 98%]
+...........                                                              [100%]
+=============================== warnings summary ===============================
+../../../.hermes/installs/5ebcb71aa13cac4c/environments/e070cf0ec47f49bb96b43959347e2981/venv/lib/python3.14/site-packages/anyio/pytest_plugin.py:14
+  /home/r1a/.hermes/installs/5ebcb71aa13cac4c/environments/e070cf0ec47f49bb96b43959347e2981/venv/lib/python3.14/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+tests/test_oep_geo_units_acceptance.py::test_conversions_golden
+  /home/r1a/.hermes/installs/5ebcb71aa13cac4c/environments/e070cf0ec47f49bb96b43959347e2981/venv/lib/python3.14/site-packages/_pytest/python.py:191: PytestReturnNotNoneWarning: Test functions should return None, but tests/test_oep_geo_units_acceptance.py::test_conversions_golden returned <class 'dict'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+559 passed, 28 skipped, 2 warnings in 246.74s (0:04:06)
+LEG4_PYTEST_RC=0

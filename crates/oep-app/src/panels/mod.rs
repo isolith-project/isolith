@@ -35,6 +35,19 @@ pub mod nav_cube;
 // sub-panels (views, annotate, export) as those cards land.
 pub mod sheet;
 
+// UI-G1 UI-VAULT: the PDM vault panel (browse / open / check out / check in
+// and the connection model). Rendered as a self-contained overlay from app.rs
+// (like palette.rs and doc.rs), never a new shell region, so the five locked
+// regions stay untouched. State is context-store resident; the local-service
+// child process lives in this module's slot.
+pub mod vault;
+
+// UI-G2 UI-HISTORY-PANEL: the revision history + restore panel, rendered
+// beside the vault overlay from app.rs (same connection, same adapter, same
+// vault). Reads the vault panel's report oracle every frame; this module never
+// edits vault.rs.
+pub mod history;
+
 // The settings surface (UI-E6): `src/settings.rs`, reached by the panels as
 // `panels::settings`. Registered in this module so no sibling file (app.rs,
 // main.rs) has to change to host the settings surface.

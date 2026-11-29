@@ -1,0 +1,17 @@
+# UI-G4 STEP 0: git fetch github && git merge github/wave/ui-g
+# workdir: /home/r1a/isolith-main/.worktrees/ui-g4
+# branch before merge: ui/g4-integrate at b5e255b62d796757d05d14aa37538da472b324b0
+#
+# --- git fetch github (idempotent) ---
+# fetch rc=0
+# --- git merge github/wave/ui-g ---
+Already up to date.
+# merge rc=0
+# --- HEAD after merge ---
+b5e255b62d796757d05d14aa37538da472b324b0
+# --- merge parents of HEAD ---
+b5e255b62d796757d05d14aa37538da472b324b0 parents: dabc47a31c677e555a0d2f1a9839c7f247e455e6
+# --- remote wave/ui-g read-back ---
+b5e255b62d796757d05d14aa37538da472b324b0	refs/heads/wave/ui-g
+# --- HEAD == github/wave/ui-g? ---
+YES: HEAD equals the remote wave/ui-g head

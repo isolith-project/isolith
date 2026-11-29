@@ -1,0 +1,23 @@
+# bash scripts/ui/shot.sh (leg 7)
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+shot.sh: FATAL: frame drift detected vs committed golden
+  current : 2c51ab3722c2a72885d2ae7f97f72883fad24046adf39f31ff1fbb85a233a273
+  golden  : 7fcf893f6ca1f3d79eaaaf653d6c5a5720599e79e6d8f87e2310820450b6d07c
+  reference image: /home/r1a/isolith-main/.worktrees/ui-g4/workstreams/modeler/ui/proof/ui-a2/frame.png
+LEG7_SHOT_RC=1
+
+# --- DOCUMENTED REGOLDEN (the orchestrator-required refresh, not a silent one) ---
+# The launch-frame drift above is EXPECTED (G1 added the Vault toggle / G2 the History
+# toggle to the shipped right-edge control column; verified below the dash is exactly there).
+# refresh by regolden.sh, exactly the wave convention:
+#   1. superseded golden preserved byte-for-byte: proof/UI-G4/superseded/ui-a2-golden-before-ui-g.png
+#      + .sha256 sidecar = 7fcf893f6ca1f3d79eaaaf653d6c5a5720599e79e6d8f87e2310820450b6d07c (verified == committed)
+#   2. refreshed solely through scripts/ui/shot.sh -> new golden 2c51ab3722c2a72885d2ae7f97f72883fad24046adf39f31ff1fbb85a233a273
+#   3. re-run shot.sh against the new golden: PASS (two-capture byte-identical AND golden match)
+#   4. pixel diff old vs new launch frame: 2370 pixels, bbox (933,5)-(1272,796), x range 933..1271
+#      = the right-edge toggle column (Vault + History), i.e. exactly the vault panel (G1) and
+#      history panel (G2) additions. No drafting/drawing frame moved -> no unexplained finding.
+# LEG7_SHOT_RC (post-regolden) = 0

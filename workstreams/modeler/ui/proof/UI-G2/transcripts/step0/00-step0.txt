@@ -1,0 +1,19 @@
+# UI-G2 STEP 0: fetch + merge check (ui/g2-history)
+# author: run 372 worker (resume run after e83e552 snapshot)
+# date: 2026-11-28T20:2x-08:00
+
+$ git fetch github
+fetch rc=0
+
+$ git log --oneline -1 HEAD
+e83e552 wip(UI-G2): snapshot of the partial history panel after the iteration-budget give-up
+
+$ git log --oneline -1 github/wave/ui-g
+e8d3522 doc(UI-G1): landing record onto wave/ui-g (merge 78f907a, remote read-back verified, not on main)
+
+$ git rev-parse github/wave/ui-g == git rev-parse e8d3522
+RESULT: YES, unchanged since e8d3522 (UI-G1 landing record)
+
+$ git merge-base --is-ancestor github/wave/ui-g HEAD
+RESULT: YES (ancestor)
+MERGE_BRINGS_NOTHING=yes (wave/ui-g is already fully inside the branch; nothing to merge)

@@ -1,0 +1,3 @@
+# cargo clippy --workspace --all-targets --keep-going -- -D warnings (leg 2)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.46s
+LEG2_CLIPPY_RC=0

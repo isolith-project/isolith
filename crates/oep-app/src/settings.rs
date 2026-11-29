@@ -82,6 +82,115 @@ pub fn write(ctx: &egui::Context, settings: &Settings) {
     ctx.data_mut(|d| d.insert_temp(settings_id(), settings.nav_cube_click_to_align));
 }
 
+// ---------------------------------------------------------------------------
+// UI-G1 UI-VAULT settings surface (vault target persistence).
+//
+// The vault panel (panels/vault.rs) needs one persisted setting: which vault
+// the app points at. This is the SAME setting surface the app already uses
+// (this module, read/write through the panel seam), but unlike the
+// nav-cube flag the target must survive a restart ("the next launch reopens
+// the same vault"), so it is persisted as a tiny hand-rolled text file
+// (`vault.conf` next to `layout.conf` and `recent.conf` in the config
+// directory `crate::config` resolves). The vault panel owns when to load and
+// save; this module owns how the target is represented and stored. No serde
+// and no config crate is introduced - the same "key=value lines, unknown
+// lines ignored" discipline as `crate::config::ShellLayout`.
+// ---------------------------------------------------------------------------
+
+/// The vault the app is pointed at.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub enum VaultTarget {
+    /// Never configured: first run with no vault. The vault panel's one
+    /// obvious action is "Create a local vault".
+    #[default]
+    None,
+    /// A single-user local vault: this app spawns `oep-pdm` on loopback and
+    /// persists it under `path` (a plain directory path is accepted ONLY as a
+    /// single-user local vault; a shared folder is refused, see vault.rs).
+    Local {
+        /// Persist directory for the spawned local `oep-pdm` service.
+        path: std::path::PathBuf,
+    },
+    /// A shared vault reached over HTTP (`http://host:port`): one `oep-pdm`
+    /// on the file server, everyone points at it, locks and revisions serve
+    /// the whole team.
+    Remote {
+        /// The HTTP(S-of-parse) service address, host root or `/api/v1`.
+        address: String,
+    },
+}
+
+/// The persisted vault-target setting record.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct VaultConfig {
+    /// Which vault the app points at.
+    pub target: VaultTarget,
+}
+
+/// File name of the persisted vault target (`vault.conf` in the config dir).
+pub const VAULT_CONFIG_FILE: &str = "vault.conf";
+
+/// Path of the persisted vault-target file inside `config_dir`.
+pub fn vault_config_path(config_dir: &std::path::Path) -> std::path::PathBuf {
+    config_dir.join(VAULT_CONFIG_FILE)
+}
+
+/// Serialise a vault config to the persisted key=value text form.
+pub fn vault_config_as_text(cfg: &VaultConfig) -> String {
+    match &cfg.target {
+        VaultTarget::None => "mode=none\n".to_string(),
+        VaultTarget::Local { path } => {
+            format!("mode=local\npath={}\n", path.display())
+        }
+        VaultTarget::Remote { address } => format!("mode=remote\naddress={address}\n"),
+    }
+}
+
+/// Parse the persisted text form back. Unknown or malformed lines are
+/// ignored; [`VaultTarget::None`] when no recognisable `mode=` line parses.
+pub fn vault_config_from_text(text: &str) -> VaultConfig {
+    let mut mode = String::new();
+    let mut path = String::new();
+    let mut address = String::new();
+    for line in text.lines() {
+        let Some((key, value)) = line.split_once('=') else {
+            continue;
+        };
+        match key.trim() {
+            "mode" => mode = value.trim().to_string(),
+            "path" => path = value.trim().to_string(),
+            "address" => address = value.trim().to_string(),
+            _ => {}
+        }
+    }
+    match mode.as_str() {
+        "local" if !path.is_empty() => VaultConfig {
+            target: VaultTarget::Local {
+                path: std::path::PathBuf::from(path),
+            },
+        },
+        "remote" if !address.is_empty() => VaultConfig {
+            target: VaultTarget::Remote { address },
+        },
+        _ => VaultConfig::default(),
+    }
+}
+
+/// Load the persisted vault target from `config_dir` (`None`/`None` target
+/// when the file is missing, unreadable, or does not parse - a first run).
+pub fn load_vault_config(config_dir: &std::path::Path) -> VaultConfig {
+    std::fs::read_to_string(vault_config_path(config_dir))
+        .map(|text| vault_config_from_text(&text))
+        .unwrap_or_default()
+}
+
+/// Persist the vault target into `config_dir`. `I/O` error propagates so the
+/// vault panel can report an honest refusal when the app data dir is not
+/// writable; the parent directory must exist (the app bootstraps it).
+pub fn save_vault_config(config_dir: &std::path::Path, cfg: &VaultConfig) -> std::io::Result<()> {
+    std::fs::write(vault_config_path(config_dir), vault_config_as_text(cfg))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -123,5 +232,63 @@ mod tests {
         };
         write(&ctx, &flipped);
         assert_eq!(read(&ctx), flipped);
+    }
+
+    /// The UI-G1 vault-target setting round-trips through its text form and
+    /// through a file in a throwaway config dir (the "restart reopens the
+    /// same vault" persistence contract the panel relies on).
+    #[test]
+    fn vault_config_round_trips_through_text_and_file() {
+        let local = VaultConfig {
+            target: VaultTarget::Local {
+                path: std::path::PathBuf::from("/tmp/scratch/vault"),
+            },
+        };
+        let remote = VaultConfig {
+            target: VaultTarget::Remote {
+                address: "http://192.168.0.101:8787".to_string(),
+            },
+        };
+        let none = VaultConfig::default();
+
+        for cfg in [&local, &remote, &none] {
+            let parsed = vault_config_from_text(&vault_config_as_text(cfg));
+            assert_eq!(&parsed, cfg, "text round trip");
+        }
+
+        let dir = std::env::temp_dir().join(format!(
+            "isolith-vault-settings-{}-{}",
+            std::process::id(),
+            std::thread::current().name().unwrap_or("test")
+        ));
+        std::fs::create_dir_all(&dir).expect("scratch config dir");
+        save_vault_config(&dir, &local).expect("save local target");
+        assert_eq!(
+            load_vault_config(&dir),
+            local,
+            "persisted local target reloads"
+        );
+        save_vault_config(&dir, &remote).expect("save remote target");
+        assert_eq!(
+            load_vault_config(&dir),
+            remote,
+            "persisted remote target reloads"
+        );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// A missing/unreadable vault.conf resolves to the None first-run target,
+    /// and a malformed file falls back to None instead of guessing.
+    #[test]
+    fn vault_config_missing_or_malformed_falls_back_to_none() {
+        let dir = std::env::temp_dir().join(format!(
+            "isolith-vault-settings-missing-{}",
+            std::process::id()
+        ));
+        std::fs::create_dir_all(&dir).expect("scratch config dir");
+        assert_eq!(load_vault_config(&dir), VaultConfig::default());
+        std::fs::write(vault_config_path(&dir), "mode=warp\npath=/x\n").expect("write junk");
+        assert_eq!(load_vault_config(&dir), VaultConfig::default());
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

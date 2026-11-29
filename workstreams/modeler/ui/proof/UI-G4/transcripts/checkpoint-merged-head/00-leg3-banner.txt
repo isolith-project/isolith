@@ -1,0 +1,4 @@
+# cargo test --workspace -j 1 (leg 3), G3 wave-close retry pattern
+# the documented egui_kittest exit-time SIGSEGV teardown flake is retried on this host;
+# every non-clean attempt is preserved verbatim as 03-test-workspace-attemptN-flake.txt.
+# rustc: rustc 1.98.1 (48a229cea 2026-09-01) | cargo: cargo 1.98.1 (797e8a9bc 2026-08-05)

@@ -1,0 +1,4 @@
+# python3 scripts/format-matrix-check.py (leg 6)
+P13-T03 format-matrix check: total=8 pass=5 fail=0 skip=3 | exit=0
+report: /home/r1a/isolith-main/.worktrees/ui-g4/docs-site/proof/format-matrix-check.json
+LEG6_FORMAT_MATRIX_RC=0

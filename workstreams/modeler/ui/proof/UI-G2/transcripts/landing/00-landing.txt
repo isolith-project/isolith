@@ -1,0 +1,44 @@
+# UI-G2 landing record (onto wave/ui-g, never main)
+
+date: 2026-11-28T20:38-08:00
+branch: merge-UI-G2 (from github/wave/ui-g)
+
+## Steps (real output)
+
+$ git checkout -b merge-UI-G2 github/wave/ui-g
+  -> Switched to a new branch 'merge-UI-G2' (at e8d3522 doc(UI-G1) landing record)
+
+$ git merge --no-ff ui/g2-history
+  -> Merge branch 'ui/g2-history' into merge-UI-G2
+     parents: e8d3522 (wave/ui-g) + 1228e02 (feature ui/g2-history)
+
+$ git commit --amend (DCO-signed merge message)
+  -> 9fd42f51aaacae5ad29d33343394d072896cbc50
+
+$ git push github HEAD:wave/ui-g
+  -> e8d3522..9fd42f5  HEAD -> wave/ui-g
+
+## Remote read-back (POST-push)
+
+$ git ls-remote github refs/heads/wave/ui-g
+  9fd42f51aaacae5ad29d33343394d072896cbc50  refs/heads/wave/ui-g
+  == local merge head (verified equal)
+
+$ git merge-base --is-ancestor 1228e02 HEAD   # feature commit
+  YES, feature head is an ancestor of the merge head
+
+$ git ls-remote github refs/heads/main
+  50802f2ee9f9578da219db5034a107bbc93e84b8  refs/heads/main
+  -> main untouched by this card (merge was to wave/ui-g only)
+
+## Feature branch remote
+$ git ls-remote github refs/heads/ui/g2-history
+  1228e02b33c0589b71edcb307f84c6a31b111191  refs/heads/ui/g2-history
+  (pushed with an explicit refspec ui/g2-history:ui/g2-history; the plain
+  `git push github ui/g2-history` was initially rejected because the branch's
+  leftover tracking config maps to main under push.default=upstream - the
+  explicit refspec targets the same-named remote branch)
+
+## Not on main
+Merge performed on branch merge-UI-G2, pushed to wave/ui-g. main remains at
+its pre-card tip.

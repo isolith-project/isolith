@@ -1,0 +1,9 @@
+# remote read-back 2026-11-29T03:05:30-08:00
+50802f2ee9f9578da219db5034a107bbc93e84b8	refs/heads/main
+5b1ed2517bdeb48ef014bb0f35412d6f57c68ea2	refs/heads/wave/ui-g
+---
+local merge head: 5b1ed2517bdeb48ef014bb0f35412d6f57c68ea2
+expected wave/ui-g = 5b1ed25
+REMOTE wave/ui-g == local merge head ✓
+REMOTE main == 50802f2 (untouched) ✓
+ * branch            wave/ui-g  -> FETCH_HEAD
