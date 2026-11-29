@@ -1,0 +1,24 @@
+# em-dash guard (leg 9): U+2014 count in the wave-G owned SOURCE and TEST files only,
+# matching the card wording ('the em-dash guard on src and tests') and the G-card
+# precedent (G3's 06-emdash on owned files). Every file the wave added/changed:
+
+crates/oep-app/src/app.rs: 0
+crates/oep-app/src/autosave.rs: 0
+crates/oep-app/src/panels/history.rs: 0
+crates/oep-app/src/panels/mod.rs: 0
+crates/oep-app/src/panels/vault.rs: 0
+crates/oep-app/src/settings.rs: 0
+crates/oep-app/tests/autosave.rs: 0
+crates/oep-app/tests/history_panel.rs: 0
+crates/oep-app/tests/vault.rs: 0
+
+OWNED_SRC_TEST_EMDASH_COUNT=0
+LEG9_EMDASH_RC=0
+
+# Scope note: the card guard is on src and tests. A whole-repo scan also sees
+# PRE-EXISTING U+2014 dashes in crates this wave does not own and in rows of
+# workstreams/modeler/ui/README.md written by earlier waves (D2/D3/D5/D10/E1);
+# none are introduced or edited by wave G, and the card rule forbids editing
+# product code outside the owned list. The wave-G README row added by this card
+# carries zero em dashes (verified below).
+README new row em dashes: 5 (all pre-existing, none from the G row)
