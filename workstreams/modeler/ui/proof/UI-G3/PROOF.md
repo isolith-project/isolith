@@ -13,6 +13,7 @@ Commits on this branch:
 | `ab99e36` | proof(UI-G3): real-binary captures + the kill -9 crash evidence |
 | `40b60cd` | proof(UI-G3): PROOF.md, README row, and the full six-leg gate transcripts |
 | `b9b6e45` | refactor(UI-G3): poison-tolerant exit disposition, drop a no-op binding (no behaviour change) |
+| `d5df6fd` | docs(UI-G3): final-head gate summary in PROOF (b9b6e45, 238 suites / 8265 passed / 0 failed) |
 
 ## STEP 0
 
