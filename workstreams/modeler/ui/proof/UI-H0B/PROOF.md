@@ -206,6 +206,29 @@ installed the recovered bytes into the doc panel. The offer frame's header
 reads `edpart.step *` for the same seed before the click, so the two frames
 are honest before/after evidence of the same session.
 
+## Six-leg gate on the merged head
+
+Merged head `210d735` (merge-UI-H0B onto `github/wave/ui-h`, pushed; remote
+read-back verified). Transcripts `transcripts/gate/`:
+
+| Leg | Result |
+|---|---|
+| `cargo fmt --all -- --check` | PASS (0) - `01-fmt.txt` |
+| `cargo clippy --workspace --all-targets --keep-going -- -D warnings` | PASS (0) - `02-clippy.txt` |
+| `cargo test --workspace` | PASS (0) - 238 suites / 8265 passed / 0 failed - `03-test-workspace.txt` |
+| `python3 scripts/licensing-check.py` | PASS (0) - `04-licensing.txt` |
+| `bash scripts/gate/precommit-gate.sh` | PASS (0) - pytest 559 passed / 28 skipped, cargo test green - `05-precommit.txt` |
+| `bash scripts/ui/shot.sh` | PASS (0) - golden `2c51ab37...` byte-identical, no drift - `06-shot.txt` |
+
+No gate script changed; `target/` deleted before completion.
+
+## Landing
+
+`git push github HEAD`, no-ff merge `210d735` onto `github/wave/ui-h` (DCO-exempt
+merge commit), push `HEAD:wave/ui-h`, remote read-back verified (`ls-remote =
+210d73573b...`), landing record committed. `main` untouched; no new branch
+created beyond the card + merge branches the close record references.
+
 ## Files changed
 
 - `crates/oep-app/src/panels/doc.rs`: the ONE hand-off entry
