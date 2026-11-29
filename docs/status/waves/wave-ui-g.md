@@ -36,10 +36,14 @@ stranded on a branch.
   DOC-F1 wave-f-record commits that never rode the wave; merge-base
   `1edbf63`). The checkpoint merge therefore brings main's two docs commits
   into the tree; none of the gate legs touches them.
-- Landing: PR #<PR> merged as `<MAIN>` (`github/main`), annotated tag
-  `wave-ui-g` (`<TAG>`) -> checkpoint `<CHECKPOINT>`, Gitea mirror
-  fast-forwarded to `<MAIN>` with the tag, and `github/wave/ui-h` created at
-  `<MAIN>`. Transcripts `proof/UI-G4/transcripts/landing/`.
+- Landing: PR #45 merged as `a5bcf4a` (`github/main`), annotated tag
+  `wave-ui-g` (`7bd440c`) -> checkpoint `a987bb8`, Gitea mirror
+  fast-forwarded to `a5bcf4a` with the tag, and `github/wave/ui-h` created at
+  `a5bcf4a`. Transcripts `proof/UI-G4/transcripts/landing/`.
+- Read back on 2026-11-29 06:41 by the doc fix that filled these values:
+  `github/main == gitea/main == a5bcf4a`; `git rev-list -n1 wave-ui-g` peels
+  `7bd440c` to `a987bb8`; `github/wave/ui-h == a5bcf4a`; PR #45 merge commit
+  `a5bcf4a`, merged 2026-11-29T14:38:02Z.
 - The UI-G4 record (this file, the README row, `proof/UI-G4/`) is folded into
   the single checkpoint commit and re-committed onto the wave branch, per the
   wave-close convention.
