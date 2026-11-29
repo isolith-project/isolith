@@ -1,0 +1,11 @@
+===== GATE SUMMARY (2026-11-29T11:58:44Z) =====
+01-fmt: LEG1_FMT_RC=0
+02-clippy: LEG2_CLIPPY_RC=0
+03-test-workspace: LEG3_TEST_RC=101
+04-pytest: LEG4_PYTEST_RC=0
+05-licensing: LEG5_LICENSING_RC=0
+06-format-matrix: LEG6_FORMAT_MATRIX_RC=0
+07-shot: LEG7_SHOT_RC=1
+08-perf: LEG8_PERF_RC=0
+09-emdash: LEG9_EMDASH_RC=1
+10-scope-register: LEG10_SCOPE_RC=0

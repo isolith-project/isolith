@@ -1,0 +1,7 @@
+# UI-G4 gate on the merged head (b5e255b)
+# head: b5e255b62d796757d05d14aa37538da472b324b0
+# parents: dabc47a31c677e555a0d2f1a9839c7f247e455e6
+# git merge-base --is-ancestor github/main github/wave/ui-g -> rc=1
+# rustc: rustc 1.98.1 (48a229cea 2026-09-01) | cargo: cargo 1.98.1 (797e8a9bc 2026-08-05)
+# date: 2026-11-29T11:49:23Z
+# host: promaxgb10-83f1
