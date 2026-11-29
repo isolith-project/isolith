@@ -1,0 +1,9 @@
+# UI-G3 landing 2026-11-29T03:03:23-08:00
+# feature head: d5df6fdef250a4321397f3813e55cfa2a95804e5
+remote: 
+remote: Create a pull request for 'ui/g3-autosave' on GitHub by visiting:        
+remote:      https://github.com/isolith-project/isolith/pull/new/ui/g3-autosave        
+remote: 
+To https://github.com/isolith-project/isolith.git
+ * [new branch]      ui/g3-autosave -> ui/g3-autosave
+PUSH1_RC=0
