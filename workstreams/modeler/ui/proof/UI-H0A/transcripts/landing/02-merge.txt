@@ -1,0 +1,10 @@
+# git merge --no-ff ui/h0a-gate-fix-kittest
+Merge made by the 'ort' strategy.
+
+create mode 100644 crates/oep-app/tests/common/mod.rs
+...
+create mode 100644 workstreams/modeler/ui/proof/UI-H0A/transcripts/ws-runs/run-final-j1.txt
+create mode 100644 workstreams/modeler/ui/proof/UI-H0A/transcripts/ws-runs/run-j4.txt
+
+# merge commit
+33c7c4b merge-UI-H0A: UI-GATE-FIX-KITTEST-TEARDOWN onto wave/ui-h
