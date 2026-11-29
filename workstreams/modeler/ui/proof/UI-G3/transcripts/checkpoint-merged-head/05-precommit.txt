@@ -2,7 +2,7 @@
 # rc is the LAST line
 == quality gate: ui-g3 ==
   [run]  pytest
-  [ok]   pytest (559 passed, 28 skipped, 2 warnings in 399.20s (0:06:39))
+  [ok]   pytest (559 passed, 28 skipped, 2 warnings in 195.40s (0:03:15))
   [run]  cargo test
   [ok]   cargo test
   [skip] no UI files staged

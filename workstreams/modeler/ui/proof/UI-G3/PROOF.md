@@ -12,6 +12,7 @@ Commits on this branch:
 | `a7a6e5d` | feat(UI-G3): autosave.rs + the granted vault.rs seam + app wiring + tests/autosave.rs (185/0 in the autosave target) |
 | `ab99e36` | proof(UI-G3): real-binary captures + the kill -9 crash evidence |
 | `40b60cd` | proof(UI-G3): PROOF.md, README row, and the full six-leg gate transcripts |
+| `b9b6e45` | refactor(UI-G3): poison-tolerant exit disposition, drop a no-op binding (no behaviour change) |
 
 ## STEP 0
 
@@ -216,20 +217,25 @@ is byte-identical to the probe frame `probe-offer.png`.
 
 ## Gate
 
-Six-leg gate on the card tree via `run_full_gate.sh`; transcripts under
-`transcripts/checkpoint-merged-head/`. Summary from the gate run:
+Six-leg gate on the FINAL card-tree head (`b9b6e45`) via `run_full_gate.sh`;
+transcripts under `transcripts/checkpoint-merged-head/`. Summary from the gate
+run:
 
 ```
 ===== GATE SUMMARY =====
 01-fmt:              LEG1_FMT_RC=0
 02-clippy:           LEG2_CLIPPY_RC=0        (--workspace --all-targets --keep-going -- -D warnings)
-03-test-workspace:   LEG3_TEST_RC=0          238 suites / 8265 passed / 0 failed, clean attempt 1
+03-test-workspace:   LEG3_TEST_RC=0          238 suites / 8265 passed / 0 failed (clean attempt 4)
 04-licensing:        LEG4_LICENSING_RC=0     [PASS] dependency-allowlist 535 deps, notice-sync
 05-precommit:        LEG5_PRECOMMIT_RC=0     gate PASS (pytest 559 passed, 28 skipped + cargo test)
 06-emdash:           LEG6_EMDASH_RC=0        EMDASH_COUNT=0 on owned src+test files
 ```
 
-rustc 1.98.1, cargo 1.98.1, gate head `ab99e36`.
+As in earlier waves, the documented egui_kittest exit-time SIGSEGV teardown
+flake forced retries on this run (attempts 1-3 partial, all preserved in
+`03-test-workspace.txt`); the CLEAN attempt ran the complete 238 suites /
+8265 passed / 0 failed. An earlier gate run on head `ab99e36` was clean on
+attempt 1 with the identical totals. rustc 1.98.1, cargo 1.98.1.
 
 ## Landed files
 
