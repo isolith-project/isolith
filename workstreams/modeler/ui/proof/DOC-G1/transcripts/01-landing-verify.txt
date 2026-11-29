@@ -1,0 +1,81 @@
+# DOC-G1 landing token fill - verification transcript
+
+Task: fill the four landing tokens in `docs/status/waves/wave-ui-g.md` on
+`github/main`, following the DOC-F1 (t_4facec8a) precedent.
+
+Date: 2026-11-29 (run from worktree /home/r1a/isolith-main/.worktrees/doc-g1,
+branch doc/wave-g-record, cut from github/main a5bcf4a)
+
+All facts verified by remote read-back before writing. Quoted command output below.
+
+## 1. PR number and merge commit (github/main)
+
+    $ git log -1 --format='%h %p %s' github/main
+    a5bcf4a 50802f2 a987bb8 Merge pull request #45 from isolith-project/checkpoint/wave-ui-g-3f5ad9c209f6996a30f926efd7997baa830a8517
+
+- PR: 45 (merged `gh pr merge 45 --merge`, opened as dmltallen per parent t_01cfbb5e)
+- main: a5bcf4a9b6ba3d9a4d2ed783d7e436053ee89b57
+
+## 2. Checkpoint commit with both parents
+
+    $ git log -1 --format='%h %p %s' a987bb8b00b9f2736c2e050c4921d111e9201fa5
+    a987bb8 50802f2 3f5ad9c checkpoint(wave-ui-g): PDM and document lifecycle - cards UI-G1..UI-G3
+
+- checkpoint: a987bb8b00b9f2736c2e050c4921d111e9201fa5
+- parents: 50802f2 (github/main) + 3f5ad9c (github/wave/ui-g), no-ff merge
+
+## 3. Annotated tag wave-ui-g (peels to checkpoint, not main tip)
+
+    $ git rev-parse 7bd440c7b1550d85151df3902f2bf17de2421c72^{}
+    a987bb8b00b9f2736c2e050c4921d111e9201fa5
+    $ git cat-file -t 7bd440c7b1550d85151df3902f2bf17de2421c72
+    tag
+    $ git cat-file -p 7bd440c7b1550d85151df3902f2bf17de2421c72 | head -3
+    object a987bb8b00b9f2736c2e050c4921d111e9201fa5
+    type commit
+    tag wave-ui-g
+
+- tag object: 7bd440c7b1550d85151df3902f2bf17de2421c72 (annotated)
+- dereferences to checkpoint a987bb8b00b9f2736c2e050c4921d111e9201fa5
+  (NOT main tip a5bcf4a) - correct
+
+## 4. Gitea mirror matches github main + same tag object
+
+    $ git ls-remote gitea refs/heads/main refs/tags/wave-ui-g
+    a5bcf4a9b6ba3d9a4d2ed783d7e436053ee89b57  refs/heads/main
+    7bd440c7b1550d85151df3902f2bf17de2421c72  refs/tags/wave-ui-g
+
+Matches github main (a5bcf4a) and the same tag object (7bd440c).
+Gitea mirror fast-forwarded to a5bcf4a with the tag.
+
+## 5. wave/ui-h created at main
+
+    $ git ls-remote github refs/heads/wave/ui-h
+    a5bcf4a9b6ba3d9a4d2ed783d7e436053ee89b57  refs/heads/wave/ui-h
+
+Equals github/main. Matches the parent handoff.
+
+## 6. Write result
+
+The Landing bullet (Head sha section, lines 39-42) now reads:
+
+    - Landing: PR #45 merged as `a5bcf4a` (`github/main`), annotated tag
+      `wave-ui-g` (`7bd440c`) -> checkpoint `a987bb8`, Gitea mirror
+      fast-forwarded to `a5bcf4a` with the tag, and `github/wave/ui-h` created
+      at `a5bcf4a`. Transcripts `proof/UI-G4/transcripts/landing/`.
+
+Token grep returns nothing:
+
+    $ grep -n -E '<PR>|<MAIN>|<TAG>|<CHECKPOINT>' docs/status/waves/wave-ui-g.md
+    (no output, exit 1)
+
+Short-sha format matches the wave-f record fix (DOC-F1: `1edbf63` / `63a8314`
+/ `af13b2b`). Full shas recorded in the proof metadata of t_a0875266.
+
+## 7. Diff scope
+
+    $ git diff --stat github/main
+     docs/status/waves/wave-ui-g.md | 8 ++++----
+     1 file changed, 4 insertions(+), 4 deletions(-)
+
+Docs only. No product code, no gate rerun needed per the task card.
