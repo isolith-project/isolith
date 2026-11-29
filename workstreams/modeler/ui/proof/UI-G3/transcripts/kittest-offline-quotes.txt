@@ -1,0 +1,5 @@
+UUG3OFFLINE connecting while service down: true
+UUG3OFFLINE autosave1=4446a534cd6dc8dfaf5a1809f7ed95b4d6ebf7c6adba602e4249777efd7ead45 autosave2=35f82b90a948e483d9ce228e2ed9b56faacd8ed381d407f13ce45e0c9c129f2e
+UUG3OFFLINERECOVER recovered_sha=35f82b90a948e483d9ce228e2ed9b56faacd8ed381d407f13ce45e0c9c129f2e (== offline autosave)
+UUG3CHECKIN published_sha256=35f82b90a948e483d9ce228e2ed9b56faacd8ed381d407f13ce45e0c9c129f2e == recovered_sha256=35f82b90a948e483d9ce228e2ed9b56faacd8ed381d407f13ce45e0c9c129f2e
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 184 filtered out; finished in 6.63s
