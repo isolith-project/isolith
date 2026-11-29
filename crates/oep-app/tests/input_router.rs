@@ -36,6 +36,11 @@ mod config;
 #[allow(dead_code)]
 mod theme;
 
+
+#[path = "common/mod.rs"]
+#[allow(dead_code)]
+mod common;
+
 use egui_kittest::Harness;
 
 /// The router's report oracle, read back through the same `egui::Context`.
@@ -49,6 +54,8 @@ fn report(harness: &Harness<'_, app::App>) -> String {
 
 /// Build the harness around the real `app::App` at the product window size.
 fn real_app_harness() -> Harness<'static, app::App> {
+    // UI-H0A: one wgpu context per test process (see common/mod.rs).
+    common::ctx();
     Harness::builder()
         .with_size([config::WINDOW_SIZE[0], config::WINDOW_SIZE[1]])
         .build_eframe(|_cc| app::App::new(false))

@@ -37,6 +37,11 @@ mod config;
 #[allow(dead_code)]
 mod theme;
 
+
+#[path = "common/mod.rs"]
+#[allow(dead_code)]
+mod common;
+
 use egui_kittest::kittest::Queryable;
 use egui_kittest::Harness;
 
@@ -47,6 +52,8 @@ const VIEWS_REPORT_KEY: &str = "ui_f2_views_report";
 /// module doc). No seed: the drafting panel opens the committed bracket
 /// drawing on its first frame.
 fn harness() -> Harness<'static, app::App> {
+    // UI-H0A: one wgpu context per test process (see common/mod.rs).
+    common::ctx();
     Harness::builder()
         .with_size([1280.0, 1800.0])
         .build_eframe(|_cc| app::App::new(false))

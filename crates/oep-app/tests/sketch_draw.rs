@@ -32,6 +32,11 @@ mod config;
 #[allow(dead_code)]
 mod theme;
 
+
+#[path = "common/mod.rs"]
+#[allow(dead_code)]
+mod common;
+
 // The exact sketch module source the viewport panel compiles (math + the
 // draw tool machine), joined here so the acceptance computes click positions
 // and expected ids with the app's own functions. `duplicate_mod` is the same
@@ -61,6 +66,8 @@ type Snapshot = (f64, f64, f64, f64, f64, f64, f64, u64);
 
 /// Build the harness around the real `app::App` at the product window size.
 fn real_app_harness() -> Harness<'static, app::App> {
+    // UI-H0A: one wgpu context per test process (see common/mod.rs).
+    common::ctx();
     Harness::builder()
         .with_size([config::WINDOW_SIZE[0], config::WINDOW_SIZE[1]])
         .build_eframe(|_cc| app::App::new(false))

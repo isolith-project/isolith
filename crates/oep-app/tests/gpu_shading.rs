@@ -147,7 +147,7 @@ fn overlap_scene() -> oep_viewer::Scene {
 /// golden 3/4 view.
 fn gpu_backend() -> GpuBackend {
     let scene = overlap_scene();
-    let ctx = oep_viewer::gpu::device::acquire().expect("GPU context");
+    let ctx = common::ctx_expect();
     let mut gpu = GpuBackend::new(scene, ctx).expect("GpuBackend::new");
     let mut cam = gpu.camera();
     cam.orbit(0.6, 0.35);
@@ -506,6 +506,10 @@ mod config;
 #[allow(dead_code)]
 mod theme;
 
+#[path = "common/mod.rs"]
+#[allow(dead_code)]
+mod common;
+
 /// The shading panel's oracle key (must match `panels/shading.rs`).
 const SHADING_ORACLE_KEY: &str = "isolith.ui.shading.oracle";
 /// The panel's state-store key (must match `panels/shading.rs`).
@@ -562,6 +566,8 @@ fn global_mode() -> oep_viewer::gpu::shading::ViewMode {
 #[test]
 fn shading_panel_selects_view_modes_at_runtime() {
     let _g = gpu_lock().lock().expect("gpu lock");
+    // UI-H0A: one wgpu context per test process (see common/mod.rs).
+    common::ctx();
     let mut harness = Harness::builder()
         .with_size([config::WINDOW_SIZE[0], config::WINDOW_SIZE[1]])
         .build_eframe(|_cc| app::App::new(false));
@@ -594,6 +600,8 @@ fn shading_panel_selects_view_modes_at_runtime() {
 #[test]
 fn shading_panel_transparency_slider_changes_runtime_alpha() {
     let _g = gpu_lock().lock().expect("gpu lock");
+    // UI-H0A: one wgpu context per test process (see common/mod.rs).
+    common::ctx();
     let mut harness = Harness::builder()
         .with_size([config::WINDOW_SIZE[0], config::WINDOW_SIZE[1]])
         .build_eframe(|_cc| app::App::new(false));

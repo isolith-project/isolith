@@ -43,6 +43,10 @@ mod config;
 #[allow(dead_code)]
 mod theme;
 
+#[path = "common/mod.rs"]
+#[allow(dead_code)]
+mod common;
+
 use egui_kittest::kittest::Queryable;
 use egui_kittest::Harness;
 
@@ -84,6 +88,8 @@ fn golden_dir() -> std::path::PathBuf {
 /// frame (the export panel reads it on its first frame).
 fn harness_with_path(path: &std::path::Path) -> Harness<'static, app::App> {
     let path = path.to_string_lossy().to_string();
+    // UI-H0A: one wgpu context per test process (see common/mod.rs).
+    common::ctx();
     Harness::builder()
         .with_size([1280.0, 2100.0])
         .with_context_setup(move |ctx| {

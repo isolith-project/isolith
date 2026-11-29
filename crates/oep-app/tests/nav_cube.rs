@@ -44,6 +44,11 @@ mod config;
 #[allow(dead_code)]
 mod theme;
 
+
+#[path = "common/mod.rs"]
+#[allow(dead_code)]
+mod common;
+
 // The cube's module and its settings surface, included at the test crate root
 // (crate-root modules, so `nav_cube`'s `super::settings` resolves and the pure
 // geometry + flag are reachable by public path without duplicating the whole
@@ -69,6 +74,8 @@ use nav_cube::NavTarget;
 const VIEWPORT_STATE_KEY: &str = "isolith.ui.viewport.backend";
 
 fn real_app_harness() -> Harness<'static, app::App> {
+    // UI-H0A: one wgpu context per test process (see common/mod.rs).
+    common::ctx();
     Harness::builder()
         .with_size([config::WINDOW_SIZE[0], config::WINDOW_SIZE[1]])
         .build_eframe(|_cc| app::App::new(false))
