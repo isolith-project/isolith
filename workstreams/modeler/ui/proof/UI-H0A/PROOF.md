@@ -174,10 +174,13 @@ the owned test files.
   unchanged.
 - No retry loop: `run_ws_measure.sh` runs each leg once and stops on the
   first non-clean run.
-- The flake-verification logic committed in UI-G4's proof still passes: those
-  suites (layout, measure) pass in isolation and in the workspace runs; the
-  crash that made them flaky is gone.
-- `target/` deleted before completion.
+- The flake-verification logic committed in UI-G4's proof still passes: G4
+  verified `layout` (184 passed) and `measure` (193 passed) green in isolation
+  "on the same checkpoint head". Both are green in every one of the 12
+  workspace runs here (the workspace aggregate includes them), and the crash
+  that required the -j1/-j4 reruns is gone: `layout` and `measure` each ran
+  5/5 clean at --test-threads=20 after the fix.
+- `target/` deleted before completion (`du -sh` showed 50G, removed, disk 75%).
 
 ## Landing
 
