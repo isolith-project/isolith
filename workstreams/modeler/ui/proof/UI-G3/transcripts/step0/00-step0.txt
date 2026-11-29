@@ -1,0 +1,6 @@
+STEP0: 2026-11-29T04:45:23Z
+git fetch github -> nothing new needed
+git merge github/wave/ui-g -> fast-forward a68505d..a4a379c (full wave/ui-g incl UI-G1 + UI-G2)
+HEAD now: a4a379cd529f12eb25e5795dc90d305e64bfd0e8
+branch: ui/g3-autosave
+worktree: /home/r1a/isolith-main/.worktrees/ui-g3
