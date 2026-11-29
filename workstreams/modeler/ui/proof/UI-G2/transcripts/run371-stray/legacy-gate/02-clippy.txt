@@ -1,0 +1,18 @@
+# cargo clippy --workspace --all-targets -- -D warnings --keep-going (leg 2)
+# rc is the LAST line
+    Checking oep-geo v0.1.0 (/home/r1a/isolith-main/.worktrees/ui-g2/crates/oep-geo)
+    Checking oep-cgr v0.1.0 (/home/r1a/isolith-main/.worktrees/ui-g2/crates/oep-cgr)
+error: Unrecognized option: 'keep-going'
+
+error: could not compile `oep-geo` (lib)
+
+Caused by:
+  process didn't exit successfully: `/home/r1a/.rustup/toolchains/1.98.1-aarch64-unknown-linux-gnu/bin/clippy-driver /home/r1a/.rustup/toolchains/1.98.1-aarch64-unknown-linux-gnu/bin/rustc --crate-name oep_geo --edition=2021 crates/oep-geo/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata -C embed-bitcode=no -C debuginfo=2 --cfg 'feature="default"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "kernel"))' -C metadata=bb52e4f7be713927 -C extra-filename=-56ddf932c0b23ef3 --out-dir /home/r1a/isolith-main/.worktrees/ui-g2/target/debug/deps -C incremental=/home/r1a/isolith-main/.worktrees/ui-g2/target/debug/incremental -L dependency=/home/r1a/isolith-main/.worktrees/ui-g2/target/debug/deps --extern serde=/home/r1a/isolith-main/.worktrees/ui-g2/target/debug/deps/libserde-796834286602e4a4.rmeta --extern serde_json=/home/r1a/isolith-main/.worktrees/ui-g2/target/debug/deps/libserde_json-04f11fab96035983.rmeta` (exit status: 1)
+warning: build failed, waiting for other jobs to finish...
+error: Unrecognized option: 'keep-going'
+
+error: could not compile `oep-cgr` (lib)
+
+Caused by:
+  process didn't exit successfully: `/home/r1a/.rustup/toolchains/1.98.1-aarch64-unknown-linux-gnu/bin/clippy-driver /home/r1a/.rustup/toolchains/1.98.1-aarch64-unknown-linux-gnu/bin/rustc --crate-name oep_cgr --edition=2021 crates/oep-cgr/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata -C embed-bitcode=no -C debuginfo=2 --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=63ff54f655ebf53e -C extra-filename=-e9a37b86600826ea --out-dir /home/r1a/isolith-main/.worktrees/ui-g2/target/debug/deps -C incremental=/home/r1a/isolith-main/.worktrees/ui-g2/target/debug/incremental -L dependency=/home/r1a/isolith-main/.worktrees/ui-g2/target/debug/deps` (exit status: 1)
+LEG2_CLIPPY_RC=101

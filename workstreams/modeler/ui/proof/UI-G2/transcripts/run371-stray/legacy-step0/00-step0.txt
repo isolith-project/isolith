@@ -1,0 +1,19 @@
+# UI-G2 STEP 0: fetch + merge check (ui/g2-history)
+# date: 2026-11-28T19:49:27-08:00
+
+$ git fetch github
+fetch rc=0
+
+$ git merge-base --is-ancestor github/wave/ui-g HEAD && echo ancestor || echo not-ancestor
+RESULT: github/wave/ui-g IS an ancestor of HEAD
+MERGE_BRINGS_NOTHING=yes (wave/ui-g already fully inside the branch; nothing to merge)
+
+$ git log --oneline -3 HEAD
+e83e552 wip(UI-G2): snapshot of the partial history panel after the iteration-budget give-up
+e8d3522 doc(UI-G1): landing record onto wave/ui-g (merge 78f907a, remote read-back verified, not on main)
+78f907a merge: UI-G1 UI-VAULT (browse, open, check out, check in, connection model)
+
+$ git log --oneline -3 github/wave/ui-g
+e8d3522 doc(UI-G1): landing record onto wave/ui-g (merge 78f907a, remote read-back verified, not on main)
+78f907a merge: UI-G1 UI-VAULT (browse, open, check out, check in, connection model)
+b642988 card(UI-G1): UI-VAULT - browse, open, check out, check in, and the connection model

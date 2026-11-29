@@ -1,0 +1,6 @@
+# em-dash guard (leg 6): owned src+test files
+# rc is the LAST line
+crates/oep-app/src/panels/history.rs: 0 em-dashes
+crates/oep-app/tests/history_panel.rs: 0 em-dashes
+EMDASH_COUNT=0
+LEG6_EMDASH_RC=0

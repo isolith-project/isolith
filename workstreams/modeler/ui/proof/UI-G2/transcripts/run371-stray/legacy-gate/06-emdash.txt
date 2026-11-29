@@ -1,0 +1,14 @@
+# em-dash / en-dash scan over this card's owned Rust files (U+2014, U+2013)
+  crates/oep-app/src/panels/history.rs em=0
+0 en=0
+0
+  crates/oep-app/tests/history_panel.rs em=0
+0 en=0
+0
+  crates/oep-app/src/panels/mod.rs em=0
+0 en=0
+0
+  crates/oep-app/src/app.rs em=0
+0 en=0
+0
+LEG6_EMDASH_RC=0
