@@ -213,8 +213,6 @@ fn every_command_is_labelled_and_reachable_and_no_dangling_reference_exists() {
     // No menu surface is drawn; the menu-reachability limb is documented as
     // absent in the audit document rather than credited to a menu that does
     // not exist.
-    let panes = 1; // the same single-Pane contract the UI-A2 harness asserts.
-    let _ = panes;
 }
 
 // ---------------------------------------------------------------------------
