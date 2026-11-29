@@ -1,0 +1,2 @@
+# leg 1: cargo fmt --all -- --check
+LEG1_FMT_RC=0

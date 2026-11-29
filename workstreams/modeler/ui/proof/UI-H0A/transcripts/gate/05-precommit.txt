@@ -1,0 +1,10 @@
+# leg 5: bash scripts/gate/precommit-gate.sh
+== quality gate: ui-h0a ==
+  [run]  pytest
+  [ok]   pytest (559 passed, 28 skipped, 2 warnings in 257.07s (0:04:17))
+  [run]  cargo test
+  [ok]   cargo test
+  [skip] no UI files staged
+  [skip] render mode not configured
+== gate PASS ==
+LEG5_PRECOMMIT_RC=0

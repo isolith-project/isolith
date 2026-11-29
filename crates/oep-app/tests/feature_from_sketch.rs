@@ -37,6 +37,10 @@ mod config;
 #[allow(dead_code)]
 mod theme;
 
+#[path = "common/mod.rs"]
+#[allow(dead_code)]
+mod common;
+
 // The exact feature-panel source the app compiles: its deterministic widget
 // rects (`dialog_rects`, `feature_rects`), the geometry parser and the feature
 // document digest. `duplicate_mod` is the same allowance the B4/B7 tests make
@@ -75,6 +79,8 @@ type Snapshot = (f64, f64, f64, f64, f64, f64, f64, u64);
 
 /// Build the harness around the real `app::App` at the product window size.
 fn real_app_harness() -> Harness<'static, app::App> {
+    // UI-H0A: one wgpu context per test process (see common/mod.rs).
+    common::ctx();
     Harness::builder()
         .with_size([config::WINDOW_SIZE[0], config::WINDOW_SIZE[1]])
         .build_eframe(|_cc| app::App::new(false))

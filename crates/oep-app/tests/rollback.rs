@@ -41,6 +41,10 @@ mod config;
 #[allow(dead_code)]
 mod theme;
 
+#[path = "common/mod.rs"]
+#[allow(dead_code)]
+mod common;
+
 use egui_kittest::kittest::{NodeT, Queryable};
 use egui_kittest::Harness;
 
@@ -80,6 +84,8 @@ fn seed_json() -> String {
 /// seeding `json` under the tree seed key BEFORE the first frame.
 fn seeded_harness(json: &str) -> Harness<'static, app::App> {
     let json = json.to_string();
+    // UI-H0A: one wgpu context per test process (see common/mod.rs).
+    common::ctx();
     Harness::builder()
         .with_size([config::WINDOW_SIZE[0], config::WINDOW_SIZE[1]])
         .with_context_setup(move |ctx| {

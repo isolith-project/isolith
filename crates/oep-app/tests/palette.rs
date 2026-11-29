@@ -37,6 +37,10 @@ mod config;
 #[allow(dead_code)]
 mod theme;
 
+#[path = "common/mod.rs"]
+#[allow(dead_code)]
+mod common;
+
 use egui_kittest::Harness;
 
 /// Context-data key the palette writes its routing spy to (a plain `String`,
@@ -46,6 +50,8 @@ const REPORT_KEY: &str = "ui_a6_palette_report";
 
 /// Build the harness around the real `app::App` at the product's window size.
 fn real_app_harness() -> Harness<'static, app::App> {
+    // UI-H0A: one wgpu context per test process (see common/mod.rs).
+    common::ctx();
     Harness::builder()
         .with_size([config::WINDOW_SIZE[0], config::WINDOW_SIZE[1]])
         .build_eframe(|_cc| app::App::new(false))
