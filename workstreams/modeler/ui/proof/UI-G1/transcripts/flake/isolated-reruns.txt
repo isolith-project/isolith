@@ -1,0 +1,7 @@
+# isolated re-runs of suites that SIGSEGV at exit under full parallel load (documented egui_kittest teardown flake)
+# assy_tree:
+test result: ok. 172 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.22s
+
+# feature_tree:
+test result: ok. 175 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.45s
+

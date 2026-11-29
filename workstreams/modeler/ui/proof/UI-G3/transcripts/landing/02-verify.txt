@@ -1,0 +1,7 @@
+# merge verification 2026-11-29T03:05:11-08:00
+merge head: 5b1ed2517bdeb48ef014bb0f35412d6f57c68ea2
+parents: a4a379cd529f12eb25e5795dc90d305e64bfd0e8 d5df6fdef250a4321397f3813e55cfa2a95804e5
+feature tip: d5df6fdef250a4321397f3813e55cfa2a95804e5
+feature IS ancestor of merge head ✓
+wave/ui-g IS ancestor of merge head ✓
+main (local ref github/main): 50802f2ee9f9578da219db5034a107bbc93e84b8

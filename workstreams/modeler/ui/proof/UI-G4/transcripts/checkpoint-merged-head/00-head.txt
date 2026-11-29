@@ -1,0 +1,7 @@
+# UI-G4 gate on the checkpoint merged head
+# checkpoint head: 1f521caeb67258c281f0d5e1bbf22b2a88d037e0
+# parents: 50802f2ee9f9578da219db5034a107bbc93e84b8 3f5ad9c209f6996a30f926efd7997baa830a8517
+# github/main + github/wave/ui-g
+# rustc: rustc 1.98.1 (48a229cea 2026-09-01) | cargo: cargo 1.98.1 (797e8a9bc 2026-08-05)
+# date: 2026-11-29T12:47:23Z
+# host: promaxgb10-83f1

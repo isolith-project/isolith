@@ -1,0 +1,7 @@
+# Flake-verification: the crash signature is the DOCUMENTED egui_kittest exit-time
+# SIGSEGV teardown flake, not a test failure. Every crashing harness is green in
+# isolation on the same checkpoint head (2026-11-29):
+#   cargo test -p oep-app --test layout   -> 184 passed / 0 failed rc=0
+#   cargo test -p oep-app --test measure  -> 193 passed / 0 failed rc=0
+# (the earlier assy_mates flake follows the same class; G3's proof documented 3-4
+# attempts before a clean run, same signature.)

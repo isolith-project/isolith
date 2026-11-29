@@ -1,0 +1,3 @@
+# em-dash guard (leg 9): wave-G owned src+test files
+OWNED_EMDASH_COUNT=0
+LEG9_EMDASH_RC=0

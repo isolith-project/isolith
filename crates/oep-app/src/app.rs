@@ -17,11 +17,14 @@
 //! [`AccessKit`] `GenericContainer` role and explicit bounds rather than five
 //! native panels.
 
-// `mod panels;` names `src/panels/mod.rs` (relative to this file's directory,
-// per the wave file map), making `panels` a child module of `app`; the panel
-// files address `App` as `crate::app::App`.
+// `pub mod panels;` names `src/panels/mod.rs` (relative to this file's
+// directory, per the wave file map). Public so the UI-G3 acceptance harness
+// can exercise the orchestrator-granted vault content seam directly
+// (autosave.rs reaches it as `super::panels`; tests reach it as
+// `app::panels::vault`); the panel modules stay the owned-file seams each
+// card fills.
 #[path = "panels/mod.rs"]
-mod panels;
+pub mod panels;
 
 // The single input table (UI-B1 UI-INPUT-ROUTER): pointer buttons and keys
 // plus their modifiers resolve here to the command tokens `oep_shell::commands`
@@ -30,6 +33,13 @@ mod panels;
 // after the panels so they win the keys they own.
 #[path = "input.rs"]
 pub mod input;
+
+// UI-G3 UI-AUTOSAVE: the bounded-autosave / crash-recovery / dirty-close-guard
+// layer. A sibling module (like `input`) because it owns the recovery FILE
+// format and lifecycle, and it draws its two modals as the last overlay layer
+// of the shell. Wiring only: all state lives in its own context store.
+#[path = "autosave.rs"]
+pub mod autosave;
 
 use eframe::egui;
 use egui::accesskit::Role;
@@ -264,6 +274,17 @@ impl App {
     }
 }
 
+impl Drop for App {
+    /// UI-G1 UI-VAULT: tearing the app root down also tears down the spawned
+    /// local `oep-pdm` child (the local vault). This covers every exit path,
+    /// including the kittest harness-drop that never reaches `on_exit`, and is
+    /// a cheap no-op when no local service was started. Redundant with the
+    /// `on_exit` stop below by design: at most one child can be registered.
+    fn drop(&mut self) {
+        panels::vault::stop_local_service();
+    }
+}
+
 impl eframe::App for App {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         if self.smoke && !self.closing {
@@ -291,6 +312,24 @@ impl eframe::App for App {
         // already calls; it draws nothing until that card fills it.
         panels::doc::show(ui.ctx(), self);
 
+        // UI-G1 UI-VAULT: the PDM vault panel (browse / open / check out /
+        // check in and the connection model). Self-contained overlay + the
+        // status-bar readout, drawn after the doc layer exactly like the
+        // palette. Wiring only: the panel owns all its state.
+        panels::vault::show(ui.ctx(), self);
+
+        // UI-G2 UI-HISTORY-PANEL: the revision history + restore panel, drawn
+        // beside the vault overlay over the same connection. Wiring only: the
+        // panel reads the vault report oracle and owns all its state.
+        panels::history::show(ui.ctx(), self);
+
+        // UI-G3 UI-AUTOSAVE: the autosave / recovery / dirty-close layer,
+        // drawn LAST so its recovery-offer and close-guard modals sit above
+        // every other overlay, and after the vault panel has published its
+        // fresh per-frame report this frame (the autosave dirty check reads
+        // it). Wiring only: the module owns all its state.
+        autosave::show(ui.ctx(), self);
+
         // The one input table (UI-B1 UI-INPUT-ROUTER) runs LAST so every
         // panel-owned key wins first this frame (palette Ctrl+K, doc panel
         // Escape + Ctrl+O/S/R, viewport drags); only key presses no panel
@@ -316,5 +355,13 @@ impl eframe::App for App {
                 self.persist_layout();
             }
         }
+        // UI-G1 UI-VAULT: a real window close stops the spawned local `oep-pdm`
+        // (the local vault is this host's child process; it is torn down on
+        // exit and reopened on next launch from the same persist dir).
+        panels::vault::stop_local_service();
+        // UI-G3 UI-AUTOSAVE: the marker lifecycle on a real close. A clean
+        // exit clears the marker + recovery file; a Save-on-close preserved
+        // them via this module's exit disposition.
+        autosave::on_exit_hook();
     }
 }

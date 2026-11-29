@@ -1,0 +1,17 @@
+# UI-G4 wave-wholeness audit: every wave-G card's recorded tip must be an ancestor of
+# github/wave/ui-g. A card that reports done but is not an ancestor would be stranded evidence.
+
+WAVE HEAD: b5e255b62d796757d05d14aa37538da472b324b0 (b5e255b)
+
+UI-G1 t_014a5369 branch ui/g1-vault card-recorded tip b642988636a65c54b564b09f23ff351b30310aff
+  -> rc=0 ANCESTOR OK
+
+UI-G2 t_a56841e2 branch ui/g2-history feature tip 1228e02, merge 9fd42f5
+  -> rc=0 ANCESTOR OK
+  -> merge 9fd42f5 rc=0 ANCESTOR OK
+
+UI-G3 t_c48cca62 branch ui/g3-autosave tip d5df6fdef250a4321397f3813e55cfa2a95804e5
+  -> rc=0 ANCESTOR OK
+  -> merge 5b1ed25 rc=0 ANCESTOR OK
+
+RESULT: all recorded G-card tips are ancestors of the wave head. The wave is whole.

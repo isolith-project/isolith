@@ -1,0 +1,38 @@
+# UI-G1 landing (record, written on the wave branch after the landing)
+
+Date: 2026-11-28T15:39..15:44-08:00
+
+## Feature branch push
+
+    git push github HEAD   (from ui/g1-vault worktree)
+    -> remote ui/g1-vault = b642988636a65c54b564b09f23ff351b30310aff
+
+## Switch + no-ff merge onto the wave head
+
+    git switch -c merge-UI-G1 github/wave/ui-g
+    git merge --no-ff ui/g1-vault -m "merge: UI-G1 UI-VAULT ..."
+
+    merge commit 78f907add79d7c849a9c66745c1e9faed5685086
+    parents = 1edbf639acdbadb357bce23a84e5ab3db8ed7816 (github/wave/ui-g)
+              b642988636a65c54b564b09f23ff351b30310aff (ui/g1-vault feature)
+
+## Feature commit IS an ancestor of the merge head
+
+    git merge-base --is-ancestor b642988636a65c54b564b09f23ff351b30310aff HEAD
+    -> YES
+
+## Push the wave branch
+
+    git push github HEAD:wave/ui-g
+    -> 1edbf63..78f907a  HEAD -> wave/ui-g
+
+## Remote read-back (after git fetch github)
+
+    remote wave/ui-g = 78f907add79d7c849a9c66745c1e9faed5685086
+    local  merge head = 78f907add79d7c849a9c66745c1e9faed5685086
+    -> MATCH
+
+## Never merged to main
+
+    git merge-base --is-ancestor HEAD github/main -> exit 1
+    -> OK: the merge head is NOT an ancestor of main.

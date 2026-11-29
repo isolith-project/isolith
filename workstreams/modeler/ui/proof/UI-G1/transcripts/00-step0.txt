@@ -1,0 +1,13 @@
+# UI-G1 STEP 0: git fetch github && git merge github/wave/ui-g
+# run: 2026-11-28T15:22:35-08:00
+
+## git fetch github
+
+## git merge github/wave/ui-g
+Already up to date.
+
+## merge-base --is-ancestor github/wave/ui-g HEAD
+YES: github/wave/ui-g is an ancestor of HEAD (merge brings nothing)
+
+## HEAD
+1edbf63 Merge pull request #43 from isolith-project/checkpoint/wave-ui-f-eaedab0

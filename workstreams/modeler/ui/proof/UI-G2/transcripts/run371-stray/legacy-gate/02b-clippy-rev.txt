@@ -1,0 +1,3 @@
+# cargo clippy rev (leg 2 clean, flag order fixed)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.21s
+LEG2B_CLIPPY_RC=0
