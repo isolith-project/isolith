@@ -11,6 +11,7 @@ Commits on this branch:
 | `a6b16a9` | STEP 0 record (merge wave/ui-g a68505d..a4a379c, fast-forward; nothing else to merge) |
 | `a7a6e5d` | feat(UI-G3): autosave.rs + the granted vault.rs seam + app wiring + tests/autosave.rs (185/0 in the autosave target) |
 | `ab99e36` | proof(UI-G3): real-binary captures + the kill -9 crash evidence |
+| `40b60cd` | proof(UI-G3): PROOF.md, README row, and the full six-leg gate transcripts |
 
 ## STEP 0
 

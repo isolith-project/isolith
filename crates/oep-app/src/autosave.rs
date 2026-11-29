@@ -508,6 +508,14 @@ enum ExitDisposition {
 
 static EXIT_DISPOSITION: Mutex<ExitDisposition> = Mutex::new(ExitDisposition::Clean);
 
+/// Record the exit disposition this process is heading to (poison-tolerant:
+/// a panicking holder must not take the guard actions down with it).
+fn set_exit_disposition(d: ExitDisposition) {
+    if let Ok(mut g) = EXIT_DISPOSITION.lock() {
+        *g = d;
+    }
+}
+
 /// The `on_exit` half of the marker lifecycle, called from `app.rs`'s
 /// `eframe::App::on_exit` (a real window close; kittest never reaches it).
 /// `Clean`: clear the marker and the recovery file, so the next launch has
@@ -951,14 +959,14 @@ fn close_guard_modal(ctx: &egui::Context, config_dir: &Path, st: &mut AutosaveSt
     match action {
         Some("save") => {
             write_recovery_if_dirty(ctx, config_dir, st);
-            *EXIT_DISPOSITION.lock().unwrap() = ExitDisposition::PreserveRecovery;
+            set_exit_disposition(ExitDisposition::PreserveRecovery);
             st.close_guard = false;
             st.last_event = Some("close_saved".to_string());
             ctx.send_viewport_cmd(egui::ViewportCommand::Close);
         }
         Some("discard") => {
             clean_exit_artifacts(config_dir);
-            *EXIT_DISPOSITION.lock().unwrap() = ExitDisposition::Clean;
+            set_exit_disposition(ExitDisposition::Clean);
             st.close_guard = false;
             st.last_event = Some("close_discarded".to_string());
             ctx.send_viewport_cmd(egui::ViewportCommand::Close);
@@ -980,7 +988,6 @@ fn close_guard_modal(ctx: &egui::Context, config_dir: &Path, st: &mut AutosaveSt
 /// tracking, the bounded cadence autosave, and the two guard modals. Wiring
 /// only from the app root; all state lives in this module's context store.
 pub fn show(ctx: &egui::Context, _app: &mut App) {
-    let _ = _app;
     let cfg = app_config_dir();
     let mut st = read_state(ctx);
     if !st.initialized {
