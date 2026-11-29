@@ -1120,6 +1120,73 @@ pub fn open_panel(ctx: &egui::Context) {
 }
 
 // ---------------------------------------------------------------------------
+// UI-G3 UI-AUTOSAVE content seam (orchestrator-granted, ADDITIVE ONLY).
+//
+// Two public functions and nothing else: a reader of the working document's
+// canonical JSON and a restorer that installs canonical JSON as UNSAVED
+// changes. Granted so `crates/oep-app/src/autosave.rs` can snapshot and
+// restore the working-document bytes that check-in publishes, without
+// widening this file beyond the accepted seam. No existing signature or
+// behaviour is touched, and no field of `WorkingDoc`/`VaultState` changes.
+// ---------------------------------------------------------------------------
+
+/// Read the working document's canonical JSON exactly as check-in serialises
+/// it (`working.doc.to_json_pretty()`), or `None` when no document is open.
+/// The value is byte-comparable with what [`checkin_on`] publishes through
+/// `save_revisions_to_pdm`, so an autosave envelope holding it can be
+/// compared honestly against a published revision.
+pub fn working_doc_canonical_json(ctx: &egui::Context) -> Option<String> {
+    let st = read_state(ctx);
+    let w = st.working?;
+    w.doc.to_json_pretty().ok()
+}
+
+/// Install canonical `.oepdoc` JSON as UNSAVED changes to the working document.
+///
+/// Parses with the SAME parse path `open_item_on` uses ([`parse_vault_file`],
+/// oepdoc branch) and recomputes the working fingerprint the same way
+/// [`vault_doc_hash`] does. When a working document is already present
+/// (same-session restore) its `item`/`source`/`rev`/`filename` are left
+/// untouched and only the body + fingerprint are replaced. When none is
+/// present (a fresh launch after a crash) it is built from the supplied
+/// identity, so check-in still publishes on top of the item and the vault
+/// revision does not move until that check-in.
+pub fn restore_working_doc(
+    ctx: &egui::Context,
+    name: &str,
+    source: &str,
+    base_rev: &str,
+    filename: &str,
+    canonical_json: &str,
+) -> Result<(), String> {
+    let mut st = read_state(ctx);
+    let doc = parse_vault_file(canonical_json.as_bytes(), "oepdoc")?;
+    let hash = vault_doc_hash(&doc);
+    match st.working.as_mut() {
+        Some(w) => {
+            w.doc = doc;
+            w.hash = hash;
+        }
+        None => {
+            st.working = Some(WorkingDoc {
+                item: name.to_string(),
+                source: source.to_string(),
+                rev: base_rev.to_string(),
+                filename: filename.to_string(),
+                doc,
+                hash,
+            });
+        }
+    }
+    if let Some(w) = st.working.as_ref() {
+        st.edit_pending = working_part_name(&w.doc);
+    }
+    st.error = None;
+    write_state(ctx, &st);
+    Ok(())
+}
+
+// ---------------------------------------------------------------------------
 // First-frame init and per-frame show.
 // ---------------------------------------------------------------------------
 
