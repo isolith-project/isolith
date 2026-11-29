@@ -1,0 +1,7 @@
+# PR open (as dmltallen, matching every prior wave close PR)
+# gh auth switch --user dmltallen ; gh pr create --repo isolith-project/isolith
+#   base main, head checkpoint/wave-ui-g-3f5ad9c209f6996a30f926efd7997baa830a8517
+#   title: checkpoint(wave-ui-g): PDM and document lifecycle - cards UI-G1..UI-G3
+#   body: includes the DCO line: Signed-off-by: Don Allen <don@redonealpha.com>
+# PR #45 -> https://github.com/isolith-project/isolith/pull/45
+# main is PR-protected; 11 of 11 required status checks are expected.

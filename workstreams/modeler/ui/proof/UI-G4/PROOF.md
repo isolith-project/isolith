@@ -137,6 +137,24 @@ test behind it.
 ## Landing
 
 The wave-close record is folded into the single checkpoint commit and
-re-committed onto the wave branch. Landing transcripts (checkpoint creation,
-gate on the checkpoint head, PR, tag, mirror, wave/ui-h advance, read-back)
-under `transcripts/landing/` - see the wave record for the exact refs.
+re-committed onto the wave branch. Landing (transcripts under
+`transcripts/landing/`):
+
+- checkpoint branch `checkpoint/wave-ui-g-3f5ad9c209f6996a30f926efd7997baa830a8517`
+  pushed at `a987bb8` (no-ff merge, parents `50802f2` + `3f5ad9c`; amended
+  docs-only, wave-D precedent, to fold the checkpoint-head gate transcripts);
+- full gate re-run on the checkpoint head `a987bb8` and green (same totals:
+  fmt 0, clippy 0, cargo test 238 suites / 8265 / 0, pytest 559/28, licensing
+  6/6, format-matrix 0, shot.sh 0, perf.sh BUDGET MET 6.680752 ms, em-dash 0,
+  scope 23/23; the cargo-test teardown SIGSEGV flake took 4 preserved attempts
+  then a clean 5th, the proven G-wave pattern);
+- PR #45 opened as `dmltallen` (DCO line in body), all 14 checks green
+  (dco-sign-off PASS, integration PASS with the software-Vulkan GPU suites),
+  merged `gh pr merge 45 --merge` -> main `a5bcf4a` (parents `50802f2` +
+  `a987bb8`);
+- annotated tag `wave-ui-g` (`7bd440c`) at the checkpoint `a987bb8`, pushed to
+  github and gitea;
+- gitea mirror fast-forwarded to `a5bcf4a` with the tag; `wave/ui-h` created at
+  `a5bcf4a`; five-line read-back verified in `transcripts/landing/05-readback.txt`:
+  github main `a5bcf4a`, github tag `7bd440c`, github `wave/ui-h` `a5bcf4a`,
+  gitea main `a5bcf4a`, gitea tag `7bd440c`.

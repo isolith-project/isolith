@@ -1,0 +1,4 @@
+# annotated tag wave-ui-g at the CHECKPOINT commit (not main's tip), wave-D/F precedent
+# git rev-parse wave-ui-g^{commit} = a987bb8b00b9f2736c2e050c4921d111e9201fa5
+# (main tip would be a5bcf4a - wrong)
+# tag type: annotated

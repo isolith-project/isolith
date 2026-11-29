@@ -1,0 +1,8 @@
+# post-landing read-back (real output)
+=== github ls-remote ===
+a5bcf4a9b6ba3d9a4d2ed783d7e436053ee89b57	refs/heads/main
+a5bcf4a9b6ba3d9a4d2ed783d7e436053ee89b57	refs/heads/wave/ui-h
+7bd440c7b1550d85151df3902f2bf17de2421c72	refs/tags/wave-ui-g
+=== gitea ls-remote ===
+a5bcf4a9b6ba3d9a4d2ed783d7e436053ee89b57	refs/heads/main
+7bd440c7b1550d85151df3902f2bf17de2421c72	refs/tags/wave-ui-g

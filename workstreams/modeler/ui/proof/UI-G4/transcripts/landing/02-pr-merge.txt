@@ -1,0 +1,8 @@
+# PR merge
+# PR #45: checkpoint(wave-ui-g): PDM and document lifecycle - cards UI-G1..UI-G3
+# head checkpoint/wave-ui-g-3f5ad9c209f6996a30f926efd7997baa830a8517, base main
+# merged 2026-11-29T14:38:02Z via gh pr merge 45 --merge
+# merge commit on main: a5bcf4a9b6ba3d9a4d2ed783d7e436053ee89b57
+# all 14 required/other checks green (2 skipping: reproducible-build,
+# export-control-release-required); mergeStateStatus CLEAN before merge
+# gh --merge (never squash): the checkpoint commit a987bb8 survives as a parent of main
