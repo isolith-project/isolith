@@ -1,0 +1,4 @@
+UUG3AUTOSAVE path=/home/r1a/.hermes/cache/scratch/isolith-autosave-3612213-crash-crash_kill9_recover_restores_content_with_equal_hash/autosave/recovery.json size=548 sha256=2fbe61b3b0686b6590ca8120c3076c5e43aca6ab695a3bfbf744d6ffd196c247
+UUG3OFFER document=CrashPart saved_at=2026-11-29T10:29:38Z base_rev=1 sha256=2fbe61b3b0686b6590ca8120c3076c5e43aca6ab695a3bfbf744d6ffd196c247
+UUG3HASHEQ autosave=2fbe61b3b0686b6590ca8120c3076c5e43aca6ab695a3bfbf744d6ffd196c247 recovered=2fbe61b3b0686b6590ca8120c3076c5e43aca6ab695a3bfbf744d6ffd196c247
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 184 filtered out; finished in 4.68s

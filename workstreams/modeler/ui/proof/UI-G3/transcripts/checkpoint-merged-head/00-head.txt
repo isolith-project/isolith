@@ -1,0 +1,5 @@
+# UI-G3 full gate on the card tree (ui/g3-autosave)
+# head: ab99e36dc2879320bc63be3837fb2f0d35322f38
+# diff vs github/wave/ui-g:  29 files changed, 4 insertions(+), 3110 deletions(-)
+# rustc/cargo: rustc 1.98.1 (48a229cea 2026-09-01), cargo 1.98.1 (797e8a9bc 2026-08-05)
+# date: 2026-11-29T02:03:46-08:00
