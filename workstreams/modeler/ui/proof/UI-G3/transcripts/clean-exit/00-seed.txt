@@ -1,0 +1,6 @@
+seeded CrashPart rev1 part=bracket-orig sha256=82eecf6674a3f910bbb4723189a770b982fbe2707e45a8c5e2c460cd2ed43c2e size=219
+pre-seeded recovery: /home/r1a/.hermes/cache/scratch/tmp.9l12uv8oU8/cfg/autosave/recovery.json
+  document=CrashPart base_revision=1 saved_at=2026-11-29T00:00:00Z
+  doc_sha256=f3e3081573a7cb3a81f7ebd89900e0e9d5f807209b15e3e1484aa0fee79c5fc4 size=498
+  marker: /home/r1a/.hermes/cache/scratch/tmp.9l12uv8oU8/cfg/autosave/exit_unclean.marker
+seed OK
