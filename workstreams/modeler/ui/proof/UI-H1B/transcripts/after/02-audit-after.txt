@@ -1,0 +1,5 @@
+# UI-H1B after audit on fs 3f0a9f0 (naming applied)
+commands: 39, labelled: 39, reachable: 39, orphans: 0
+unnamed interactive widgets reachable at 1280x800: 0
+test result: ok. 184 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.37s
+AUDIT_RC=0

@@ -1,0 +1,5 @@
+# UI-H1B AccessKit tree names (real app at 1280x800, probe read)
+PROBE role=Unknown label="3D viewport: drag to orbit, scroll to zoom" value="" at 240,32
+PROBE role=TextInput label="Part name" value="" at 964,1234
+test result: ok. 181 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.27s
+PROBE_RC=0

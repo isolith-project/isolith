@@ -142,7 +142,12 @@ pub fn show(ui: &mut egui::Ui, app: &mut App) {
                 i.zoom_delta(),
             )
         });
-        let response = ui.allocate_rect(rect, egui::Sense::click_and_drag());
+        // UI-H1B A11Y-NAMES: the interactive 3D canvas is reachable by Tab but
+        // had no accessible name. Name it in the product's voice so a screen
+        // reader and a kb-only evaluator know what this region is and does.
+        let response = ui
+            .allocate_rect(rect, egui::Sense::click_and_drag())
+            .accessible_name("3D viewport: drag to orbit, scroll to zoom");
         (
             primary,
             middle,
