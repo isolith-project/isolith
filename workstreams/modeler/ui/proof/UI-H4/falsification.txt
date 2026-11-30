@@ -1,0 +1,13 @@
+# UI-H4 falsification: cadence preference actually drives the timer
+# the acceptance detects a wiring regression
+#
+# Method: in a scratch worktree at the committed feature head 5181951,
+# interval_ms() in crates/oep-app/src/autosave.rs was edited to ignore the
+# persisted preference and return the shipped default clamped timing.
+# Nothing else was touched. The cadence acceptance test then ran.
+# Result (FAIL proven):
+#   short-cadence write landed in [669 ms]; expected ~1.6 s
+#   test result: FAILED. 0 passed; 1 failed
+# The short-cadence leg asserts the persisted 1.6s cadence is honoured;
+# with the wiring broken (1s clamp) the write lands at 669ms and the
+# test rejects it. Reverted; committed feature head unchanged.
