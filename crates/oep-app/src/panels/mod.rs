@@ -61,6 +61,14 @@ pub mod keymap;
 // region without this module appearing in app.rs's data structures.
 pub mod toolbar;
 
+// UI-H4 UI-PREFS: the user preferences surface (theme, units, autosave
+// cadence, and the decision #20 update-check toggle). Opened from a
+// "Preferences" affordance in the palette-host strip and drawn at top level
+// from app.rs (the same slot as the keymap/toolbar overlays). Registered here
+// so app.rs wires `host_button`, `apply_theme`, `pre_escape` and `overlay`
+// without this module appearing in app.rs's data structures.
+pub mod prefs;
+
 // The settings surface (UI-E6): `src/settings.rs`, reached by the panels as
 // `panels::settings`. Registered in this module so no sibling file (app.rs,
 // main.rs) has to change to host the settings surface.
