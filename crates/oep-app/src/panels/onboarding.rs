@@ -51,7 +51,6 @@ use eframe::egui;
 
 use super::doc;
 use super::settings::{self, OnboardingConfig};
-use crate::theme;
 
 /// Key under which the onboarding panel's live state lives in the egui
 /// context store (one instance per `egui::Context`).
@@ -321,23 +320,31 @@ pub fn show(ctx: &egui::Context) {
     // surface (the Blender/FreeCAD pattern), never a wall in front of the
     // canvas. Escape or Skip dismisses it permanently.
     let screen = ctx.content_rect();
-    let mode = match ctx.theme() {
-        egui::Theme::Dark => oep_ui_theme::Mode::Dark,
-        _ => oep_ui_theme::Mode::Light,
+    // The theme that is actually painted on the shell: read the installed
+    // `visuals.dark_mode` (the same derivation `theme::mode_of(ui)` uses on
+    // every other panel), NOT `ctx.theme()`. The app installs light/dark
+    // through `theme::install` -> `set_visuals`, and egui's `theme()`
+    // preference stays at its process default on this stack, so reading it
+    // here would paint the guidance with the wrong palette on a fresh (LIGHT)
+    // profile while the whole shell around it is already light.
+    let mode = match ctx.global_style().visuals.dark_mode {
+        true => oep_ui_theme::Mode::Dark,
+        false => oep_ui_theme::Mode::Light,
     };
     let p = oep_ui_theme::Palette::resolve(mode);
     let w = 560.0;
     // Bottom-centre of the shell: clear of the model-tree column (x<240),
     // clear of the viewport's top strip (gpu slider), clear of mid-canvas
-    // sketch-entry clicks, and above the status bar strip.
+    // sketch-entry clicks, and above the status bar strip. `top` is fixed so
+    // the full panel (title + text + four slots + pad) fits within the window.
     let x = screen.center().x - w / 2.0;
-    let top = screen.bottom() - 170.0 - 44.0;
+    let top = screen.bottom() - 252.0;
     let pad = 14.0;
     let mut y = top + pad;
 
     let painter = ctx.layer_painter(egui::LayerId::new(
         egui::Order::Foreground,
-        egui::Id::new("ui_h5_onboarding_guidance_paint"),
+        egui::Id::unique("ui_h5_onboarding_guidance_paint"),
     ));
 
     // Frame.
@@ -411,7 +418,13 @@ pub fn show(ctx: &egui::Context) {
             egui::Rect::from_min_size(egui::pos2(slot[0], slot[1]), egui::vec2(slot[2], slot[3]));
         let mut clicked = false;
         let mut area = egui::Area::new(egui::Id::unique(format!("ui_h5_onboarding_button_{idx}")))
-            .order(egui::Order::Foreground)
+            // The guidance FRAME is painted on Order::Foreground by the layer
+            // painter. Buttons must paint ON TOP of that opaque frame, so they
+            // live one order above (Tooltip paints after Foreground), otherwise
+            // egui's same-order layer sorting can bury the clickable areas under
+            // the painted panel and they render invisible until hovered (the
+            // areas stay clickable but never paint on first draw).
+            .order(egui::Order::Tooltip)
             .fixed_pos(rect.min);
         // The guidance is painted (not widgets) so the editor stays fully
         // click-through; its TITLE and guidance text are carried as the
