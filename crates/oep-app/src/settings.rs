@@ -1015,7 +1015,7 @@ mod tests {
     #[test]
     fn update_check_path_resolves_to_config_dir_by_default() {
         assert_eq!(
-            update_check_config_path(&std::path::Path::new("/tmp")),
+            update_check_config_path(std::path::Path::new("/tmp")),
             std::path::PathBuf::from("/tmp/update-check.json"),
             "default (no OEP_UPDATE_SETTINGS): config-dir/update-check.json, \
              the checker's tier-3 file, by the same resolution order oep-update owns"
