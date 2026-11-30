@@ -130,6 +130,11 @@ impl App {
                     // buttons route through the same dispatch seam the palette
                     // uses; Customise / Reset ride the same row.
                     panels::toolbar::strip(ui);
+                    ui.separator();
+                    // UI-H4: the user preferences surface (theme, units,
+                    // autosave cadence, update-check toggle). A labelled
+                    // button opens the overlay; the toggle state is live.
+                    panels::prefs::host_button(ui);
                 });
                 panels::palette::show(ui.ctx(), app);
             },
@@ -218,6 +223,14 @@ impl App {
                 // the current context, from the registry hint priority).
                 ui.separator();
                 ui.label(panels::keymap::footer_text(ui.ctx()));
+                // UI-H4: the live units readout (the user's unit-system
+                // preference, mm default). Updates the next frame when the
+                // preference changes -- no restart needed.
+                ui.separator();
+                ui.label(
+                    egui::RichText::new(format!("units: {}", panels::prefs::active_unit(ui.ctx())))
+                        .weak(),
+                );
             },
         );
     }
@@ -323,6 +336,13 @@ impl eframe::App for App {
             }
         }
 
+        // UI-H4 UI-PREFS: apply the persisted/live theme every frame BEFORE
+        // the shell draws so a preference change (and a persisted-dark
+        // restart) renders immediately -- no restart needed when a preference
+        // flips. Fresh profiles resolve to light, which matches the startup
+        // install, so this is a no-op there.
+        panels::prefs::apply_theme(ui.ctx());
+
         egui::CentralPanel::default().show(ui, |ui| {
             self.show_shell(ui);
         });
@@ -332,6 +352,10 @@ impl eframe::App for App {
         // viewport's sketch-exit Escape in every context. When the overlay is
         // closed this consumes nothing, so all surfaces keep their Escape.
         panels::keymap::pre_escape(ui.ctx());
+
+        // UI-H4 UI-PREFS: the same early-Escape contract for the preferences
+        // overlay -- while it is open, Escape closes it (never trapped).
+        panels::prefs::pre_escape(ui.ctx());
 
         // UI-H2 UI-KEYMAP: the `?` toggle runs after the central panel (so a
         // focused text field - palette filter, doc recent - claims the
@@ -373,6 +397,12 @@ impl eframe::App for App {
         // reset). Drawn at top level like the keymap overlay so its Area is
         // never clipped by a region rect; closed it draws nothing.
         panels::toolbar::overlay(ui.ctx());
+
+        // UI-H4 UI-PREFS: the preferences overlay (theme, units, autosave
+        // cadence, update-check toggle + one-off disable offer). Drawn at top
+        // level, above the toolbar customise overlay so it never clips and the
+        // offer modal sits above every other layer; closed it draws nothing.
+        panels::prefs::overlay(ui.ctx());
 
         // The one input table (UI-B1 UI-INPUT-ROUTER) runs LAST so every
         // panel-owned key wins first this frame (palette Ctrl+K, doc panel
