@@ -14,6 +14,24 @@ branch (`ui/h3-toolbar`), source identical to what lands (head `b085866`).
 | `bash scripts/gate/precommit-gate.sh` | PASS (0) - pytest 559 passed / 28 skipped, cargo test green | `transcripts/gate/05-precommit.txt` |
 | `bash scripts/ui/shot.sh` | PASS (0) - golden `40883ce4...` byte-identical (deliberate refresh; superseded frame preserved) | `transcripts/gate/06-shot.txt` |
 
+## Merged wave head
+
+After landing onto `github/wave/ui-h` (no-ff merge `30c4b05`), the six-leg
+gate was re-run once on that merged head, same legs, all green. Transcripts
+under `transcripts/gate-merged/`:
+
+| Leg | Result | Transcript |
+|---|---|---|
+| `cargo fmt --all -- --check` | PASS (0) | `transcripts/gate-merged/01-fmt.txt` |
+| `cargo clippy --workspace --all-targets --keep-going -- -D warnings` | PASS (0) | `transcripts/gate-merged/02-clippy.txt` |
+| `cargo test --workspace` | PASS (0) - 8898 passed / 0 failed (toolbar suite included) | `transcripts/gate-merged/03-test-workspace.txt` |
+| `python3 scripts/licensing-check.py` | PASS (0) - 535 deps, boundary doc 34 rows in sync | `transcripts/gate-merged/04-licensing.txt` |
+| `bash scripts/gate/precommit-gate.sh` | PASS (0) - pytest 559 passed / 28 skipped, cargo test green | `transcripts/gate-merged/05-precommit.txt` |
+| `bash scripts/ui/shot.sh` | PASS (0) - golden `40883ce4...` byte-identical | `transcripts/gate-merged/06-shot.txt` |
+
+Remote read-back verified: `github/wave/ui-h` == local merged head
+`30c4b05ddb5ccf40691865e759a6369119ae5941`; `main` untouched.
+
 ## Notes
 
 - No gate script changed. No new run-time dependency: the toolbar tests are
