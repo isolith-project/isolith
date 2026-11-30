@@ -43,5 +43,3 @@ Remote read-back verified: `github/wave/ui-h` == local merged head
   superseded frame is preserved as
   `workstreams/modeler/ui/proof/ui-a2/ui-a2-golden-before-ui-h3.png`
   (+`.sha256`). Old golden sha `9dc53d10...`, new `40883ce4...`.
-- Merged-head re-run: documented in `transcripts/gate-merged/` after the
-  no-ff merge onto `github/wave/ui-h`.
