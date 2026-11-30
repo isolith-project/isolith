@@ -223,13 +223,9 @@ fn set_all_prefs_non_default(harness: &mut Harness<'_, app::App>) {
     {
         let drag = harness
             .query_all_by_role(egui::accesskit::Role::SpinButton)
-            .find_map(|n| {
+            .find(|n| {
                 let label = n.accesskit_node().label().unwrap_or_default();
-                if label.trim() == "Save every" {
-                    Some(n)
-                } else {
-                    None
-                }
+                label.trim() == "Save every"
             })
             .expect("the autosave DragValue renders as a labelled spin button");
         drag.set_value_accesskit(120.0);
@@ -383,7 +379,7 @@ fn autosave_cadence_preference_changes_actual_timing() {
         "working doc stayed dirty through the write: {short_report}"
     );
     assert!(
-        short_ms >= 1_500 && short_ms <= 5_000,
+        (1_500..=5_000).contains(&short_ms),
         "short-cadence write landed in [{short_ms} ms]; expected ~1.6 s"
     );
 

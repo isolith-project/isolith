@@ -487,8 +487,7 @@ pub fn overlay(ctx: &egui::Context) {
                         let save_every = ui.label(
                             egui::RichText::new("Save every").size(11.0),
                         );
-                        let desired_seconds =
-                            (st.prefs.autosave_interval_ms / 1000) as u64;
+                        let desired_seconds = st.prefs.autosave_interval_ms / 1000;
                         let mut secs = desired_seconds;
                         // Bind the widget's accessible name to a visible label
                         // (the same labelled-by idiom egui's own widgets use)
