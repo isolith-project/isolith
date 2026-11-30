@@ -8,8 +8,8 @@ Card: UI-H3 UI-TOOLBAR. Feature branch `ui/h3-toolbar` landed onto
 - Wave head before merge: `646074e` (UI-H2 UI-KEYMAP).
 - No-ff merge onto the wave: `30c4b05` (merge-UI-H3).
 - Landing/doc commits on top: `41e7d56` (landing record) and `e407ef1`
-  (gate-summary dedupe). `wave/ui-h` pushed to github: remote read-back
-  equals local HEAD `e407ef1a9b91448970b6fbe30ff40a72fb04df3f` (verified
+  (gate-summary dedupe) and `958929f` (this landing record; final head). `wave/ui-h` pushed to github: remote read-back
+  equals local HEAD `958929f8a735a0873de6f8c382b0700aa2cb21dd` (verified
   via `git ls-remote`). The merge's second parent is exactly the feature tip,
   so every feature commit rides the wave.
 
