@@ -517,6 +517,21 @@ enum ExitDisposition {
 
 static EXIT_DISPOSITION: Mutex<ExitDisposition> = Mutex::new(ExitDisposition::Clean);
 
+/// Process-wide lock serialising tests that mutate the shared `ISOLITH_*`
+/// env vars (`ISOLITH_CONFIG_DIR`, `ISOLITH_AUTOSAVE_INTERVAL_MS`).
+///
+/// The acceptance harness (`tests/prefs.rs` `EnvGuard`) and this module's own
+/// `interval_override_clamps_to_minimum` unit test both live in the SAME test
+/// binary (the harness `#[path]`-includes the app source, so the unit tests
+/// ship inside it). Without one shared lock, the unit test's set_var of
+/// `ISOLITH_AUTOSAVE_INTERVAL_MS` would leak into a concurrently-running
+/// acceptance app's `interval_ms()` read and silently override the persisted
+/// cadence the timing test asserts on. The lock lives here because this
+/// module owns the env seam; the harness acquires it through
+/// `app::autosave::AUTOSAVE_ENV_LOCK`.
+#[allow(dead_code)]
+pub static AUTOSAVE_ENV_LOCK: Mutex<()> = Mutex::new(());
+
 /// Record the exit disposition this process is heading to (poison-tolerant:
 /// a panicking holder must not take the guard actions down with it).
 fn set_exit_disposition(d: ExitDisposition) {
@@ -1195,6 +1210,13 @@ mod tests {
 
     #[test]
     fn interval_override_clamps_to_minimum() {
+        // Hold the process-wide env lock for the WHOLE test so the env
+        // mutations below can never race a sibling acceptance test's
+        // `interval_ms()` read in the same test binary (the harness
+        // `#[path]`-includes this source, so both run in one process).
+        let _env = AUTOSAVE_ENV_LOCK
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         // Point the config dir at a throwaway so a real ~/.config/isolith
         // never leaks into this assertion (interval_ms now also reads the
         // persisted prefs preference).
@@ -1203,6 +1225,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&cfgdir);
         std::fs::create_dir_all(&cfgdir).unwrap();
         let _prev = std::env::var_os("ISOLITH_CONFIG_DIR");
+        let _prev_ms = std::env::var_os("ISOLITH_AUTOSAVE_INTERVAL_MS");
         std::env::set_var("ISOLITH_CONFIG_DIR", &cfgdir);
 
         unsafe { std::env::remove_var("ISOLITH_AUTOSAVE_INTERVAL_MS") };
@@ -1226,10 +1249,19 @@ mod tests {
         unsafe { std::env::set_var("ISOLITH_AUTOSAVE_INTERVAL_MS", "2000") };
         assert_eq!(interval_ms(), 2000, "env override still wins");
 
+        // Restore BOTH env vars to their prior values (hermeticity: a leaked
+        // `ISOLITH_AUTOSAVE_INTERVAL_MS` would silently override the persisted
+        // cadence of the next acceptance test in this process).
         match _prev {
             Some(v) => std::env::set_var("ISOLITH_CONFIG_DIR", v),
             None => std::env::remove_var("ISOLITH_CONFIG_DIR"),
         }
+        match _prev_ms {
+            Some(v) => std::env::set_var("ISOLITH_AUTOSAVE_INTERVAL_MS", v),
+            None => std::env::remove_var("ISOLITH_AUTOSAVE_INTERVAL_MS"),
+        }
         let _ = std::fs::remove_dir_all(&cfgdir);
+        // The env lock guard drops after the scratch dir cleanup, keeping the
+        // restore-and-cleanup atomic against a racing sibling's read.
     }
 }

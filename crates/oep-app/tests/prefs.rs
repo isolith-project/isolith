@@ -80,10 +80,14 @@ struct EnvGuard {
 
 impl EnvGuard {
     fn set(key: &'static str, value: &Path) -> Self {
-        static LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+        // One process-wide env lock shared with the autosave unit tests that
+        // mutate `ISOLITH_AUTOSAVE_INTERVAL_MS`/`ISOLITH_CONFIG_DIR` in the
+        // same test binary (this suite `#[path]`-includes src/app.rs, so the
+        // unit tests ship inside it). Sharing ONE lock means the unit test's
+        // env mutation can never race this harness's env reads at frame time.
         // Poison-tolerant: a panicked sibling test must not cascade-fail the
         // whole suite (the lock still serialises the env var across tests).
-        let lock = LOCK
+        let lock = app::autosave::AUTOSAVE_ENV_LOCK
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
         let previous = std::env::var_os(key);
