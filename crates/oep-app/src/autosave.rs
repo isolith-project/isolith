@@ -420,15 +420,24 @@ pub fn unclean_marker_path(config_dir: &Path) -> PathBuf {
     autosave_dir(config_dir).join(UNCLEAN_MARKER_NAME)
 }
 
-/// The cadence in milliseconds (env override, clamped to at least
-/// [`MIN_INTERVAL_MS`] so the cadence stays bounded).
+/// The cadence in milliseconds: the `ISOLITH_AUTOSAVE_INTERVAL_MS` env
+/// override wins (the deterministic-capture/crash seam, unchanged), else the
+/// persisted `autosave_interval_ms` preference (UI-H4; the shell default is
+/// [`AUTOSAVE_INTERVAL_MS`] and the prefs surface bounds it to the documented
+/// range), else the shipped default. Either way the result is clamped to at
+/// least [`MIN_INTERVAL_MS`] so the cadence stays bounded.
 fn interval_ms() -> u64 {
     if let Ok(raw) = std::env::var("ISOLITH_AUTOSAVE_INTERVAL_MS") {
         if let Ok(ms) = raw.trim().parse::<u64>() {
             return ms.max(MIN_INTERVAL_MS);
         }
     }
-    AUTOSAVE_INTERVAL_MS
+    let cfg_dir = app_config_dir();
+    let prefs = super::panels::settings::load_prefs_config(&cfg_dir);
+    prefs.autosave_interval_ms.clamp(
+        MIN_INTERVAL_MS,
+        crate::app::panels::settings::PREFS_AUTOSAVE_MAX_MS,
+    )
 }
 
 /// Enforce the recovery-file size bound (the testable half of `write_recovery`
@@ -1186,11 +1195,41 @@ mod tests {
 
     #[test]
     fn interval_override_clamps_to_minimum() {
+        // Point the config dir at a throwaway so a real ~/.config/isolith
+        // never leaks into this assertion (interval_ms now also reads the
+        // persisted prefs preference).
+        let cfgdir =
+            std::env::temp_dir().join(format!("isolith-autosave-interval-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&cfgdir);
+        std::fs::create_dir_all(&cfgdir).unwrap();
+        let _prev = std::env::var_os("ISOLITH_CONFIG_DIR");
+        std::env::set_var("ISOLITH_CONFIG_DIR", &cfgdir);
+
         unsafe { std::env::remove_var("ISOLITH_AUTOSAVE_INTERVAL_MS") };
         assert_eq!(interval_ms(), AUTOSAVE_INTERVAL_MS);
         unsafe { std::env::set_var("ISOLITH_AUTOSAVE_INTERVAL_MS", "50") };
         assert_eq!(interval_ms(), MIN_INTERVAL_MS, "sub-1s clamped");
         unsafe { std::env::set_var("ISOLITH_AUTOSAVE_INTERVAL_MS", "2000") };
         assert_eq!(interval_ms(), 2000);
+
+        // The persisted preference is consulted when no env override is set:
+        // a prefs.conf cadence wins over the shipped default (the UI-H4
+        // surface that edits it) and clamps into the documented bound.
+        let custom = super::super::panels::settings::PrefsConfig {
+            autosave_interval_ms: 5_000,
+            ..Default::default()
+        };
+        super::super::panels::settings::save_prefs_config(&cfgdir, &custom).unwrap();
+        unsafe { std::env::remove_var("ISOLITH_AUTOSAVE_INTERVAL_MS") };
+        assert_eq!(interval_ms(), 5_000, "persisted pref cadence honoured");
+        // And the env override still beats the persisted preference (tests).
+        unsafe { std::env::set_var("ISOLITH_AUTOSAVE_INTERVAL_MS", "2000") };
+        assert_eq!(interval_ms(), 2000, "env override still wins");
+
+        match _prev {
+            Some(v) => std::env::set_var("ISOLITH_CONFIG_DIR", v),
+            None => std::env::remove_var("ISOLITH_CONFIG_DIR"),
+        }
+        let _ = std::fs::remove_dir_all(&cfgdir);
     }
 }

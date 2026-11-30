@@ -192,6 +192,480 @@ pub fn save_vault_config(config_dir: &std::path::Path, cfg: &VaultConfig) -> std
 }
 
 // ---------------------------------------------------------------------------
+// UI-H4 UI-PREFS: user preferences (theme / units / autosave cadence) and the
+// decision #20 update-check toggle.
+//
+// These are the preferences the wave-H surface edits and persists through the
+// SAME settings surface this module already owns (key=value text files in the
+// app config dir, beside `layout.conf`, `vault.conf`, `toolbar.conf`). There
+// is no second settings mechanism: [`PrefsConfig`] is a `prefs.conf` text
+// record in the identical house style, and a fresh profile (no file) resolves
+// to [`PrefsConfig::default`] exactly like the toolbar's fresh-profile rule.
+//
+// THEME: light is the standing default (the product's rule); `theme=dark`
+// flips to the dark palette. [`autosave_interval_ms`] is the autosave cadence
+// the autosave layer reads (its `MIN_INTERVAL_MS` floor stays a hard clamp),
+// and `unit` is the unit-system symbol the app models (`oep_geo::units`),
+// defaulting to the canonical millimetre.
+//
+// UPDATE CHECK (decision #20): the widget toggle persists through the SAME
+// persisted settings file `oep_update::config` already reads and writes at
+// its tier-3 settings path (`update-check.json`, `OEP_UPDATE_SETTINGS` env
+// wins, else the app config dir) -- so flipping the toggle here changes
+// exactly the file the existing checker resolves, and the resolution ORDER
+// (config file -> OEP_UPDATE_* env -> this persisted file -> build default ->
+// Off) stays entirely in `oep_update` and is not forked. This module only
+// reads/writes the persisted tier; it never reimplements precedence. The
+// one-off disable offer (a failed check offers once to turn checking off;
+// the answer persists) rides the same `update-offers.json` ledger
+// `oep_update::offer` uses, so the answer is shared across surfaces.
+// ---------------------------------------------------------------------------
+
+use oep_geo::units::LengthUnit;
+
+/// The shell's autosave cadence default: THE autosave layer's own shipped
+/// default ([`crate::app::autosave::AUTOSAVE_INTERVAL_MS`]), re-exported here
+/// as the single source of truth for the prefs surface. The autosave interval
+/// never drifts between the two halves because there is only one constant.
+pub const PREFS_AUTOSAVE_DEFAULT_MS: u64 = crate::app::autosave::AUTOSAVE_INTERVAL_MS;
+/// Hard floor for the autosave cadence preference (the autosave layer's own
+/// minimum; its clamp is the enforcement backstop).
+pub const PREFS_AUTOSAVE_MIN_MS: u64 = crate::app::autosave::MIN_INTERVAL_MS;
+/// Hard ceiling for the autosave cadence preference (one hour).
+pub const PREFS_AUTOSAVE_MAX_MS: u64 = 3_600_000;
+
+/// The persisted user preferences record.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PrefsConfig {
+    /// The theme mode (`light` default). `Mode::Dark` persists as `theme=dark`.
+    pub theme: oep_ui_theme::Mode,
+    /// The unit-system symbol the app models (a [`LengthUnit`] symbol, `mm`
+    /// default -- the canonical base). Unknown symbols fall back to mm.
+    pub unit: String,
+    /// The autosave cadence in milliseconds, bounded to
+    /// [`PREFS_AUTOSAVE_MIN_MS`..=`PREFS_AUTOSAVE_MAX_MS`].
+    pub autosave_interval_ms: u64,
+}
+
+impl Default for PrefsConfig {
+    fn default() -> Self {
+        Self {
+            theme: oep_ui_theme::Mode::Light,
+            unit: "mm".to_string(),
+            autosave_interval_ms: PREFS_AUTOSAVE_DEFAULT_MS,
+        }
+    }
+}
+
+impl PrefsConfig {
+    /// The theme [`LengthUnit`] parsed from `unit` (falls back to the
+    /// canonical millimetre on any unknown symbol). Harness-facing: the
+    /// surface reads the string symbol directly, so this accessor is
+    /// exercised by the settings tests instead of the binary build.
+    #[allow(dead_code)]
+    pub fn length_unit(&self) -> LengthUnit {
+        LengthUnit::parse(&self.unit).unwrap_or(LengthUnit::CANONICAL)
+    }
+}
+
+/// File name of the persisted preferences (`prefs.conf` in the config dir,
+/// beside `vault.conf` / `toolbar.conf`).
+pub const PREFS_CONFIG_FILE: &str = "prefs.conf";
+
+/// Path of the persisted preferences file inside `config_dir`.
+pub fn prefs_config_path(config_dir: &std::path::Path) -> std::path::PathBuf {
+    config_dir.join(PREFS_CONFIG_FILE)
+}
+
+/// Serialise preferences to the persisted key=value text form.
+pub fn prefs_config_as_text(cfg: &PrefsConfig) -> String {
+    let theme = match cfg.theme {
+        oep_ui_theme::Mode::Light => "light",
+        oep_ui_theme::Mode::Dark => "dark",
+    };
+    format!(
+        "theme={theme}\nunit={}\nautosave_interval_ms={}\n",
+        cfg.unit, cfg.autosave_interval_ms
+    )
+}
+
+/// Parse the persisted text form back. Unknown or malformed lines are ignored;
+/// `theme`/`unit`/`autosave_interval_ms` fall back to their defaults, and the
+/// cadence is clamped into the documented bound (a hand-edited file can never
+/// drive the autosave interval out of range).
+pub fn prefs_config_from_text(text: &str) -> PrefsConfig {
+    let mut cfg = PrefsConfig::default();
+    for line in text.lines() {
+        let Some((key, value)) = line.split_once('=') else {
+            continue;
+        };
+        match key.trim() {
+            "theme" => {
+                if value.trim() == "dark" {
+                    cfg.theme = oep_ui_theme::Mode::Dark;
+                }
+            }
+            "unit" => {
+                let unit = value.trim().to_string();
+                if LengthUnit::parse(&unit).is_some() {
+                    cfg.unit = unit;
+                }
+            }
+            "autosave_interval_ms" => {
+                if let Ok(ms) = value.trim().parse::<u64>() {
+                    cfg.autosave_interval_ms =
+                        ms.clamp(PREFS_AUTOSAVE_MIN_MS, PREFS_AUTOSAVE_MAX_MS);
+                }
+            }
+            _ => {}
+        }
+    }
+    cfg
+}
+
+/// Load the persisted preferences from `config_dir` (defaults when the file
+/// is missing, unreadable, or does not parse -- a fresh profile).
+pub fn load_prefs_config(config_dir: &std::path::Path) -> PrefsConfig {
+    std::fs::read_to_string(prefs_config_path(config_dir))
+        .map(|text| prefs_config_from_text(&text))
+        .unwrap_or_default()
+}
+
+/// Persist the preferences into `config_dir`. `I/O` error propagates so the
+/// surface can report an honest refusal when the config dir is not writable;
+/// the parent directory must exist (the app bootstraps it).
+pub fn save_prefs_config(config_dir: &std::path::Path, cfg: &PrefsConfig) -> std::io::Result<()> {
+    std::fs::write(prefs_config_path(config_dir), prefs_config_as_text(cfg))
+}
+
+// ---------------------------------------------------------------------------
+// Decision #20 update-check seam (read/write only, never a resolution fork).
+// ---------------------------------------------------------------------------
+
+/// File name of the persisted update-check settings (`update-check.json`,
+/// the tier-3 persisted file `oep_update::config::resolve()` reads).
+pub const UPDATE_CHECK_CONFIG_FILE: &str = "update-check.json";
+
+/// Resolve the persisted update-check settings path: `OEP_UPDATE_SETTINGS`
+/// wins (the same override `oep_update::config::settings_path_from` honours),
+/// else `<config_dir>/update-check.json`. In production the app config dir IS
+/// `~/.config/isolith`, the same default `oep_update` resolves, so the toggle
+/// and the checker always agree on the file.
+pub fn update_check_config_path(config_dir: &std::path::Path) -> std::path::PathBuf {
+    if let Some(p) = std::env::var_os("OEP_UPDATE_SETTINGS") {
+        let p = std::path::PathBuf::from(p);
+        if !p.as_os_str().is_empty() {
+            return p;
+        }
+    }
+    config_dir.join(UPDATE_CHECK_CONFIG_FILE)
+}
+
+/// The persisted update-check toggle state.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct UpdateCheckPref {
+    /// Whether the user has update checking enabled in the persisted file.
+    pub enabled: bool,
+}
+
+/// Read the persisted update-check toggle. Missing/empty/corrupt resolves to
+/// the `enabled:false` never-configured state; the persisted file's `enabled`
+/// field is a JSON boolean (the shape `oep_update::config` writes/reads).
+pub fn load_update_check_pref(config_dir: &std::path::Path) -> UpdateCheckPref {
+    let text = match std::fs::read_to_string(update_check_config_path(config_dir)) {
+        Ok(t) => t,
+        Err(_) => return UpdateCheckPref::default(),
+    };
+    UpdateCheckPref {
+        enabled: parse_enabled_json(&text),
+    }
+}
+
+/// Write the persisted update-check toggle (`{"enabled": <bool>}`), preserving
+/// any other fields already in the file (`source`, `public_key`, ...) so the
+/// checker's tier-3 settings keep whatever the admin/user layered on them.
+/// Writes are best-effort; an unwritable config dir is an honest `Err`.
+pub fn save_update_check_pref(config_dir: &std::path::Path, enabled: bool) -> std::io::Result<()> {
+    let path = update_check_config_path(config_dir);
+    let text = std::fs::read_to_string(&path).unwrap_or_default();
+    let updated = if text.trim().is_empty() {
+        // Fresh write: the canonical persisted shape the checker parses.
+        format!("{{\n  \"enabled\": {},\n  \"source\": null\n}}\n", enabled)
+    } else {
+        // Flip just the flag, keep every other field and byte.
+        flip_enabled_field(&text, enabled)
+    };
+    std::fs::write(&path, updated)
+}
+
+/// Minimal JSON `"enabled": <bool>` reader (the one field the toggle owns);
+/// anything unparsable -> `false` (never panic, never guess).
+fn parse_enabled_json(text: &str) -> bool {
+    let bytes = text.as_bytes();
+    let mut i = 0;
+    while i + b"\"enabled\"".len() <= bytes.len() {
+        if &bytes[i..i + b"\"enabled\"".len()] == b"\"enabled\"" {
+            let mut j = i + b"\"enabled\"".len();
+            while j < bytes.len() && bytes[j].is_ascii_whitespace() {
+                j += 1;
+            }
+            if bytes.get(j) == Some(&b':') {
+                j += 1;
+                while j < bytes.len() && bytes[j].is_ascii_whitespace() {
+                    j += 1;
+                }
+                return bytes.get(j) == Some(&b't') && bytes.get(j + 1) == Some(&b'r');
+            }
+        }
+        i += 1;
+    }
+    false
+}
+
+/// Flip the `"enabled": true|false` token in existing JSON text, preserving
+/// every other byte (so `source`, keys, pretty-formatting all survive). When
+/// the token is absent or unparsable the whole text is replaced with the
+/// canonical fresh shape for `to`.
+fn flip_enabled_field(text: &str, to: bool) -> String {
+    let bytes = text.as_bytes();
+    let needle = b"\"enabled\"";
+    let mut i = 0;
+    while i + needle.len() <= bytes.len() {
+        if &bytes[i..i + needle.len()] == needle {
+            let mut j = i + needle.len();
+            while j < bytes.len() && bytes[j].is_ascii_whitespace() {
+                j += 1;
+            }
+            if bytes.get(j) == Some(&b':') {
+                j += 1;
+                while j < bytes.len() && bytes[j].is_ascii_whitespace() {
+                    j += 1;
+                }
+                let tok_len = if bytes.get(j) == Some(&b't') {
+                    4
+                } else if bytes.get(j) == Some(&b'f') {
+                    5
+                } else {
+                    break;
+                };
+                let new_tok = if to { "true" } else { "false" };
+                let mut out = String::with_capacity(text.len());
+                out.push_str(&text[..j]);
+                out.push_str(new_tok);
+                out.push_str(&text[j + tok_len..]);
+                return out;
+            }
+        }
+        i += 1;
+    }
+    format!("{{\n  \"enabled\": {},\n  \"source\": null\n}}\n", to)
+}
+
+fn find_subslice(haystack: &[u8], needle: &[u8]) -> Option<usize> {
+    if needle.is_empty() || needle.len() > haystack.len() {
+        return None;
+    }
+    haystack.windows(needle.len()).position(|w| w == needle)
+}
+
+// ---------------------------------------------------------------------------
+// Decision #20 one-off disable offer ledger (mirrors `oep_update::offer`).
+// ---------------------------------------------------------------------------
+
+/// File name of the one-off disable-offer ledger (`update-offers.json`, the
+/// exact file `oep_update::offer::OfferLedger` persists to beside the settings
+/// file, schema `isolith.update-offers.v1`).
+pub const UPDATE_OFFERS_FILE: &str = "update-offers.json";
+
+/// The two failed-check conditions that trigger a one-off disable offer
+/// (keys match `oep_update::offer::OfferCondition`).
+///
+/// `#[allow(dead_code)]`: the shipped binary surfaces these (report oracle,
+/// offer rendering) but never RUNS an update check -- the checker lives in
+/// `oep-update` -- so the variants are only constructed by the settings tests
+/// and the acceptance harness seam, the same pattern as every panel oracle.
+#[allow(dead_code)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum OfferCondition {
+    /// The update source could not be reached.
+    Unreachable,
+    /// The update source could not be trusted.
+    Untrusted,
+}
+
+impl OfferCondition {
+    pub fn key(self) -> &'static str {
+        match self {
+            OfferCondition::Unreachable => "unreachable",
+            OfferCondition::Untrusted => "untrusted",
+        }
+    }
+}
+
+/// The stored answer for a condition (serialised exactly as `OfferAnswer`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum OfferAnswer {
+    /// Turn update checking off (`Accepted`).
+    Accepted,
+    /// Keep checking, never ask again about this condition (`Declined`).
+    Declined,
+}
+
+impl OfferAnswer {
+    fn json(self) -> &'static str {
+        match self {
+            OfferAnswer::Accepted => "Accepted",
+            OfferAnswer::Declined => "Declined",
+        }
+    }
+}
+
+/// Path of the offer ledger: `OEP_UPDATE_OFFERS` wins, else
+/// `<config-dir>/update-offers.json` (the `oep_update::offer` default beside
+/// the settings file).
+pub fn update_offers_path(config_dir: &std::path::Path) -> std::path::PathBuf {
+    if let Some(p) = std::env::var_os("OEP_UPDATE_OFFERS") {
+        let p = std::path::PathBuf::from(p);
+        if !p.as_os_str().is_empty() {
+            return p;
+        }
+    }
+    config_dir.join(UPDATE_OFFERS_FILE)
+}
+
+/// Load the offer ledger (missing/corrupt -> empty, never a failure: an offer
+/// banner must not break the surface).
+fn load_offers(config_dir: &std::path::Path) -> std::collections::BTreeMap<String, String> {
+    let text = std::fs::read_to_string(update_offers_path(config_dir)).unwrap_or_default();
+    parse_offers_json(&text)
+}
+
+/// Parse the offer-ledger JSON (`{"schema":..., "answers": {cond: answer}}`).
+fn parse_offers_json(text: &str) -> std::collections::BTreeMap<String, String> {
+    let bytes = text.as_bytes();
+    let mut answers = std::collections::BTreeMap::new();
+    // Locate `"answers"` then read `cond: "Accepted"|"Declined"` pairs in a
+    // tiny tolerant token scan.
+    let Some(start) = find_subslice(bytes, b"\"answers\"") else {
+        return answers;
+    };
+    let mut i = start + b"\"answers\"".len();
+    let b = bytes;
+    // skip ws + ':'
+    let skip_ws = |i: &mut usize| {
+        while *i < b.len() && b[*i].is_ascii_whitespace() {
+            *i += 1;
+        }
+    };
+    skip_ws(&mut i);
+    if i < b.len() && b[i] == b':' {
+        i += 1;
+    }
+    skip_ws(&mut i);
+    if i >= b.len() || b[i] != b'{' {
+        return answers;
+    }
+    i += 1;
+    loop {
+        skip_ws(&mut i);
+        if i >= b.len() {
+            break;
+        }
+        if b[i] == b'}' {
+            break;
+        }
+        if b[i] != b'"' {
+            i += 1;
+            continue;
+        }
+        let key = read_json_string(b, &mut i);
+        skip_ws(&mut i);
+        if i < b.len() && b[i] == b':' {
+            i += 1;
+        }
+        skip_ws(&mut i);
+        let value = if i < b.len() && b[i] == b'"' {
+            read_json_string(b, &mut i)
+        } else {
+            // tolerate bare Accepted/Declined
+            let s = i;
+            while i < b.len() && (b[i].is_ascii_alphanumeric()) {
+                i += 1;
+            }
+            String::from_utf8_lossy(&b[s..i]).to_string()
+        };
+        answers.insert(key, value);
+        skip_ws(&mut i);
+        if i < b.len() && b[i] == b',' {
+            i += 1;
+        }
+    }
+    answers
+}
+
+/// Read a JSON string starting at the opening quote at `i`; advances `i`.
+fn read_json_string(b: &[u8], i: &mut usize) -> String {
+    if *i >= b.len() || b[*i] != b'"' {
+        return String::new();
+    }
+    *i += 1;
+    let mut out = String::new();
+    while *i < b.len() {
+        let c = b[*i];
+        if c == b'"' {
+            *i += 1;
+            break;
+        }
+        if c == b'\\' && *i + 1 < b.len() {
+            let n = b[*i + 1];
+            out.push(match n {
+                b'"' => '"',
+                b'\\' => '\\',
+                b'n' => '\n',
+                b'r' => '\r',
+                b't' => '\t',
+                other => other as char,
+            });
+            *i += 2;
+        } else {
+            out.push(c as char);
+            *i += 1;
+        }
+    }
+    out
+}
+
+/// Whether an offer should be shown for `condition`: the condition is one of
+/// the tracked failed-check conditions AND the user has not answered it yet.
+pub fn offer_pending(config_dir: &std::path::Path, condition: OfferCondition) -> bool {
+    !load_offers(config_dir).contains_key(condition.key())
+}
+
+/// Record the user's answer for `condition` and persist (best effort: a
+/// read-only config dir must not break the surface). Accepting is paired with
+/// [`save_update_check_pref`] (the caller disables checking), exactly like
+/// `oep_update::offer`'s accept path.
+pub fn record_offer_answer(
+    config_dir: &std::path::Path,
+    condition: OfferCondition,
+    answer: OfferAnswer,
+) -> std::io::Result<()> {
+    let mut answers = load_offers(config_dir);
+    answers.insert(condition.key().to_string(), answer.json().to_string());
+    let mut text =
+        String::from("{\n  \"schema\": \"isolith.update-offers.v1\",\n  \"answers\": {\n");
+    for (i, (k, v)) in answers.iter().enumerate() {
+        text.push_str(&format!("    {:?}: {:?}", k, v));
+        if i + 1 < answers.len() {
+            text.push(',');
+        }
+        text.push('\n');
+    }
+    text.push_str("  }\n}\n");
+    std::fs::write(update_offers_path(config_dir), text)
+}
+
+// ---------------------------------------------------------------------------
 // UI-H3 UI-TOOLBAR settings surface (main-toolbar arrangement persistence).
 //
 // The toolbar arrangement (an ordered list of registered command names) is the
@@ -443,6 +917,205 @@ mod tests {
                 ]
             },
             "empty segments are dropped, valid order kept"
+        );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    // ---------------------------------------------------------------------
+    // UI-H4 UI-PREFS: the preferences record round-trips through text and a
+    // "restart" (save then fresh load), fresh-profile defaults are light theme
+    // and the documented cadence, and the cadence is bounded on load.
+    // ---------------------------------------------------------------------
+
+    fn prefs_scratch(tag: &str) -> std::path::PathBuf {
+        let dir = std::env::temp_dir().join(format!(
+            "isolith-prefs-{}-{tag}-{}",
+            std::process::id(),
+            std::thread::current().name().unwrap_or("test")
+        ));
+        std::fs::create_dir_all(&dir).expect("scratch config dir");
+        dir
+    }
+
+    #[test]
+    fn prefs_defaults_are_light_mm_and_documented_cadence() {
+        let cfg = PrefsConfig::default();
+        assert_eq!(cfg.theme, oep_ui_theme::Mode::Light, "light is the default");
+        assert_eq!(cfg.unit, "mm", "canonical millimetre is the default");
+        assert_eq!(
+            cfg.autosave_interval_ms, PREFS_AUTOSAVE_DEFAULT_MS,
+            "the documented default cadence is 30s"
+        );
+        // The two surfaces ARE one: the prefs default literal IS the autosave
+        // layer's shipped default (a single constant, re-exported -- they can
+        // never drift by construction).
+        assert_eq!(
+            PREFS_AUTOSAVE_DEFAULT_MS,
+            crate::app::autosave::AUTOSAVE_INTERVAL_MS
+        );
+        assert_eq!(PREFS_AUTOSAVE_MIN_MS, crate::app::autosave::MIN_INTERVAL_MS);
+    }
+
+    #[test]
+    fn prefs_round_trip_through_text_and_file() {
+        let custom = PrefsConfig {
+            theme: oep_ui_theme::Mode::Dark,
+            unit: "in".to_string(),
+            autosave_interval_ms: 120_000,
+        };
+        let parsed = prefs_config_from_text(&prefs_config_as_text(&custom));
+        assert_eq!(parsed, custom, "text round trip");
+        assert_eq!(parsed.length_unit(), oep_geo::units::LengthUnit::Inch);
+
+        let dir = prefs_scratch("roundtrip");
+        save_prefs_config(&dir, &custom).expect("save prefs");
+        assert_eq!(
+            load_prefs_config(&dir),
+            custom,
+            "persisted prefs reload (a restart sees the same values)"
+        );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn prefs_missing_or_malformed_falls_back_to_defaults_and_clamps() {
+        let dir = prefs_scratch("fallback");
+        assert_eq!(load_prefs_config(&dir), PrefsConfig::default());
+        // Malformed lines (unknown theme/unit) are ignored; a valid numeric
+        // cadence clamps into the documented bound (never below the floor).
+        let parsed = prefs_config_from_text("theme=warp\nunit=parsec\nautosave_interval_ms=2\n");
+        assert_eq!(parsed.theme, oep_ui_theme::Mode::Light);
+        assert_eq!(parsed.unit, "mm");
+        assert_eq!(
+            parsed.autosave_interval_ms, PREFS_AUTOSAVE_MIN_MS,
+            "a 2 ms cadence clamps to the 1 s floor"
+        );
+        let big = prefs_config_from_text("autosave_interval_ms=99999999\n");
+        assert_eq!(big.autosave_interval_ms, PREFS_AUTOSAVE_MAX_MS);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    // ---------------------------------------------------------------------
+    // UI-H4 update-check seam: the toggle writes/reads the SAME persisted
+    // settings file the checker resolves (decision #20), preserving any
+    // existing fields byte-for-byte when flipping the flag.
+    // ---------------------------------------------------------------------
+
+    #[test]
+    fn update_check_path_honours_override_env() {
+        unsafe { std::env::remove_var("OEP_UPDATE_SETTINGS") };
+        let dir = prefs_scratch("envpath");
+        assert_eq!(
+            update_check_config_path(&dir),
+            dir.join("update-check.json"),
+            "default: config-dir/update-check.json (the checker's tier-3 file)"
+        );
+        unsafe { std::env::set_var("OEP_UPDATE_SETTINGS", "/srv/updates/update-check.json") };
+        assert_eq!(
+            update_check_config_path(&dir),
+            std::path::PathBuf::from("/srv/updates/update-check.json"),
+            "OEP_UPDATE_SETTINGS wins (the same override the checker honours)"
+        );
+        unsafe { std::env::remove_var("OEP_UPDATE_SETTINGS") };
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn update_check_toggle_round_trips_and_preserves_other_fields() {
+        let dir = prefs_scratch("toggle");
+        // Fresh: never-configured is off.
+        assert_eq!(
+            load_update_check_pref(&dir),
+            UpdateCheckPref { enabled: false }
+        );
+        // Enable: canonical persisted shape.
+        save_update_check_pref(&dir, true).expect("enable");
+        assert_eq!(
+            load_update_check_pref(&dir),
+            UpdateCheckPref { enabled: true }
+        );
+        let text = std::fs::read_to_string(update_check_config_path(&dir)).unwrap();
+        assert!(text.contains("\"enabled\": true"), "file content: {text}");
+
+        // Flip off through the same seam: the flag flips, other fields stay.
+        save_update_check_pref(&dir, false).expect("disable");
+        let text = std::fs::read_to_string(update_check_config_path(&dir)).unwrap();
+        assert!(text.contains("\"enabled\": false"), "file content: {text}");
+        assert!(
+            text.contains("\"source\": null"),
+            "source preserved: {text}"
+        );
+        assert_eq!(
+            load_update_check_pref(&dir),
+            UpdateCheckPref { enabled: false }
+        );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn update_check_flip_canaries_fields() {
+        // A file with extra fields must keep them byte-for-byte when the flag
+        // is flipped (the checker reads source/public_key from the same file).
+        let dir = prefs_scratch("preserve");
+        let seeded = "{\n  \"enabled\": true,\n  \"source\": {\"url\": \"https://x/b.json\"},\n  \"public_key\": \"aa\"\n}\n";
+        std::fs::write(update_check_config_path(&dir), seeded).unwrap();
+        save_update_check_pref(&dir, false).expect("disable");
+        let text = std::fs::read_to_string(update_check_config_path(&dir)).unwrap();
+        assert!(text.contains("\"enabled\": false"), "flag flipped: {text}");
+        assert!(
+            text.contains("\"source\": {\"url\": \"https://x/b.json\"}"),
+            "source preserved: {text}"
+        );
+        assert!(
+            text.contains("\"public_key\": \"aa\""),
+            "pubkey preserved: {text}"
+        );
+        assert_eq!(
+            load_update_check_pref(&dir),
+            UpdateCheckPref { enabled: false }
+        );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    // ---------------------------------------------------------------------
+    // UI-H4 one-off disable-offer ledger (decision #20: offer once, answer
+    // persists, never re-asks a condition that has been answered).
+    // ---------------------------------------------------------------------
+
+    #[test]
+    fn offer_ledger_answers_persist_and_pending_respects_them() {
+        let dir = prefs_scratch("offer");
+        assert!(offer_pending(&dir, OfferCondition::Unreachable));
+        assert!(offer_pending(&dir, OfferCondition::Untrusted));
+
+        record_offer_answer(&dir, OfferCondition::Unreachable, OfferAnswer::Declined).unwrap();
+        assert!(
+            !offer_pending(&dir, OfferCondition::Unreachable),
+            "declined unreachable never re-asks"
+        );
+        assert!(
+            offer_pending(&dir, OfferCondition::Untrusted),
+            "an unrelated condition still offers"
+        );
+
+        // A brand-new ledger over the same file sees the persisted answer.
+        record_offer_answer(&dir, OfferCondition::Untrusted, OfferAnswer::Accepted).unwrap();
+        assert!(!offer_pending(&dir, OfferCondition::Untrusted));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn offer_ledger_file_is_shareable_with_oep_update() {
+        // The ledger file shape (schema + per-condition key) is exactly what
+        // oep_update::offer persists; assert the written bytes carry the
+        // schema and the condition keys the checker surfaces use.
+        let dir = prefs_scratch("offershare");
+        record_offer_answer(&dir, OfferCondition::Unreachable, OfferAnswer::Accepted).unwrap();
+        let text = std::fs::read_to_string(update_offers_path(&dir)).unwrap();
+        assert!(text.contains("isolith.update-offers.v1"), "schema: {text}");
+        assert!(
+            text.contains("\"unreachable\": \"Accepted\""),
+            "answer: {text}"
         );
         let _ = std::fs::remove_dir_all(&dir);
     }
