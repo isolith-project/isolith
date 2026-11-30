@@ -14,6 +14,17 @@ branch (`ui/h2-keymap`), source identical to what lands.
 | `bash scripts/gate/precommit-gate.sh` | PASS (0) - pytest 559 passed / 28 skipped, cargo test green | `transcripts/gate/05-precommit.txt` |
 | `bash scripts/ui/shot.sh` | PASS (0) - golden `9dc53d10...` byte-identical (deliberate refresh; superseded frame preserved) | `transcripts/gate/06-shot.txt` |
 
+## Merged wave head (after picking up UI-H1B)
+
+The wave advanced while this card ran (UI-H1B A11Y-NAMES landed). The feature
+branch merged STEP-0 `github/wave/ui-h` and the six-leg gate was re-run once
+on that merged head (commit `917c44c`), same legs, all green: fmt 0, clippy
+`-D warnings` 0, workspace 8635 passed / 0 failed (keymap 186, a11y_audit
+184), licensing 535 deps / 34 rows in sync, precommit pytest 559/28 + cargo
+test green, shot golden `9dc53d10...` byte-identical (UI-H1B changed only
+AccessKit names, no pixel). The two 1600x1000 keymap captures re-verified
+byte-identical on the merged head.
+
 ## Notes
 
 - No gate script changed. No new run-time dependency: `egui_kittest` was
