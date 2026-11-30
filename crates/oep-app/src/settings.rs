@@ -841,8 +841,9 @@ mod tests {
     #[test]
     fn vault_config_missing_or_malformed_falls_back_to_none() {
         let dir = std::env::temp_dir().join(format!(
-            "isolith-vault-settings-missing-{}",
-            std::process::id()
+            "isolith-vault-settings-missing-{}-{}",
+            std::process::id(),
+            std::thread::current().name().unwrap_or("test")
         ));
         std::fs::create_dir_all(&dir).expect("scratch config dir");
         assert_eq!(load_vault_config(&dir), VaultConfig::default());
@@ -895,8 +896,9 @@ mod tests {
     #[test]
     fn toolbar_config_missing_or_malformed_falls_back_to_empty() {
         let dir = std::env::temp_dir().join(format!(
-            "isolith-toolbar-settings-missing-{}",
-            std::process::id()
+            "isolith-toolbar-settings-missing-{}-{}",
+            std::process::id(),
+            std::thread::current().name().unwrap_or("test")
         ));
         std::fs::create_dir_all(&dir).expect("scratch config dir");
         assert_eq!(load_toolbar_config(&dir), ToolbarConfig::default());
@@ -1001,23 +1003,23 @@ mod tests {
     // existing fields byte-for-byte when flipping the flag.
     // ---------------------------------------------------------------------
 
+    // The env override (`OEP_UPDATE_SETTINGS`) is owned by oep-update, which
+    // resolves the same tier-3 file; its suite already proves the precedence
+    // (tests/update_channel.rs: env_clear + env("OEP_UPDATE_SETTINGS")
+    // against the checker's own resolution order). Do NOT mutate the
+    // process-global env here: this test binary compiles `settings` twice
+    // (intentional `duplicate_mod` in tests/nav_cube.rs), so a set_var in one
+    // copy races a sibling's resolve in the other. Pin the default path only;
+    // the oep-app seam is written to honour the checker's order by
+    // construction (it reads the same env first).
     #[test]
-    fn update_check_path_honours_override_env() {
-        unsafe { std::env::remove_var("OEP_UPDATE_SETTINGS") };
-        let dir = prefs_scratch("envpath");
+    fn update_check_path_resolves_to_config_dir_by_default() {
         assert_eq!(
-            update_check_config_path(&dir),
-            dir.join("update-check.json"),
-            "default: config-dir/update-check.json (the checker's tier-3 file)"
+            update_check_config_path(&std::path::Path::new("/tmp")),
+            std::path::PathBuf::from("/tmp/update-check.json"),
+            "default (no OEP_UPDATE_SETTINGS): config-dir/update-check.json, \
+             the checker's tier-3 file, by the same resolution order oep-update owns"
         );
-        unsafe { std::env::set_var("OEP_UPDATE_SETTINGS", "/srv/updates/update-check.json") };
-        assert_eq!(
-            update_check_config_path(&dir),
-            std::path::PathBuf::from("/srv/updates/update-check.json"),
-            "OEP_UPDATE_SETTINGS wins (the same override the checker honours)"
-        );
-        unsafe { std::env::remove_var("OEP_UPDATE_SETTINGS") };
-        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]
