@@ -18,26 +18,25 @@
 //!    that opened it. The palette closes on Esc and on a routed Enter; both
 //!    paths restore focus.
 //! 4. The AccessKit tree names every interactive widget reachable in the
-//!    shipped layout at 1280x800. Unnamed widgets are findings; the two
-//!    widgets whose naming fix lives outside this card's owned-file grant are
-//!    carried as an explicit, documented gap list (see also
-//!    `workstreams/modeler/ui/proof/UI-H1/a11y-audit.md`).
+//!    shipped layout at 1280x800. Unnamed widgets are findings. UI-H1 proved
+//!    and pinned the two reachable-but-unnamed widgets it found (the 3D
+//!    viewport canvas and the drafting part-name field) as a documented gap
+//!    list; UI-H1B then named both in the panels that own them, so the gap
+//!    list is now empty and any reachable-and-unnamed widget fails the suite
+//!    (see `workstreams/modeler/ui/proof/UI-H1/a11y-audit.md` and the
+//!    UI-H1B proof directory for the resolution).
 //!
 //! The audit drives the REAL `app::App` through `egui_kittest` at the
 //! product window size, exactly like every other oep-app suite, and reads the
 //! registry directly (never a copied list), so this file can drift only if
 //! the product itself changes.
 //!
-//! GAP LIST (must match the audit document exactly): the two interactive
-//! widgets reachable at 1280x800 that have no accessible name, whose naming
-//! fix requires editing a panel file outside this card's owned files:
-//! the interactive 3D viewport canvas (Role::Unknown, the whole region),
-//! named in `crates/oep-app/src/panels/viewport.rs` (viewport card); and the
-//! drafting title-block "part name" text field, named in
-//! `crates/oep-app/src/panels/annotate.rs` (drafting card). Both are real
-//! findings the audit proves reachable-but-unnamed: naming them belongs to
-//! the cards that own those panel files. A widget outside this list that is
-//! reachable and unnamed fails the suite.
+//! GAP LIST: empty. UI-H1's two documented gaps (the interactive 3D viewport
+//! canvas in `crates/oep-app/src/panels/viewport.rs` and the drafting
+//! title-block "part name" text field in `crates/oep-app/src/panels/
+//! annotate.rs`) are named by UI-H1B. A widget that is reachable and unnamed
+//! fails the suite; a name removed again in either panel fails here too,
+//! which is the falsification UI-H1B's card requires.
 
 #[path = "../src/app.rs"]
 mod app;
@@ -346,12 +345,12 @@ fn palette_overlay_returns_focus_to_the_surface_that_opened_it() {
 // ---------------------------------------------------------------------------
 
 /// Every interactive widget reachable in the shipped 1280x800 layout has a
-/// name a screen reader can read, EXCEPT the two documented gaps whose naming
-/// fix lives in panel files this card does not own (see the module doc and
-/// `a11y-audit.md`). A reachable unnamed widget OUTSIDE that list fails the
-/// suite; a widget on the list that gets named (its card's job) fails too,
-/// forcing the ledger and document closer together instead of silently
-/// claiming victory.
+/// name a screen reader can read. UI-H1's two documented gaps (the 3D
+/// viewport canvas in viewport.rs and the drafting part-name field in
+/// annotate.rs) are named by UI-H1B, so the gap list is EMPTY: any
+/// reachable-and-unnamed interactive widget fails the suite, and a name
+/// removed again in either panel fails too (the falsification this card
+/// requires).
 #[test]
 fn every_interactive_widget_in_the_shipped_layout_is_named() {
     let mut harness = real_app_harness();
@@ -406,13 +405,10 @@ fn every_interactive_widget_in_the_shipped_layout_is_named() {
         println!("  gap: {gap}");
     }
 
-    // The two documented gaps, identified by role + location (upper-left):
-    //  - the 3D viewport canvas (Unknown) at the top-left of the viewport;
-    //  - the drafting title-block "part name" TextInput in the drafting panel.
-    let expected_gaps = [
-        "Unknown at 240,32",     // viewport canvas
-        "TextInput at 964,1234", // drafting part-name field
-    ];
+    // Empty gap list: UI-H1B named both UI-H1 findings (the 3D viewport
+    // canvas in viewport.rs and the drafting part-name field in annotate.rs),
+    // so any widget that is reachable and unnamed now fails.
+    let expected_gaps: [&str; 0] = [];
     let mut sorted = unnamed.clone();
     sorted.sort();
     let mut expected: Vec<&str> = expected_gaps.to_vec();
