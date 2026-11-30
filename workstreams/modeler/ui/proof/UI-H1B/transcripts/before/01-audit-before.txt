@@ -1,0 +1,8 @@
+# UI-H1B before audit on pristine merged head b2aa098
+   Compiling static_assertions v1.1.0
+commands: 39, labelled: 39, reachable: 39, orphans: 0
+unnamed interactive widgets reachable at 1280x800: 2
+  gap: Unknown at 240,32
+  gap: TextInput at 964,1234
+test result: ok. 184 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.87s
+AUDIT_RC=0
