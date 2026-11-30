@@ -16,9 +16,21 @@ branch (`ui/h4-prefs`), source identical to what lands (head `b32d645`).
 
 ## Merged wave head
 
-After landing onto `github/wave/ui-h` (no-ff merge), the six-leg gate is
-re-run once on that merged head, same legs. Transcripts under
-`transcripts/gate-merged/` (see the landing record for the merged head hash).
+After landing onto `github/wave/ui-h` (no-ff merge `f36f74e`), the six-leg
+gate was re-run once on that merged head, same legs, all green. Transcripts
+under `transcripts/gate-merged/`:
+
+| Leg | Result | Transcript |
+|---|---|---|
+| `cargo fmt --all -- --check` | PASS (0) | `transcripts/gate-merged/01-fmt.txt` |
+| `cargo clippy --workspace --all-targets --keep-going -- -D warnings` | PASS (0) | `transcripts/gate-merged/02-clippy.txt` |
+| `cargo test --workspace` | PASS (0) - 242 suites, 9406 passed / 0 failed, clean attempt 1 (prefs suite 196/0) | `transcripts/gate-merged/03-test-workspace.txt` |
+| `python3 scripts/licensing-check.py` | PASS (0) - 535 deps, 34 crates / 34 boundary rows in sync | `transcripts/gate-merged/04-licensing.txt` |
+| `bash scripts/gate/precommit-gate.sh` | PASS (0) - pytest 559 passed / 28 skipped, cargo test green | `transcripts/gate-merged/05-precommit.txt` |
+| em-dash guard on owned src+test files | PASS (0) - 0 em-dashes | `transcripts/gate-merged/06-emdash.txt` |
+
+Remote read-back verified: `github/wave/ui-h` == local merged head
+`f36f74e05a31662fb7357a0479344ee93962cb72`; `main` untouched.
 
 ## Notes
 

@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# UI-H4: full six-leg gate on the committed feature head (ui/h4-prefs), one
+# UI-H4: full six-leg gate on the committed merged wave head (merge-UI-H4), one
 # transcript per leg, real command output only. The six legs match the card's
 # ACCEPTANCE list and the resume's naming (legs 5 = precommit, 6 = em-dash).
 # Run from the card worktree.
 set -u
 cd /home/r1a/isolith-main/.worktrees/ui-h4
-CH="workstreams/modeler/ui/proof/UI-H4/transcripts/gate"
+CH="workstreams/modeler/ui/proof/UI-H4/transcripts/gate-merged"
 mkdir -p "$CH"
 
 {
-  echo "# UI-H4 full gate on the committed feature head (ui/h4-prefs)"
-  echo "# head: $(git rev-parse HEAD)"
+  echo "# UI-H4 full gate on the committed merged wave head (merge-UI-H4)"
+  echo "# head: $(git rev-parse HEAD) (merge-UI-H4, wave/ui-h)"
   echo "# diff vs github/wave/ui-h: $(git diff --stat HEAD github/wave/ui-h | tail -1)"
   echo "# rustc/cargo: $(rustc --version), $(cargo --version)"
   echo "# date: $(date -Is)"
