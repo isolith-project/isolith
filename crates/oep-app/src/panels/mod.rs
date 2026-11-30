@@ -55,6 +55,12 @@ pub mod history;
 // appearing in app.rs's data structures.
 pub mod keymap;
 
+// UI-H3 UI-TOOLBAR: the main command toolbar (flat single row, customisable,
+// persisted through the settings surface, reset restores the shipped default
+// exactly). Registered here so app.rs hosts `toolbar::strip` in the top-strip
+// region without this module appearing in app.rs's data structures.
+pub mod toolbar;
+
 // The settings surface (UI-E6): `src/settings.rs`, reached by the panels as
 // `panels::settings`. Registered in this module so no sibling file (app.rs,
 // main.rs) has to change to host the settings surface.

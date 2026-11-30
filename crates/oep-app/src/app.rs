@@ -109,6 +109,9 @@ impl App {
         // Top strip: command palette host. The stub `palette::show` is the
         // seam UI-A6 fills. UI-H2 adds the "Keys (?)" affordance beside it so
         // the palette surface opens the keymap the same way the `?` key does.
+        // UI-H3 adds the main toolbar row (flat single row of command buttons)
+        // to the SAME strip - the shell's one existing button panel - so the
+        // toolbar adds no new region and no new AccessKit pane.
         self.region(
             ui,
             "command_palette_host",
@@ -116,12 +119,19 @@ impl App {
             panels::RegionKind::PaletteHost,
             region.palette_host,
             |ui, app| {
-                ui.label(theme::heading(theme::mode_of(ui), "Command Palette Host").size(13.0));
+                ui.horizontal(|ui| {
+                    ui.label(theme::heading(theme::mode_of(ui), "Command Palette Host").size(13.0));
+                    // UI-H2: the palette-host control that opens the
+                    // keyboard-map overlay (a plain labelled button, so its
+                    // text is its accessible name).
+                    panels::keymap::host_button(ui);
+                    ui.separator();
+                    // UI-H3: the main command toolbar - flat single row, its
+                    // buttons route through the same dispatch seam the palette
+                    // uses; Customise / Reset ride the same row.
+                    panels::toolbar::strip(ui);
+                });
                 panels::palette::show(ui.ctx(), app);
-                // UI-H2: the palette-host control that opens the keyboard-map
-                // overlay (a plain labelled button, so its text is its
-                // accessible name).
-                panels::keymap::host_button(ui);
             },
         );
 
@@ -358,6 +368,11 @@ impl eframe::App for App {
         // other layer. Pure context-store wiring; nothing here mutates a
         // document.
         panels::keymap::overlay(ui.ctx());
+
+        // UI-H3 UI-TOOLBAR: the customise overlay (add / remove / reorder /
+        // reset). Drawn at top level like the keymap overlay so its Area is
+        // never clipped by a region rect; closed it draws nothing.
+        panels::toolbar::overlay(ui.ctx());
 
         // The one input table (UI-B1 UI-INPUT-ROUTER) runs LAST so every
         // panel-owned key wins first this frame (palette Ctrl+K, doc panel

@@ -191,6 +191,91 @@ pub fn save_vault_config(config_dir: &std::path::Path, cfg: &VaultConfig) -> std
     std::fs::write(vault_config_path(config_dir), vault_config_as_text(cfg))
 }
 
+// ---------------------------------------------------------------------------
+// UI-H3 UI-TOOLBAR settings surface (main-toolbar arrangement persistence).
+//
+// The toolbar arrangement (an ordered list of registered command names) is the
+// same settings-surface as the vault target above: the app has ONE settings
+// module, persisted as key=value text files in the config directory the shell
+// already uses (`crate::config::layout_path`'s parent - the same directory as
+// `layout.conf`, `recent.conf` and `vault.conf`). No second config mechanism
+// is started; the toolbar row owns when to load and save, this module owns how
+// the arrangement is represented and stored. A fresh profile (no file) means
+// "use the shipped default", which lives as the single default definition in
+// `panels/toolbar.rs`; resetting writes that same default, so the persisted
+// arrangement can never disagree with what a fresh launch starts with.
+// ---------------------------------------------------------------------------
+
+/// The persisted toolbar-arrangement record: an ordered list of registered
+/// command names (canonical `name`, e.g. "undo", "sk:solve"). Order matters -
+/// it is the on-screen order.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct ToolbarConfig {
+    /// The toolbar command names, in display order.
+    pub commands: Vec<String>,
+}
+
+/// File name of the persisted toolbar arrangement (`toolbar.conf` in the
+/// config dir, beside `vault.conf`).
+pub const TOOLBAR_CONFIG_FILE: &str = "toolbar.conf";
+
+/// Path of the persisted toolbar-arrangement file inside `config_dir`.
+pub fn toolbar_config_path(config_dir: &std::path::Path) -> std::path::PathBuf {
+    config_dir.join(TOOLBAR_CONFIG_FILE)
+}
+
+/// Serialise a toolbar arrangement to the persisted key=value text form: one
+/// `commands=` line, comma-separated, in display order. Deterministic and
+/// byte-stable: the same arrangement always serialises to the same text, which
+/// is what makes the card's "reset restores the default byte for byte" test
+/// meaningful (both the persisted file and the freshly generated default are
+/// compared as text).
+pub fn toolbar_config_as_text(cfg: &ToolbarConfig) -> String {
+    format!("commands={}\n", cfg.commands.join(","))
+}
+
+/// Parse the persisted text form back. Unknown or malformed lines are ignored;
+/// a missing/empty `commands=` yields an empty arrangement (the toolbar panel
+/// resolves an empty arrangement to the shipped default, so a hand-emptied
+/// file recovers to the real default rather than "guessing").
+pub fn toolbar_config_from_text(text: &str) -> ToolbarConfig {
+    let mut commands: Vec<String> = Vec::new();
+    for line in text.lines() {
+        let Some((key, value)) = line.split_once('=') else {
+            continue;
+        };
+        if key.trim() != "commands" {
+            continue;
+        }
+        commands = value
+            .trim()
+            .split(',')
+            .map(|s| s.trim().to_string())
+            .filter(|s| !s.is_empty())
+            .collect();
+    }
+    ToolbarConfig { commands }
+}
+
+/// Load the persisted toolbar arrangement from `config_dir` (an empty
+/// arrangement when the file is missing, unreadable, or does not parse - a
+/// fresh profile, which then means "use the shipped default").
+pub fn load_toolbar_config(config_dir: &std::path::Path) -> ToolbarConfig {
+    std::fs::read_to_string(toolbar_config_path(config_dir))
+        .map(|text| toolbar_config_from_text(&text))
+        .unwrap_or_default()
+}
+
+/// Persist the toolbar arrangement into `config_dir`. `I/O` error propagates
+/// so the toolbar panel can report an honest refusal when the app data dir is
+/// not writable; the parent directory must exist (the app bootstraps it).
+pub fn save_toolbar_config(
+    config_dir: &std::path::Path,
+    cfg: &ToolbarConfig,
+) -> std::io::Result<()> {
+    std::fs::write(toolbar_config_path(config_dir), toolbar_config_as_text(cfg))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -289,6 +374,76 @@ mod tests {
         assert_eq!(load_vault_config(&dir), VaultConfig::default());
         std::fs::write(vault_config_path(&dir), "mode=warp\npath=/x\n").expect("write junk");
         assert_eq!(load_vault_config(&dir), VaultConfig::default());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    // ---------------------------------------------------------------------
+    // UI-H3 UI-TOOLBAR: the toolbar arrangement persists losslessly and an
+    // arrangement survives a "restart" (save to disk, new load gets the same
+    // bytes). Order is preserved - the acceptance's "arrangement survived a
+    // restart" is the order coming back unchanged.
+    // ---------------------------------------------------------------------
+
+    /// The toolbar arrangement round-trips through its text form and through a
+    /// file in a throwaway config dir, ORDER PRESERVED (the "restart reopens
+    /// the same toolbar" persistence contract the toolbar panel relies on).
+    #[test]
+    fn toolbar_config_round_trips_through_text_and_file_preserving_order() {
+        let custom = ToolbarConfig {
+            commands: vec![
+                "undo".to_string(),
+                "redo".to_string(),
+                "sk:solve".to_string(),
+                "view:frame".to_string(),
+            ],
+        };
+        let parsed = toolbar_config_from_text(&toolbar_config_as_text(&custom));
+        assert_eq!(parsed, custom, "text round trip keeps order and names");
+
+        let dir = std::env::temp_dir().join(format!(
+            "isolith-toolbar-settings-{}-{}",
+            std::process::id(),
+            std::thread::current().name().unwrap_or("test")
+        ));
+        std::fs::create_dir_all(&dir).expect("scratch config dir");
+        save_toolbar_config(&dir, &custom).expect("save toolbar arrangement");
+        assert_eq!(
+            load_toolbar_config(&dir),
+            custom,
+            "persisted toolbar arrangement reloads (a restart sees the same order)"
+        );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// A missing or hand-emptied toolbar.conf yields an empty arrangement (the
+    /// toolbar panel resolves that to the shipped default), and a malformed
+    /// `commands=` line falls back to empty instead of guessing.
+    #[test]
+    fn toolbar_config_missing_or_malformed_falls_back_to_empty() {
+        let dir = std::env::temp_dir().join(format!(
+            "isolith-toolbar-settings-missing-{}",
+            std::process::id()
+        ));
+        std::fs::create_dir_all(&dir).expect("scratch config dir");
+        assert_eq!(load_toolbar_config(&dir), ToolbarConfig::default());
+        std::fs::write(toolbar_config_path(&dir), "bogus=nonsense\n").expect("write junk");
+        assert_eq!(load_toolbar_config(&dir), ToolbarConfig::default());
+        std::fs::write(
+            toolbar_config_path(&dir),
+            "commands=undo,,redo,,sk:solve,\n",
+        )
+        .expect("write partially empty arrangement");
+        assert_eq!(
+            load_toolbar_config(&dir),
+            ToolbarConfig {
+                commands: vec![
+                    "undo".to_string(),
+                    "redo".to_string(),
+                    "sk:solve".to_string()
+                ]
+            },
+            "empty segments are dropped, valid order kept"
+        );
         let _ = std::fs::remove_dir_all(&dir);
     }
 }
