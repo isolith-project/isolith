@@ -568,7 +568,7 @@ pub fn host_button(ui: &mut egui::Ui) {
 /// The footer hint line for the current context, rendered into the status bar
 /// (wired from `app.rs`'s status region). Three to five keys, always active
 /// in the current context, changing as the context changes.
-pub fn footer_text(ctx: &egui::Context, ui: &egui::Ui) -> String {
+pub fn footer_text(ctx: &egui::Context) -> String {
     let context = current_context(ctx);
     let hints = footer_hints(context);
     let line = hints
@@ -576,6 +576,5 @@ pub fn footer_text(ctx: &egui::Context, ui: &egui::Ui) -> String {
         .map(|r| format!("{} {}", r.key, r.label))
         .collect::<Vec<_>>()
         .join("  |  ");
-    let _ = ui;
     format!("? keys: {}", line)
 }

@@ -207,7 +207,7 @@ impl App {
                 // UI-H2: the context-true footer hints (three to five keys for
                 // the current context, from the registry hint priority).
                 ui.separator();
-                ui.label(panels::keymap::footer_text(ui.ctx(), ui));
+                ui.label(panels::keymap::footer_text(ui.ctx()));
             },
         );
     }
