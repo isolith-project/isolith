@@ -1411,6 +1411,53 @@ fn overlay(ctx: &egui::Context, state: &mut VaultState) {
                     });
                     ui.add_space(6.0);
 
+                    // ---- UI-H5 UI-ONBOARDING: the "no vault configured"
+                    // empty state. On a fresh profile (or any profile with no
+                    // vault.conf) the panel says what a vault is FOR and
+                    // offers the ONE action that fills it: create a local
+                    // vault. No dead grey panel - every first-run surface
+                    // names its purpose and its first step.
+                    if state.target == VaultTarget::None {
+                        let p = oep_ui_theme::Palette::resolve(theme::mode_of(ui));
+                        egui::Frame::new()
+                            .fill(p.surface_raised)
+                            .stroke(egui::Stroke::new(1.0, p.accent))
+                            .corner_radius(egui::CornerRadius::same(4))
+                            .inner_margin(egui::Margin::same(10))
+                            .show(ui, |ui| {
+                                ui.set_width(OVERLAY_WIDTH - 24.0);
+                                ui.label(
+                                    theme::heading(theme::mode_of(ui), "No vault configured")
+                                        .size(13.0),
+                                );
+                                ui.label(
+                                    egui::RichText::new(
+                                        "A vault stores every revision of your parts, so nothing \
+                                         you save is ever lost. The first step is a one-click \
+                                         local vault on this machine.",
+                                    )
+                                    .weak()
+                                    .size(11.0),
+                                );
+                                ui.add_space(6.0);
+                                if ui
+                                    .add_sized(
+                                        [260.0, 26.0],
+                                        egui::Button::new(
+                                            egui::RichText::new("Create a local vault").size(12.0),
+                                        ),
+                                    )
+                                    .on_hover_text(
+                                        "Starts oep-pdm on loopback at the default persist dir",
+                                    )
+                                    .clicked()
+                                {
+                                    clicks.create_local = true;
+                                }
+                            });
+                        ui.add_space(6.0);
+                    }
+
                     // ---- Address + connect row (the collaboration seam) ----
                     ui.horizontal(|ui| {
                         let edit = egui::TextEdit::singleline(&mut state.address_input)

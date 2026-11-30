@@ -69,6 +69,13 @@ pub mod toolbar;
 // without this module appearing in app.rs's data structures.
 pub mod prefs;
 
+// UI-H5 UI-ONBOARDING: first-run guidance (names the three things that
+// matter, dismissible, never blocks, tracked in the settings surface) plus
+// the bundled sample part (`open_sample_part`: one click, offline, no vault).
+// Registered here so app.rs wires `show` + `pre_escape` without this module
+// appearing in app.rs's data structures.
+pub mod onboarding;
+
 // The settings surface (UI-E6): `src/settings.rs`, reached by the panels as
 // `panels::settings`. Registered in this module so no sibling file (app.rs,
 // main.rs) has to change to host the settings surface.
