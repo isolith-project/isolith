@@ -3,10 +3,13 @@
 Card: UI-H1B A11Y-NAMES. Feature branch `ui/h1b-a11y-names` landed onto
 `github/wave/ui-h` with a no-ff merge. Main untouched.
 
-- Feature branch tip: `<FEATURE_TIP>` (fix commit, DCO-signed), pushed to github.
-- Wave head before merge: `<WAVE_BEFORE>`.
-- No-ff merge onto the wave: `<MERGE>` (merge-UI-H1B).
-- `wave/ui-h` pushed to github: remote read-back equals local HEAD (verified).
+- Feature branch tip: `e38df7a` (proof) / `c6e40b0` (fix, DCO-signed), pushed
+  to github, remote read-back `e38df7ae7daf3746db04bbb2d2cc7506f91e63e8`.
+- Wave head before merge: `b2aa098` (UI-H1's merged-head gate commit).
+- No-ff merge onto the wave: `2b0fab4` (merge-UI-H1B, parents b2aa098 +
+  e38df7a).
+- `wave/ui-h` pushed to github: remote read-back equals local HEAD
+  `2b0fab4` (verified).
 
 ## What landed
 
@@ -32,5 +35,8 @@ fail on exactly the removed widget.
 
 Ledger: `workstreams/modeler/ui/proof/UI-H1B/PROOF.md` (+ transcripts).
 
-Six-leg gate on the merged head: quoted in `gate-summary.md` + transcripts/gate/.
-`target/` deleted before completion.
+Six-leg gate on the merged head `2b0fab4`: all six legs PASS (fmt 0, clippy 0,
+workspace 8449 passed / 0 failed, licensing 535 deps in sync, precommit pytest
+559/28 + cargo test green, shot golden `2c51ab37...` byte-identical), quoted
+in `gate-summary.md` + `transcripts/gate/`. `target/` deleted before
+completion.
