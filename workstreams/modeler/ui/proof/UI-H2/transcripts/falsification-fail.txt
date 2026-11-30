@@ -1,0 +1,7 @@
+$ cd /tmp/falsify-ui-h2 && cargo test -p oep-app --test keymap
+   Compiling static_assertions v1.1.0
+test footer_hints_are_three_to_five_real_active_keys_and_change_per_context ... FAILED
+test overlay_is_exactly_the_active_bindings_for_every_context ... FAILED
+thread 'overlay_is_exactly_the_active_bindings_for_every_context' panicked at crates/oep-app/tests/keymap.rs:120:13:
+Viewport: listed key "X1" ("Undo") maps to token "undo" which is NOT active in this context
+test result: FAILED. 184 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out

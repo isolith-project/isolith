@@ -48,6 +48,13 @@ pub mod vault;
 // edits vault.rs.
 pub mod history;
 
+// UI-H2 UI-KEYMAP: the context-true `?` overlay and footer hints, generated
+// from the one input table + the command registry (never a hand-written key
+// list). Registered here so app.rs wires `poll`, `overlay`, the status-bar
+// footer line and the palette-host "Keys (?)" affordance without this module
+// appearing in app.rs's data structures.
+pub mod keymap;
+
 // The settings surface (UI-E6): `src/settings.rs`, reached by the panels as
 // `panels::settings`. Registered in this module so no sibling file (app.rs,
 // main.rs) has to change to host the settings surface.

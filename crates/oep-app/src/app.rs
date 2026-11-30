@@ -107,7 +107,8 @@ impl App {
         let region = self.layout.regions(window);
 
         // Top strip: command palette host. The stub `palette::show` is the
-        // seam UI-A6 fills.
+        // seam UI-A6 fills. UI-H2 adds the "Keys (?)" affordance beside it so
+        // the palette surface opens the keymap the same way the `?` key does.
         self.region(
             ui,
             "command_palette_host",
@@ -117,6 +118,10 @@ impl App {
             |ui, app| {
                 ui.label(theme::heading(theme::mode_of(ui), "Command Palette Host").size(13.0));
                 panels::palette::show(ui.ctx(), app);
+                // UI-H2: the palette-host control that opens the keyboard-map
+                // overlay (a plain labelled button, so its text is its
+                // accessible name).
+                panels::keymap::host_button(ui);
             },
         );
 
@@ -199,6 +204,10 @@ impl App {
                         ui.label(format!("{} rolled back", app.rolled));
                     }
                 }
+                // UI-H2: the context-true footer hints (three to five keys for
+                // the current context, from the registry hint priority).
+                ui.separator();
+                ui.label(panels::keymap::footer_text(ui.ctx()));
             },
         );
     }
@@ -308,6 +317,19 @@ impl eframe::App for App {
             self.show_shell(ui);
         });
 
+        // UI-H2 UI-KEYMAP: early Escape seam - while the overlay is open,
+        // Escape closes it BEFORE the central panel runs, so it wins over the
+        // viewport's sketch-exit Escape in every context. When the overlay is
+        // closed this consumes nothing, so all surfaces keep their Escape.
+        panels::keymap::pre_escape(ui.ctx());
+
+        // UI-H2 UI-KEYMAP: the `?` toggle runs after the central panel (so a
+        // focused text field - palette filter, doc recent - claims the
+        // literal `?` first) and before the doc panel's per-frame Escape
+        // consume; when the overlay is closed this poll leaves every key
+        // untouched, so the panels keep their keys exactly as before.
+        panels::keymap::poll(ui.ctx());
+
         // The doc lifecycle seam (UI-A7) hangs off the ctx/app shape app.rs
         // already calls; it draws nothing until that card fills it.
         panels::doc::show(ui.ctx(), self);
@@ -330,11 +352,18 @@ impl eframe::App for App {
         // it). Wiring only: the module owns all its state.
         autosave::show(ui.ctx(), self);
 
+        // UI-H2 UI-KEYMAP: the `?` overlay and footer hints. `poll` ran
+        // before the doc panel above (its Escape wins only while its own
+        // overlay is open); the overlay is drawn last so it sits above every
+        // other layer. Pure context-store wiring; nothing here mutates a
+        // document.
+        panels::keymap::overlay(ui.ctx());
+
         // The one input table (UI-B1 UI-INPUT-ROUTER) runs LAST so every
         // panel-owned key wins first this frame (palette Ctrl+K, doc panel
-        // Escape + Ctrl+O/S/R, viewport drags); only key presses no panel
-        // claimed reach the router, which resolves them to command tokens and
-        // routes them through the shared registry. It draws nothing, so the
+        // Escape + Ctrl+O/S/R, viewport drags, UI-H2 `?`); only key presses no
+        // panel claimed reach the router, which resolves them to command tokens
+        // and routes them through the shared registry. It draws nothing, so the
         // one-Pane AccessKit contract is untouched.
         input::poll(ui.ctx());
     }
