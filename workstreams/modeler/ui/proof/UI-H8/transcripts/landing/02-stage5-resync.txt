@@ -1,0 +1,26 @@
+UI-H8 Stage 5: landing-values fill and final mirror verification
+
+First read-back (after PR #49 checkpoint landing, before the fill):
+  gitea main = 208931d, github main = 208931d, tag equal (see
+  01-landing-verify.txt)
+
+Stage 5 fill: PR #50 merged as 3633bfb (github/main), docs-only. The wave
+record's Landing tokens (PR/MAIN/TAG/CHECKPOINT) replaced with the verified
+values. No gate rerun: docs only.
+
+Second read-back (after the fill merge, mirror left one commit behind):
+  gitea main = 208931d  (ONE COMMIT BEHIND github, the predicted gap)
+
+Re-sync: git push gitea github/main:refs/heads/main
+  208931d..3633bfb  github/main -> main
+  (mirror fast-forwarded; no conflict)
+
+Final read-back (both quotes):
+  gitea main = 3633bfb7dba0d90fd704342514e9b67a45014fa6
+  github main = 3633bfb7dba0d90fd704342514e9b67a45014fa6   (gitea == github)
+  gitea tag = f7ebb3372481bb665c927e8f7a117d280b3d2d10
+  github tag = f7ebb3372481bb665c927e8f7a117d280b3d2d10   (gitea == github)
+  gitea tag peels to 119caf3b == the checkpoint (wave-ui-h^{})
+
+Both read-backs quoted from `git ls-remote gitea` / `git ls-remote github`,
+not from memory.
