@@ -83,7 +83,9 @@ record in `workstreams/modeler/ui/proof/UI-H7/parity-closeout.md`):
   words), registered in `docs-site/site.json` + `scripts/site-build.py`
   PUBLIC_PAGES, linked from every site nav. Site QA green (air-gap check
   PASS over 13 pages, site-domain-origin 6/6, p13t03 4 passed).
-- Landing: feature branch `ui/h7-parity-closeout` -> no-ff merge commit onto
-  `github/wave/ui-h` (fill tokens at landing) with a landing-record commit;
-  merged tree == gated feature tree checked, `github/main` untouched.
+- Landing: feature branch `ui/h7-parity-closeout` -> no-ff merge commit
+  `2aab639` onto `github/wave/ui-h` (landing record in
+  `proof/UI-H7/transcripts/landing.txt`); merged tree == gated feature tree
+  (git diff --stat empty), remote read-back matches (`github/wave/ui-h` ==
+  `2aab639`), `github/main` untouched at `42bc2610`.
   `target/` deleted before completion.
