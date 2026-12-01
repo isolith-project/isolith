@@ -1,0 +1,29 @@
+# em-dash / curly-quote scan (leg em-dash), UI-H7 owned footprint
+
+Command: python3 scan of the files this card owns or produced plus a git-diff
+added-lines scan for U+2014 em dash and U+2018/9 U+201C/D curly quotes.
+
+Owned / produced files scanned (em dash / curly count per file):
+  docs/scope-register.json            em-dash=0 curly=0
+  docs/scope-register.md              em-dash=0 curly=0
+  docs/ROADMAP.md                     em-dash=0 curly=0
+  docs/status/waves/wave-ui-h.md      em-dash=0 curly=0
+  docs-site/editor.html               em-dash=0 curly=0
+  docs-site/site.json                 em-dash=0 curly=0
+  docs-site/README.md                 em-dash=0 curly=0
+  workstreams/modeler/ui/proof/UI-H7/parity-closeout.md em-dash=0 curly=0
+  workstreams/modeler/ui/proof/UI-H7/transcripts/**      em-dash=0 curly=0
+  workstreams/modeler/ui/README.md    added lines only em-dash=0 curly=0
+                                      (pre-existing older rows kept as-is,
+                                       NOT touched or added by this card)
+
+git diff added-lines scan (every '+' line in this card's whole diff):
+  em dashes added = 0
+
+LEG_EMDASH_RC=0
+
+Honest note: the committed README contains 12 pre-existing U+2014 em dashes in
+older wave rows (UI-D2, UI-D3, UI-D5, UI-D10, UI-E1 and similar). Those rows
+predate this card, are outside the owned "final rows" set, and were not added
+or altered here; they are recorded as known pre-existing surface-language debt
+for whoever owns the workstream ledger next.

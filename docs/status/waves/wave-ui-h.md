@@ -12,10 +12,12 @@ convention); the wave-close integrate card updates it at close.
 | Card | Title | Status |
 |---|---|---|
 | UI-H0B | UI-VIEWPORT-SYNC-RECOVERY: recovered document reaches the viewport, not only the vault | done |
+| UI-H3 | UI-TOOLBAR: customisable, persisted, resettable command toolbar (merges before UI-H4; verified ancestor of the merged head) | done |
 | UI-H4 | UI-PREFS: preferences surface: theme, units, autosave cadence, update toggle | done |
 | UI-H5 | UI-ONBOARDING: first-run guidance, empty states, bundled sample part | done |
 | UI-H5B | UI-TREE-BINDING: model tree follows the open document; drop the wave-C placeholder | done |
 | UI-H6A | UI-INSTALLERS-BUILD: AppImage and MSI artifacts, icons, desktop entry | done |
+| UI-H7 | UI-PARITY-CLOSEOUT: audited register, generated roadmap, honest public page | done |
 
 ## Wave head
 
@@ -59,3 +61,29 @@ convention); the wave-close integrate card updates it at close.
 
 The six gate legs on the UI-H6A final head are recorded in
 `proof/UI-H6A/transcripts/gate/` and summarised in `proof/UI-H6A/PROOF.md`.
+
+## UI-H7 close (UI-PARITY-CLOSEOUT)
+
+Card UI-H7 closed the wave with the public-facing truth pass. Summary (full
+record in `workstreams/modeler/ui/proof/UI-H7/parity-closeout.md`):
+
+- Whole-ledger audit of `docs/scope-register.json` on the merged head:
+  23 rows (14 capability + 9 practitioner), every `building`/`shippable` row's
+  cited test suite re-run and green. 0 downgrades, 1 justified upgrade:
+  `input-toolbar-customisation` planned -> building, evidenced by the merged
+  head's green `crates/oep-app/tests/toolbar.rs` (197/0, re-run this card);
+  the row now says the toolbar-arrangement slice is proven and tabs / move-to-
+  workspace stay planned. Kernel-gated decision refs corrected to the
+  committed `P6-M3-T01 ADR v1.3.0`. `scope_register_check` green 23/23.
+- `docs/ROADMAP.md` was stale (still showed wave-E/F rows as planned, old
+  2026-10-22 date). Regenerated with the existing
+  `scripts/generate-roadmap.py` from the register; now agrees row for row.
+- Editor page added for the docs site: `docs-site/editor.html` (what the
+  editor is, the eight waves, the honest parity table with the register's own
+  words), registered in `docs-site/site.json` + `scripts/site-build.py`
+  PUBLIC_PAGES, linked from every site nav. Site QA green (air-gap check
+  PASS over 13 pages, site-domain-origin 6/6, p13t03 4 passed).
+- Landing: feature branch `ui/h7-parity-closeout` -> no-ff merge commit onto
+  `github/wave/ui-h` (fill tokens at landing) with a landing-record commit;
+  merged tree == gated feature tree checked, `github/main` untouched.
+  `target/` deleted before completion.
