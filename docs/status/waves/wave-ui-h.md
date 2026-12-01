@@ -170,9 +170,16 @@ gitignored build outputs in `dist/`):
   (`github/main`); annotated tag `wave-ui-h` (`f7ebb33`) -> checkpoint
   `119caf3b` (verified: `git rev-parse wave-ui-h^{}` == 119caf3b and
   `git tag -l --format='%(objecttype)' wave-ui-h` == tag, not commit);
-  Gitea mirror synced to `208931d` with the tag (main 208931d + tag
-  f7ebb33 both read back equal to github). Landing transcripts in
+  Gitea mirror synced to `208931d` with the tag (main + tag both read back
+  equal to github). Landing transcripts in
   `proof/UI-H8/transcripts/landing/`.
+- Stage 5 landing-values fill: PR #50 (docs-only, no gate rerun) merged as
+  `3633bfb` (`github/main`) filling the landing tokens above with the
+  verified shas. After that merge the Gitea mirror was exactly one commit
+  behind (`208931d`), the gap this close's convention predicts; the mirror
+  was re-synced to `3633bfb` and verified again: gitea main `3633bfb` ==
+  github main, gitea tag `f7ebb33` == github tag (both quotes in
+  `proof/UI-H8/transcripts/landing/02-stage5-resync.txt`).
 
 ## Files owned by the close card
 
