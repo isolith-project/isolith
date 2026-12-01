@@ -244,10 +244,10 @@ fn tree_rebinds_from_demo_to_sample_part_and_back() {
         );
     }
     let r = tree_report(&h);
-    assert_eq!(field(&r, "open").as_deref(), Some("1"), "{r}");
-    assert_eq!(field(&r, "parts").as_deref(), Some("1"), "{r}");
-    assert_eq!(field(&r, "bodies").as_deref(), Some("1"), "{r}");
-    assert_eq!(field(&r, "features").as_deref(), Some("1"), "{r}");
+    assert_eq!(field(&r, "open"), Some("1"), "{r}");
+    assert_eq!(field(&r, "parts"), Some("1"), "{r}");
+    assert_eq!(field(&r, "bodies"), Some("1"), "{r}");
+    assert_eq!(field(&r, "features"), Some("1"), "{r}");
     let text1 = tree_text(&h).join("\n");
     assert!(
         !text1.contains(WAVE_C_NOTE),
@@ -400,8 +400,9 @@ fn selection_after_rebind_targets_the_live_documents_row() {
         selection, "sample-extrude",
         "the shared selection after a re-bind is the sample part's feature id"
     );
+    let tr = tree_report(&h);
     assert_eq!(
-        field(&tree_report(&h), "sel").as_deref(),
+        field(&tr, "sel"),
         Some("sample-extrude"),
         "the tree report reflects the live row's selection"
     );
