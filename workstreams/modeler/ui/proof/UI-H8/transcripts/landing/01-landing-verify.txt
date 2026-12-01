@@ -1,0 +1,26 @@
+UI-H8 landing verification (quoted from remote read-backs, none from memory)
+
+Checkpoint merge into main:
+  checkpoint commit : 119caf3b532cb4322890743e5a061beef3591db6 (parents: main 42bc261 + wave-with-close-work 576ff16)
+  main before merge : 42bc26109e2f37b8b9467921d4e05268bda2523d (github/main)
+  PR #49 merged     : as 208931ddde14d97f94ca3ae47495654e71deee00 (github/main, per gh pr view 49)
+  gh pr view 49     : {"mergeOid":"208931ddde14d97f94ca3ae47495654e71deee00","state":"MERGED"}
+  git fetch         : 42bc261..208931d  main -> github/main
+
+Annotated tag wave-ui-h:
+  tag object : f7ebb3372481bb665c927e8f7a117d280b3d2d10 (git rev-parse wave-ui-h)
+  peels to   : 119caf3b532cb4322890743e5a061beef3591db6 (git rev-parse wave-ui-h^{}) == checkpoint
+  objecttype : tag (git tag -l --format='%(objecttype)' wave-ui-h)
+
+Gitea mirror (git ls-remote gitea):
+  refs/heads/main      : 208931ddde14d97f94ca3ae47495654e71deee00  == github/main
+  refs/tags/wave-ui-h  : f7ebb3372481bb665c927e8f7a117d280b3d2d10  == github tag
+  refs/tags/wave-ui-h^{}: 119caf3b532cb4322890743e5a061beef3591db6 (peels)
+
+GitHub wave/ui-h advanced to 208931d (the new main) per the wave-close
+convention (wave G: "wave/ui-h created at main").
+
+Required CI on PR #49 all green before merge:
+  dco-sign-off pass, lint pass, unit pass, integration pass, gateway pass,
+  quality-gate pass, lockpin pass, licensing-boundary pass, crypto-integrity
+  pass, p11t02-sbom-cve pass, export-control-selfcheck pass.

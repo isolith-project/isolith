@@ -166,11 +166,12 @@ gitignored build outputs in `dist/`):
 
 ## Landing
 
-- Checkpoint no-ff merge into main via PR #<PR>, merged as `<MAIN>`
-  (`github/main`); annotated tag `wave-ui-h` (`<TAG>`) -> checkpoint
-  `<CHECKPOINT>` (verified: `git rev-parse wave-ui-h^{}` == checkpoint and
-  `git tag -l --format='%(objecttype)' wave-ui-h` == tag, not commit); Gitea
-  mirror synced to `<MAIN>` with the tag. Landing transcripts in
+- Checkpoint no-ff merge into main via PR #49, merged as `208931d`
+  (`github/main`); annotated tag `wave-ui-h` (`f7ebb33`) -> checkpoint
+  `119caf3b` (verified: `git rev-parse wave-ui-h^{}` == 119caf3b and
+  `git tag -l --format='%(objecttype)' wave-ui-h` == tag, not commit);
+  Gitea mirror synced to `208931d` with the tag (main 208931d + tag
+  f7ebb33 both read back equal to github). Landing transcripts in
   `proof/UI-H8/transcripts/landing/`.
 
 ## Files owned by the close card
