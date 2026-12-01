@@ -357,6 +357,12 @@ impl eframe::App for App {
         // overlay -- while it is open, Escape closes it (never trapped).
         panels::prefs::pre_escape(ui.ctx());
 
+        // UI-H5 UI-ONBOARDING: the same early-Escape contract for the
+        // first-run guidance -- while it is shown, Escape dismisses it
+        // permanently (persisted, never re-appears). Once dismissed (or never
+        // shown) it consumes nothing, so all other surfaces keep their Escape.
+        panels::onboarding::pre_escape(ui.ctx());
+
         // UI-H2 UI-KEYMAP: the `?` toggle runs after the central panel (so a
         // focused text field - palette filter, doc recent - claims the
         // literal `?` first) and before the doc panel's per-frame Escape
@@ -403,6 +409,13 @@ impl eframe::App for App {
         // level, above the toolbar customise overlay so it never clips and the
         // offer modal sits above every other layer; closed it draws nothing.
         panels::prefs::overlay(ui.ctx());
+
+        // UI-H5 UI-ONBOARDING: the first-run guidance overlay (names the three
+        // things that matter, dismissible, never blocks the editor). Drawn at
+        // top level above the other overlays so a fresh profile actually sees
+        // it once; once dismissed or completed it draws nothing and never
+        // reappears (persisted through the settings surface).
+        panels::onboarding::show(ui.ctx());
 
         // The one input table (UI-B1 UI-INPUT-ROUTER) runs LAST so every
         // panel-owned key wins first this frame (palette Ctrl+K, doc panel

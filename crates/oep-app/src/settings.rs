@@ -666,6 +666,78 @@ pub fn record_offer_answer(
 }
 
 // ---------------------------------------------------------------------------
+// UI-H5 UI-ONBOARDING settings surface (first-run guidance completion).
+//
+// The first-run guidance must appear ONCE (on a fresh profile), name the three
+// things that matter (open or create a local vault, open the sample part, find
+// the palette), and then disappear permanently once dismissed or completed -
+// tracked in this, the SAME settings mechanism as every other persisted value
+// (key=value text files in the config directory beside `layout.conf`,
+// `prefs.conf`, `toolbar.conf` and `vault.conf`). No second store; the
+// onboarding panel owns when to load and save, this module owns how the
+// completion flag is represented and stored. A fresh profile (no file)
+// resolves to "not done" so the guidance shows once and only once.
+// ---------------------------------------------------------------------------
+
+/// The persisted first-run-guidance completion record.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct OnboardingConfig {
+    /// Whether the first-run guidance has been dismissed or completed.
+    /// `false` (the default) on a fresh profile: the guidance shows.
+    pub done: bool,
+}
+
+/// File name of the persisted onboarding completion (`onboarding.conf` in the
+/// config dir, beside `vault.conf` / `toolbar.conf` / `prefs.conf`).
+pub const ONBOARDING_CONFIG_FILE: &str = "onboarding.conf";
+
+/// Path of the persisted onboarding-completion file inside `config_dir`.
+pub fn onboarding_config_path(config_dir: &std::path::Path) -> std::path::PathBuf {
+    config_dir.join(ONBOARDING_CONFIG_FILE)
+}
+
+/// Serialise the onboarding completion to the persisted key=value text form.
+pub fn onboarding_config_as_text(cfg: &OnboardingConfig) -> String {
+    format!("done={}\n", u8::from(cfg.done))
+}
+
+/// Parse the persisted text form back. Unknown or malformed lines are ignored;
+/// `done` falls back to `false` (not done) on any missing or unparsable value.
+pub fn onboarding_config_from_text(text: &str) -> OnboardingConfig {
+    let mut done = false;
+    for line in text.lines() {
+        let Some((key, value)) = line.split_once('=') else {
+            continue;
+        };
+        if key.trim() == "done" {
+            done = value.trim() == "1";
+        }
+    }
+    OnboardingConfig { done }
+}
+
+/// Load the persisted onboarding completion from `config_dir` (not done when
+/// the file is missing, unreadable, or does not parse - a fresh profile).
+pub fn load_onboarding_config(config_dir: &std::path::Path) -> OnboardingConfig {
+    std::fs::read_to_string(onboarding_config_path(config_dir))
+        .map(|text| onboarding_config_from_text(&text))
+        .unwrap_or_default()
+}
+
+/// Persist the onboarding completion into `config_dir`. `I/O` error propagates
+/// so the onboarding panel can report an honest refusal when the app data dir
+/// is not writable; the parent directory must exist (the app bootstraps it).
+pub fn save_onboarding_config(
+    config_dir: &std::path::Path,
+    cfg: &OnboardingConfig,
+) -> std::io::Result<()> {
+    std::fs::write(
+        onboarding_config_path(config_dir),
+        onboarding_config_as_text(cfg),
+    )
+}
+
+// ---------------------------------------------------------------------------
 // UI-H3 UI-TOOLBAR settings surface (main-toolbar arrangement persistence).
 //
 // The toolbar arrangement (an ordered list of registered command names) is the
@@ -1119,6 +1191,42 @@ mod tests {
             text.contains("\"unreachable\": \"Accepted\""),
             "answer: {text}"
         );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    // ---------------------------------------------------------------------
+    // UI-H5 UI-ONBOARDING: the first-run completion flag round-trips through
+    // text and a "restart" (save then fresh load), and a fresh profile (no
+    // file) resolves to NOT done so the guidance shows exactly once.
+    // ---------------------------------------------------------------------
+
+    #[test]
+    fn onboarding_done_round_trips_through_text_and_file() {
+        let done = OnboardingConfig { done: true };
+        let parsed = onboarding_config_from_text(&onboarding_config_as_text(&done));
+        assert_eq!(parsed, done, "text round trip");
+
+        let dir = prefs_scratch("onboarding");
+        save_onboarding_config(&dir, &done).expect("save onboarding completion");
+        assert_eq!(
+            load_onboarding_config(&dir),
+            done,
+            "persisted completion reloads (a restart sees done)"
+        );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn onboarding_fresh_profile_is_not_done_and_corrupt_file_stays_not_done() {
+        let dir = prefs_scratch("onboarding-fresh");
+        // A missing file is a fresh profile: not done (guidance shows once).
+        assert_eq!(load_onboarding_config(&dir), OnboardingConfig::default());
+        // A malformed file falls back to not done instead of guessing.
+        std::fs::write(onboarding_config_path(&dir), "done=banana\n").expect("write junk");
+        assert_eq!(load_onboarding_config(&dir), OnboardingConfig::default());
+        // Unknown lines do not flip the flag.
+        std::fs::write(onboarding_config_path(&dir), "guide=yes\nstep=2\n").expect("write junk");
+        assert_eq!(load_onboarding_config(&dir), OnboardingConfig::default());
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

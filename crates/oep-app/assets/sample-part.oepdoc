@@ -1,0 +1,34 @@
+{
+  "format": "oep-geo",
+  "version": 2,
+  "units": "mm",
+  "parts": [
+    {
+      "id": "sample-part",
+      "name": "Sample Part",
+      "part_number": "ISO-SPART-001",
+      "body_ids": ["sample-body"],
+      "feature_ids": ["sample-extrude"]
+    }
+  ],
+  "bodies": [
+    {
+      "id": "sample-body",
+      "name": "base",
+      "kind": "solid",
+      "bbox": { "min": [-20.0, -10.0, 0.0], "max": [20.0, 10.0, 6.0] },
+      "feature_ids": ["sample-extrude"]
+    }
+  ],
+  "features": [
+    {
+      "id": "sample-extrude",
+      "name": "base extrusion",
+      "kind": "Extrude",
+      "parameters": { "depth": 6.0, "sketch": "sample-profile" },
+      "body_ids": ["sample-body"]
+    }
+  ],
+  "assemblies": [],
+  "drawings": []
+}

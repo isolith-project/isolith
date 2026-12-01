@@ -564,6 +564,31 @@ pub fn show(ui: &mut egui::Ui, app: &mut App, model: &mut super::AssemModel) {
             }
 
             // --- the mate list (with per-row edit/delete) ---
+            if st.mates.is_empty() {
+                // UI-H5 UI-ONBOARDING: the "no mates" empty state. A mate
+                // constrains two parts to move together; the ONE action that
+                // fills it is the "+ Add" control pinned above this list (pick
+                // an A part and a B part, then Add).
+                let p = oep_ui_theme::Palette::resolve(theme::mode_of(ui));
+                egui::Frame::new()
+                    .fill(p.surface_raised)
+                    .stroke(egui::Stroke::new(1.0, p.accent))
+                    .corner_radius(egui::CornerRadius::same(4))
+                    .inner_margin(egui::Margin::same(8))
+                    .show(ui, |ui| {
+                        ui.set_width(220.0);
+                        ui.label(theme::heading(theme::mode_of(ui), "No mates yet").size(12.0));
+                        ui.label(
+                            egui::RichText::new(
+                                "A mate constrains two parts to move together. Pick an A part \
+                                 and a B part above, then Add.",
+                            )
+                            .weak()
+                            .size(11.0),
+                        );
+                    });
+                ui.add_space(2.0);
+            }
             for (i, m) in st.mates.iter().enumerate() {
                 ui.horizontal_wrapped(|ui| {
                     ui.label(m.describe());

@@ -627,6 +627,28 @@ pub fn show(ui: &mut egui::Ui, app: &mut App) {
     let header_open = match tree_state(ui.ctx()) {
         TreeState::Empty => {
             ui.label(egui::RichText::new("No model open").weak().italics());
+            // UI-H5 UI-ONBOARDING: the tree's empty state also names its
+            // purpose and the ONE action that fills it - open the bundled
+            // sample part (offline, no vault). Additive below the locked
+            // "No model open" line, never replacing it.
+            ui.label(
+                egui::RichText::new(
+                    "The model tree lists your parts, bodies and features. Open the sample \
+                     part to see a ready one.",
+                )
+                .weak()
+                .small(),
+            );
+            if ui
+                .add_sized(
+                    [200.0, 24.0],
+                    egui::Button::new(egui::RichText::new("Open the sample part").size(11.0)),
+                )
+                .on_hover_text("Loads the bundled sample part: no vault, no network.")
+                .clicked()
+            {
+                super::onboarding::open_sample_part(ui.ctx());
+            }
             false
         }
         TreeState::Open {
