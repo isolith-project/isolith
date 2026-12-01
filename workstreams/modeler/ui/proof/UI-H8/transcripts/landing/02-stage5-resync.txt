@@ -15,12 +15,17 @@ Re-sync: git push gitea github/main:refs/heads/main
   208931d..3633bfb  github/main -> main
   (mirror fast-forwarded; no conflict)
 
-Final read-back (both quotes):
-  gitea main = 3633bfb7dba0d90fd704342514e9b67a45014fa6
-  github main = 3633bfb7dba0d90fd704342514e9b67a45014fa6   (gitea == github)
+Final read-back (both quotes, after PR #51 / 29d6666):
+  gitea main = 29d6666686ba064ffb343f07c035b86086d0d018
+  github main = 29d6666686ba064ffb343f07c035b86086d0d018   (gitea == github)
   gitea tag = f7ebb3372481bb665c927e8f7a117d280b3d2d10
   github tag = f7ebb3372481bb665c927e8f7a117d280b3d2d10   (gitea == github)
   gitea tag peels to 119caf3b == the checkpoint (wave-ui-h^{})
+
+Landing values (stable): PR #49, main 208931d, tag f7ebb33, checkpoint
+119caf3b. The record's own post-landing docs commits (PR #50 -> 3633bfb,
+PR #51 -> 29d6666) each left the mirror one commit behind exactly as this
+convention predicts, and each was re-synced and read back equal.
 
 Both read-backs quoted from `git ls-remote gitea` / `git ls-remote github`,
 not from memory.
