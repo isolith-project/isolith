@@ -1,0 +1,11 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.10s
+     Running tests/practitioner_input_contract.rs (target/debug/deps/practitioner_input_contract-db2cbdf81a15484b)
+
+running 4 tests
+test committed_help_index_covers_the_search_surface ... ok
+test command_search_narrows_the_reachable_set ... ok
+test undo_redo_single_press_parity_and_dimension_step_boundaries ... ok
+test every_command_is_keyboard_reachable_and_findable ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
