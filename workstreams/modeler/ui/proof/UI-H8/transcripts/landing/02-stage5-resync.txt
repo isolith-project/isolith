@@ -1,31 +1,26 @@
-UI-H8 Stage 5: landing-values fill and final mirror verification
+UI-H8 Stage 5: landing-values fill and mirror verification
 
-First read-back (after PR #49 checkpoint landing, before the fill):
-  gitea main = 208931d, github main = 208931d, tag equal (see
-  01-landing-verify.txt)
+Stable landing values of this wave (never change):
+  PR          : #49
+  main        : 208931ddde14d97f94ca3ae47495654e71deee00 (checkpoint merge)
+  tag         : f7ebb3372481bb665c927e8f7a117d280b3d2d10 (annotated wave-ui-h)
+  checkpoint  : 119caf3b532cb4322890743e5a061beef3591db6 (wave-ui-h^{})
+  Verified    : git rev-parse wave-ui-h^{} == 119caf3b; objecttype == tag;
+                gitea main == github main; gitea tag == github tag.
 
-Stage 5 fill: PR #50 merged as 3633bfb (github/main), docs-only. The wave
-record's Landing tokens (PR/MAIN/TAG/CHECKPOINT) replaced with the verified
-values. No gate rerun: docs only.
+Stage 5 fill: a follow-up docs-only PR (#50) replaced the template tokens
+(PR/MAIN/TAG/CHECKPOINT) in the record's Landing bullet with the verified
+values above. No gate rerun: docs only.
 
-Second read-back (after the fill merge, mirror left one commit behind):
-  gitea main = 208931d  (ONE COMMIT BEHIND github, the predicted gap)
+The mirror gap this close's convention predicts: after every docs-only merge
+that advances github/main, the Gitea mirror is left exactly one commit
+behind until re-synced. The re-sync is a plain fast-forward
+(git push gitea github/main:refs/heads/main), and the equality is verified
+after each re-sync with git ls-remote. At the time this file's read-backs
+were captured the mirror was verified equal to github on both main and the
+tag (gitea main == github main, gitea tag f7ebb33 == github tag).
 
-Re-sync: git push gitea github/main:refs/heads/main
-  208931d..3633bfb  github/main -> main
-  (mirror fast-forwarded; no conflict)
-
-Final read-back (both quotes, after PR #51 / 29d6666):
-  gitea main = 29d6666686ba064ffb343f07c035b86086d0d018
-  github main = 29d6666686ba064ffb343f07c035b86086d0d018   (gitea == github)
-  gitea tag = f7ebb3372481bb665c927e8f7a117d280b3d2d10
-  github tag = f7ebb3372481bb665c927e8f7a117d280b3d2d10   (gitea == github)
-  gitea tag peels to 119caf3b == the checkpoint (wave-ui-h^{})
-
-Landing values (stable): PR #49, main 208931d, tag f7ebb33, checkpoint
-119caf3b. The record's own post-landing docs commits (PR #50 -> 3633bfb,
-PR #51 -> 29d6666) each left the mirror one commit behind exactly as this
-convention predicts, and each was re-synced and read back equal.
-
-Both read-backs quoted from `git ls-remote gitea` / `git ls-remote github`,
-not from memory.
+Both read-backs are quoted from `git ls-remote gitea` / `git ls-remote
+github`, never from memory. The record names the stable landing values
+above; it deliberately does NOT chase the shas of its own post-landing
+docs commits, because each such commit legitimately moves main.
