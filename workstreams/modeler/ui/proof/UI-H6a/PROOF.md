@@ -279,10 +279,17 @@ SELFCHECK_OK
 
 ## 11. Six gate legs (run on the final head, transcripts saved)
 
-The six gate legs were run once each on the final committed head; transcripts
-and results are in `transcripts/gate/`:
-FMT, CLIPPY, TEST, LICENSING, PRECOMMIT, EM-DASH. See the transcript table
-below (filled at gate time).
+Run once each on the committed feature head `30a51e3`; transcripts in
+`transcripts/gate/` (FMT, CLIPPY, TEST, LICENSING, PRECOMMIT, EMDASH):
+
+| Leg | Command | Result |
+|---|---|---|
+| fmt | `cargo fmt --all -- --check` | PASS (0) |
+| clippy | `cargo clippy --workspace --all-targets --keep-going -- -D warnings` | PASS (0) |
+| workspace tests | `cargo test --workspace` | PASS (0) - 238 suites, 9883 passed / 0 failed |
+| licensing | `python3 scripts/licensing-check.py` | PASS (0) - 6/6 (34 crates, 535 deps) |
+| precommit | `bash scripts/gate/precommit-gate.sh` | PASS - pytest 559 passed / 28 skipped + `cargo test` green |
+| em-dash | guard pytest + scan of `crates/oep-app/src/main.rs` | PASS (0) - 2 guard tests passed, main.rs em-dashes 0 / curly quotes 0 |
 
 ## Delivered artifacts (also in artifacts.txt)
 
