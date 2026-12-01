@@ -164,6 +164,15 @@ gitignored build outputs in `dist/`):
 - No product code, tests or golden were changed by this close card; it lands
   a checkpoint plus this record and its proof.
 
+## Pre-existing debt recorded (outside this card's owned files)
+
+`docs/status/waves/wave-ui-e.md` still carries unfilled landing template
+tokens in its Landing bullet (PR #<PR>, `<MAIN>`, `<TAG>`, `<CHECKPOINT>`)
+on main. That is wave-E's close record, not a file this card owns; it was
+already stale when wave H started and no wave since (F, G, H) filled it.
+Named here per the close rules; the orchestrator may cut a small docs card
+to fill wave-ui-e's landing values the way PR #50 filled wave-ui-h's.
+
 ## Landing
 
 - Checkpoint no-ff merge into main via PR #49, merged as `208931d`
