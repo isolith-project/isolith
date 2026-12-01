@@ -4189,11 +4189,12 @@ checksum = "a2eb9349b6444b326872e140eb1cf5e7c522154d69e7a0ffb0fb81c06b37543f"
 
 [[package]]
 name = "step-io"
-version = "0.2.5"
+version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "749d04bbe46d889fd83b7f6676786f2ebea0654c1e0503c242e774027c2bb893"
+checksum = "91b976cabbc1e24c0330b4abc3d284961e4980fc91654ffc25b56e36e8cbb9b8"
 dependencies = [
  "logos",
+ "memchr",
 ]
 
 [[package]]
