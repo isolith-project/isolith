@@ -1,0 +1,4 @@
+# cargo clippy --workspace --all-targets --keep-going -- -D warnings (leg 2)
+# rc is the LAST line
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.27s
+LEG2_CLIPPY_RC=0

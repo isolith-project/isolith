@@ -1,0 +1,21 @@
+UI-H6a installable artifacts
+Host: U1 (promaxgb10-83f1), aarch64 (NVIDIA Grace), Ubuntu 24.04, FUSE-less
+Windows MSI built on the Garage VM (192.168.0.43) with WiX 3.14.1 (candle + light)
+All installers are gitignored build outputs (dist/); this record carries the
+authoritative sha256 and size. Rebuild with bash scripts/build-installers.sh.
+
+Installed artifacts
+  isolith-0.1.0-aarch64.AppImage  12644736 bytes  e52da3c5ef894bb6c7a45e7f3b47505b6407a83e43e9a2e4c95acea4059b3e93
+  isolith-0.1.0-x86_64.msi        19267584 bytes  4aa7c7c3418af268d880a38cfb516e84ac8f3589cf25449e968a580ae51fdb23
+
+Payload binaries (byte-identical inside the installers)
+  target/release/isolith (aarch64)  37605560 bytes  2d57e9ead0fcb0d58ed266454effc9f235b42f19bedc2f8a7935fb5caad3a198
+  target/x86_64-pc-windows-gnu/release/isolith.exe  61530610 bytes  33945ff10b9070ecef91564da2b29141f23f433f3ce425729ea181397bcd7324
+  AppImage usr/bin/isolith == target/release/isolith (cmp identical)
+
+Build tooling (build-time only, never part of an installer)
+  appimagetool-aarch64.AppImage (AppImageKit continuous)  6115712 bytes  a48972e5ae91c944c5a7c80214e7e0a42dd6aa3ae979d8756203512a74ff574d
+  WiX 3.14.1 candle.exe + light.exe (C:\wix3 on the Garage VM)
+
+Proof images
+  appimage-window.png  1280x800  0700f5ceaefdd380494df53360330f326d8b85c2fd722c010bad260b2ca913c4

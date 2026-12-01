@@ -50,6 +50,7 @@ PUBLIC_PAGES = [
     "getting-started.html",
     "admin-guide.html",
     "format-matrix.html",
+    "editor.html",
     "what-it-does-not-do.html",
     "download.html",
     "downloads.html",
@@ -109,6 +110,7 @@ _WHAT_NOT_BODY = r"""<!DOCTYPE html>
       <a href="getting-started.html">Getting started</a>
       <a href="admin-guide.html">Admin guide</a>
       <a href="format-matrix.html">Format matrix</a>
+      <a href="editor.html">Editor</a>
       <a href="download.html">Download</a>
       <a href="releases.html">Releases</a>
       <a href="license.html">License</a>

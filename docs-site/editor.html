@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor - Isolith</title>
+<meta name="description" content="What the Isolith editor is, the waves that built it, and the honest parity table: which editor capabilities are covered by a green accepted test and which are not yet built. The same words as the scope register.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><a href="index.html">Isolith</a><small>documentation</small></div>
+    <nav class="site">
+      <a href="index.html">Home</a>
+      <a href="getting-started.html">Getting started</a>
+      <a href="admin-guide.html">Admin guide</a>
+      <a href="format-matrix.html">Format matrix</a>
+      <a href="editor.html">Editor</a>
+      <a href="download.html">Download</a>
+      <a href="releases.html">Releases</a>
+      <a href="license.html">License</a>
+      <a href="security.html">Security</a>
+      <a href="contact.html">Contact</a>
+      <a href="what-it-does-not-do.html">What it does not do</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="kicker">Product spine</p>
+  <h1>The Isolith editor</h1>
+  <p class="lead">
+    The editor is the product spine of Isolith. The product bar, set in
+    decision #19, is same-or-greater editor functionality than CATIA and
+    SolidWorks for the working engineer. This page states what the editor is,
+    the waves that built it, and the honest parity table: every capability
+    listed below carries the same status token and the same words as the
+    register (<code>docs/scope-register.json</code> and
+    <code>docs/scope-register.md</code>), and a status is only claimed as high
+    as a green accepted test proves.
+  </p>
+
+  <h2>What the editor is</h2>
+  <p>
+    The editor is an interactive surface for working CAD documents: a sketch
+    editor over real geometry, a model tree bound to the open document, an
+    assembly surface with a live constraint solver, drafting sheets with
+    dimensions and export, a PDM vault and revision history, and a real binary
+    you can install on Linux or Windows. It opens and edits our own canonical
+    document format, imports STEP and other committed formats, and keeps every
+    change in an undoable journal.
+  </p>
+
+  <h2>The waves that built it</h2>
+  <p>
+    Eight waves of the editor parity program built this surface, each closed
+    with a green six-leg gate on the merged head. The wave rows below are from
+    the workstream ledger (<code>workstreams/modeler/ui/README.md</code>).
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Wave</th>
+        <th>What it built</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Wave A</strong></td>
+        <td>The shell: the eframe/egui window, the three-panel layout, the
+            command palette, open/save with recent files, the CPU viewport, the
+            theme, and the headless test + screenshot harness.</td>
+      </tr>
+      <tr>
+        <td><strong>Wave B</strong></td>
+        <td>Sketch tools and the input contract: one event map to command
+            tokens, journal undo/redo with drag coalescing, datum-plane pick and
+            sketch entry, sketch drawing, snap inference, constraints, and the
+            escape ladder.</td>
+      </tr>
+      <tr>
+        <td><strong>Wave C</strong></td>
+        <td>Model tree, properties, and variables: the feature tree over the
+            canonical model, the properties panel, and the variable table with
+            a live re-drive of dimensions.</td>
+      </tr>
+      <tr>
+        <td><strong>Wave D</strong></td>
+        <td>The GPU viewport and visual quality: a wgpu backend behind a seam,
+            resident GPU geometry with dirty-only re-uploads and per-primitive
+            culling, and a reverse-Z depth buffer replacing the CPU painter
+            sort. The 16.6 ms interactive budget is met at 1,002,528 triangles
+            on the real device.</td>
+      </tr>
+      <tr>
+        <td><strong>Wave E</strong></td>
+        <td>Assembly: components in the tree, mates against the live solver,
+            degree-of-freedom and interference diagnostics, exploded views, and
+            the navigation cube.</td>
+      </tr>
+      <tr>
+        <td><strong>Wave F</strong></td>
+        <td>Drafting: drawing sheets, placed views, annotations and the title
+            block, and SVG and PDF export whose PDF matches the committed
+            golden byte-for-byte.</td>
+      </tr>
+      <tr>
+        <td><strong>Wave G</strong></td>
+        <td>PDM and document lifecycle: the vault panel, revision history with
+            immutable restore, and bounded autosave with crash recovery and a
+            dirty-close guard.</td>
+      </tr>
+      <tr>
+        <td><strong>Wave H</strong></td>
+        <td>Desktop distribution and the last mile: a customisable toolbar that
+            persists, preferences, first-run guidance with a bundled sample
+            part, a model tree bound to the live document, and the AppImage and
+            MSI installers.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Parity table: what is covered and what is not</h2>
+  <p>
+    The status tokens are the register's: <code>shippable</code> means the
+    main job is done end to end and proven by a green accepted test,
+    <code>building</code> means at least one green accepted test proves a slice
+    of the capability, <code>planned</code> means committed to scope with a
+    recorded decision but no test yet, and <code>not-scoped</code> means named
+    with no commitment to build it. Vendor cells (CATIA and SolidWorks) are
+    reference facts about how those products ship it today, not Isolith
+    commitments. What has no test is <code>planned</code> and says why.
+  </p>
+
+  <h3>Capabilities</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Capability</th>
+        <th>Status</th>
+        <th>What the register says</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>2D drafting / drawings</strong> (sheets, views, dimensions, title block, export)</td>
+        <td>shippable</td>
+        <td>Green test on the merged head: <code>crates/oep-app/tests/drawing_export.rs</code></td>
+      </tr>
+      <tr>
+        <td><strong>Assembly interference / clash detection</strong></td>
+        <td>building</td>
+        <td>Green test on the merged head: <code>crates/oep-app/tests/assy_diagnostics.rs</code></td>
+      </tr>
+      <tr>
+        <td><strong>Exploded / assembly views</strong></td>
+        <td>building</td>
+        <td>Green test on the merged head: <code>crates/oep-app/tests/assy_explode.rs</code></td>
+      </tr>
+      <tr>
+        <td><strong>Mass properties</strong> (volume, mass, centroid, moments of inertia)</td>
+        <td>planned</td>
+        <td>Near-term pull-forward #2; card EDITOR-MASS-PROP, no green test yet. Why: verify against a known analytical solid within tolerance before claiming more.</td>
+      </tr>
+      <tr>
+        <td><strong>Configurations / design tables</strong></td>
+        <td>planned</td>
+        <td>Model-extend; the versioned oep-geo schema bump and migration are not opened. Why: workstream not yet opened.</td>
+      </tr>
+      <tr>
+        <td><strong>Sheet metal, weldments, mold tooling</strong></td>
+        <td>planned</td>
+        <td>Kernel-gated (class 3). Why: each rests on real B-Rep operations and is blocked until the kernel seam (P6-M3-T04, oep-engine-occ) lands behind the oep-geo Evaluator seam.</td>
+      </tr>
+      <tr>
+        <td><strong>Piping / tubing / routing</strong></td>
+        <td>planned</td>
+        <td>Kernel-gated model-extend after the seam. Why: opens after P6-M3-T04.</td>
+      </tr>
+      <tr>
+        <td><strong>Electrical / harness</strong></td>
+        <td>planned</td>
+        <td>2027.2+ workstream. Why: sequenced after the kernel seam and the secondary verticals.</td>
+      </tr>
+      <tr>
+        <td><strong>Composites</strong></td>
+        <td>planned</td>
+        <td>Weakest commitment in the baseline. Why: in scope per decision #13 but gated behind a 2027.2 evaluation before any build commitment.</td>
+      </tr>
+      <tr>
+        <td><strong>CAM / machining / toolpaths</strong></td>
+        <td>planned</td>
+        <td>New vertical P15+. Why: 2027.2+ workstream, not yet opened.</td>
+      </tr>
+      <tr>
+        <td><strong>Simulation / FEA</strong></td>
+        <td>planned</td>
+        <td>New vertical P15+. Why: 2027.2+ workstream, not yet opened.</td>
+      </tr>
+      <tr>
+        <td><strong>Class-A / ICEM-class surface design</strong></td>
+        <td>planned</td>
+        <td>Its own long-horizon kernel-moat program. Why: needs a high-accuracy surface kernel, not vanilla OCC; strategy ADR is the next gate.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Editor input contract (the behaviours an experienced user expects)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Behaviour</th>
+        <th>Status</th>
+        <th>What the register says</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Command search on a single key</strong> plus a keyboard path to any command</td>
+        <td>building</td>
+        <td>Green test on the merged head: <code>crates/oep-shell/tests/practitioner_input_contract.rs</code></td>
+      </tr>
+      <tr>
+        <td><strong>Right-click radial menu or equivalent</strong></td>
+        <td>building</td>
+        <td>Right-click context menu over pick/selection applies the same constraints as the toolbar; asserted by <code>crates/oep-app/tests/constraints.rs</code>. The radial/recent-dimension wheel styling is later cosmetic.</td>
+      </tr>
+      <tr>
+        <td><strong>Two-axis snap inference during a drag</strong></td>
+        <td>building</td>
+        <td>Green test on the merged head: <code>crates/oep-app/tests/snap_inference.rs</code></td>
+      </tr>
+      <tr>
+        <td><strong>Escape semantics</strong>: one press clears the active tool, measured and consistent</td>
+        <td>building</td>
+        <td>Green test on the merged head: <code>crates/oep-app/tests/sketch_draw.rs</code> and <code>sketch_enter.rs</code></td>
+      </tr>
+      <tr>
+        <td><strong>Datum plane legibility</strong></td>
+        <td>building</td>
+        <td>Pickable datum planes, highlight, camera normal, grid and a tree node naming the plane; exercised by <code>crates/oep-app/tests/sketch_enter.rs</code>. Persistent in-viewport text labels are a later polish card.</td>
+      </tr>
+      <tr>
+        <td><strong>Toolbar customisation</strong> that persists</td>
+        <td>building</td>
+        <td>Wave H: the single-row command toolbar is user-customisable, the arrangement persists across a restart, reset returns the exact shipped default, and a removed command stays reachable from the palette. Green test: <code>crates/oep-app/tests/toolbar.rs</code>. Tabs and move-to-a-missing-workspace are still planned (no workbench layout registry).</td>
+      </tr>
+      <tr>
+        <td><strong>Single-press undo/redo parity</strong> with a visible step boundary per committed dimension</td>
+        <td>building</td>
+        <td>Green test on the merged head: <code>crates/oep-shell/tests/practitioner_input_contract.rs</code></td>
+      </tr>
+      <tr>
+        <td><strong>Spacebar accepts/confirms the active tool</strong></td>
+        <td>planned</td>
+        <td>Why: requires an active-tool state plus a confirm affordance; neither exists in the editor session today.</td>
+      </tr>
+      <tr>
+        <td><strong>Cut-region selection from a sketch</strong></td>
+        <td>planned</td>
+        <td>Why: choosing one enclosed region over another during a feature create needs loop/region detection above the profile, not in the tree yet.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>What is not here yet, in plain words</h2>
+  <p>
+    Everything in the two planned lists above is a real gap, stated as the
+    register states it, and none of it is claimed as done:
+  </p>
+  <ul>
+    <li>Mass properties are not shipped: no green test measures volume, mass,
+        centroid or moments of inertia against a known solid.</li>
+    <li>Sheet metal, weldments, mold tooling, piping/routing and electrical
+        harness are not shipped. They are all kernel-gated on the B-Rep seam and
+        none of them has a green test.</li>
+    <li>Composites, CAM toolpaths and FEA are not shipped; they are sequenced
+        for 2027.2 or later and no workstream is open.</li>
+    <li>Class-A surface design is not shipped; it is its own long-horizon
+        kernel program gated on a strategy ADR.</li>
+    <li>Configurations / design tables are not shipped; the model-extend schema
+        bump is not opened.</li>
+    <li>In the input contract, there is no spacebar-accept of the active tool
+        and no cut-region sketch selection, and the toolbar has no tabs or
+        move-to-another-workspace (only a persistent single-row arrangement is
+        proven).</li>
+    <li>Two input-contract rows are partial: the right-click surface is a
+        context menu, not yet a radial/recent-dimension wheel, and datum planes
+        are identifiable but not yet painted with persistent in-viewport text
+        labels.</li>
+  </ul>
+  <p>
+    The full machine-checkable copy, with every status ceiling enforced by the
+    honest-claims guard, is <code>docs/scope-register.json</code>; the human
+    copy is <code>docs/scope-register.md</code>. The public roadmap is generated
+    from the register: <code>docs/ROADMAP.md</code>.
+  </p>
+
+  <p><a href="index.html">Back to home</a></p>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    Isolith documentation - version 0.1.0. This page matches the scope
+    register (<code>docs/scope-register.json</code> / <code>.md</code>); every
+    status here is the register's own token for the same row.
+  </div>
+</footer>
+</body>
+</html>

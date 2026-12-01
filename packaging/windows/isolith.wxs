@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  UI-H6a WiX Toolset source for the Isolith MSI (per-machine, 64-bit).
+  Built with WiX 3 (candle.exe + light.exe) on the Windows builder (Garage
+  VM, 192.168.0.43). This is the same WiX 3 source shape cargo-wix generates
+  for a Rust binary; it is committed here as the recipe's single source of
+  truth, with the two build-time defines the packager must pass:
+
+    candle -dProductVersion=<x.y.z> -dPackagingDir=<dir with the payload>
+    light  -o <out.msi> <obj>
+
+  $(var.PackagingDir) holds the cross-compiled isolith.exe and LICENSE.txt so
+  light resolves payload paths against the staging directory (wixl/candle
+  resolve payloads against the current directory, not the .wxs, so the dir
+  define is mandatory).
+
+  No shortcut Icon attribute is set: ICE50 blocks a .ico icon on a shortcut
+  whose key file is an exe, and isolith.exe carries no embedded resource icon
+  in this wave, so the shortcut inherits the default program icon (an icon is
+  a documented follow-up, not a build blocker).
+-->
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*"
+           Name="Isolith"
+           Language="1033"
+           Version="$(var.ProductVersion)"
+           Manufacturer="Isolith Project"
+           UpgradeCode="239B6FE8-E9DD-4D5F-98C2-4CD963B1EBA4">
+    <Package InstallerVersion="200"
+             Compressed="yes"
+             InstallScope="perMachine"
+             Description="Isolith parametric CAD modeler"
+             Manufacturer="Isolith Project" />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Isolith is already installed." />
+
+    <Media Id="1" Cabinet="isolith.cab" EmbedCab="yes" />
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="INSTALLFOLDER" Name="Isolith">
+          <Component Id="IsolithExe" Guid="671229A9-2CD9-4017-B825-9CBBCFF06291">
+            <File Id="IsolithExeFile" Name="isolith.exe"
+                  Source="$(var.PackagingDir)\isolith.exe" KeyPath="yes" />
+            <!-- per-machine app registration (not a keypath; the File owns it) -->
+            <RegistryValue Root="HKLM"
+                           Key="Software\Isolith"
+                           Name="InstallPath"
+                           Value="[INSTALLFOLDER]"
+                           Type="string" />
+          </Component>
+          <Component Id="LicenseFile" Guid="5448152C-F360-4BEA-B5E2-98ABC871533C">
+            <File Id="LicenseTxt" Name="LICENSE.txt"
+                  Source="$(var.PackagingDir)\LICENSE.txt" KeyPath="yes" />
+          </Component>
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="ProgramMenuIsolithDir" Name="Isolith">
+          <Component Id="StartMenuShortcut" Guid="BF8BE2C7-342F-44EC-93DB-E0603E06D477">
+            <Shortcut Id="IsolithMenuShortcut"
+                      Name="Isolith"
+                      Target="[INSTALLFOLDER]isolith.exe"
+                      WorkingDirectory="INSTALLFOLDER"
+                      Advertise="no" />
+            <RemoveFolder Id="RemoveProgramMenuIsolithDir" On="uninstall" />
+            <RegistryValue Root="HKCU"
+                           Key="Software\Isolith"
+                           Name="StartMenuShortcut"
+                           Type="integer"
+                           Value="1"
+                           KeyPath="yes" />
+          </Component>
+        </Directory>
+      </Directory>
+    </Directory>
+
+    <Feature Id="Complete" Title="Isolith" Level="1">
+      <ComponentRef Id="IsolithExe" />
+      <ComponentRef Id="LicenseFile" />
+      <ComponentRef Id="StartMenuShortcut" />
+    </Feature>
+  </Product>
+</Wix>

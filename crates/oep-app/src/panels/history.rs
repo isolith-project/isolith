@@ -770,6 +770,9 @@ struct OverlayClicks {
     restore: bool,
     confirm_restore: bool,
     cancel_restore: bool,
+    /// UI-H5 UI-ONBOARDING: the "no revision history" empty state offers the
+    /// one action that fills it - open the vault panel to check in.
+    open_vault: bool,
 }
 
 /// The vault overlay's half-width (the vault panel centers a 640-wide overlay;
@@ -882,13 +885,53 @@ fn overlay(ctx: &egui::Context, state: &mut HistoryState) {
                         .max_height(REVS_HEIGHT)
                         .show(ui, |ui| {
                             if state.revisions.is_empty() && !state.stale {
-                                ui.label(
-                                    egui::RichText::new(
-                                        "No revisions for this item yet. Publish a document \
-                                         through the Vault panel's check-in to create one.",
-                                    )
-                                    .weak(),
-                                );
+                                // UI-H5 UI-ONBOARDING: the "no revision
+                                // history" empty state. Revision history says
+                                // what the surface is for and offers the ONE
+                                // action that fills it (a document's first
+                                // revision - via the Vault panel check-in).
+                                let p = oep_ui_theme::Palette::resolve(theme::mode_of(ui));
+                                egui::Frame::new()
+                                    .fill(p.surface_raised)
+                                    .stroke(egui::Stroke::new(1.0, p.accent))
+                                    .corner_radius(egui::CornerRadius::same(4))
+                                    .inner_margin(egui::Margin::same(8))
+                                    .show(ui, |ui| {
+                                        ui.set_width(HISTORY_WIDTH - 24.0);
+                                        ui.label(
+                                            theme::heading(
+                                                theme::mode_of(ui),
+                                                "No revision history yet",
+                                            )
+                                            .size(12.0),
+                                        );
+                                        ui.label(
+                                            egui::RichText::new(
+                                                "Every check-in creates a revision you can open \
+                                                 and restore later. The first revision comes from \
+                                                 the Vault panel's check-in.",
+                                            )
+                                            .weak()
+                                            .size(11.0),
+                                        );
+                                        ui.add_space(4.0);
+                                        if ui
+                                            .add_sized(
+                                                [240.0, 24.0],
+                                                egui::Button::new(
+                                                    egui::RichText::new("Open the Vault panel")
+                                                        .size(11.0),
+                                                ),
+                                            )
+                                            .on_hover_text(
+                                                "Open the Vault panel to check in and create the \
+                                                 first revision",
+                                            )
+                                            .clicked()
+                                        {
+                                            clicks.open_vault = true;
+                                        }
+                                    });
                             }
                             let rows = state.revisions.clone();
                             for row in &rows {
@@ -1065,6 +1108,11 @@ fn restore_confirmation(ui: &mut egui::Ui, state: &HistoryState, clicks: &mut Ov
 fn compose(ctx: &egui::Context, mut w: HistoryState, clicks: OverlayClicks) -> HistoryState {
     if clicks.dismiss {
         w.error = None;
+    }
+    if clicks.open_vault {
+        // The "no revision history" empty state's ONE action: open the vault
+        // panel so the user can check in and create the first revision.
+        super::vault::open_panel(ctx);
     }
     if let Some(name) = clicks.select_item {
         w = select_item_on(&w, &name);

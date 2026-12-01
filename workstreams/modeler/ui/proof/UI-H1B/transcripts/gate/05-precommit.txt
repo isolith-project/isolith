@@ -1,0 +1,11 @@
+# bash scripts/gate/precommit-gate.sh (leg 5)
+# rc is the LAST line
+== quality gate: ui-h1b ==
+  [run]  pytest
+  [ok]   pytest (559 passed, 28 skipped, 2 warnings in 341.88s (0:05:41))
+  [run]  cargo test
+  [ok]   cargo test
+  [skip] no UI files staged
+  [skip] render mode not configured
+== gate PASS ==
+LEG5_PRECOMMIT_RC=0

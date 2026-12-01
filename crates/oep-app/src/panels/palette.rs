@@ -69,6 +69,11 @@ struct PaletteState {
     /// Short, human-readable line for the last routed outcome, shown as
     /// feedback under the closed strip.
     last_outcome: Option<String>,
+    /// The widget that opened the palette (UI-H1 a11y contract): the last
+    /// shell widget focused before Ctrl+K. Closing the palette returns focus
+    /// to it, so a keyboard-only user is never dropped into the void after a
+    /// palette session.
+    opened_from: Option<egui::Id>,
 }
 
 fn read_state(ctx: &egui::Context) -> PaletteState {
@@ -117,9 +122,16 @@ pub fn show(ctx: &egui::Context, app: &mut App) {
     let ctrl_k = ctx.input_mut(|i| i.consume_key(egui::Modifiers::COMMAND, egui::Key::K))
         || ctx.input_mut(|i| i.consume_key(egui::Modifiers::CTRL, egui::Key::K));
     if ctrl_k {
+        let was_open = state.open;
         state.open = !state.open;
         if state.open {
             state.selected = 0;
+            // UI-H1 a11y contract: remember the shell widget that had focus so
+            // closing the palette returns the keyboard user to it.
+            state.opened_from = ctx.memory(|m| m.focused());
+        } else if was_open {
+            // Toggled closed with Ctrl+K: same focus-return contract as Esc.
+            restore_focus(ctx, &state);
         }
     }
 
@@ -130,6 +142,17 @@ pub fn show(ctx: &egui::Context, app: &mut App) {
     }
 
     write_state(ctx, &state);
+}
+
+/// UI-H1 a11y contract: when the palette closes, return keyboard focus to the
+/// shell widget that opened it (captured in [`PaletteState::opened_from`] on
+/// Ctrl+K), so the user lands back where they came from instead of in the
+/// void. A stale id (widget gone) is a silent no-op: egui drops focus to the
+/// next focusable, which is still better than a dangling focus target.
+fn restore_focus(ctx: &egui::Context, state: &PaletteState) {
+    if let Some(id) = state.opened_from {
+        ctx.memory_mut(|m| m.request_focus(id));
+    }
 }
 
 /// Render the open palette overlay and handle its keyboard interaction.
@@ -152,11 +175,13 @@ fn open_overlay(ctx: &egui::Context, mut state: PaletteState) -> PaletteState {
             }
             state.route_count = state.route_count.saturating_add(1);
             state.open = false;
+            restore_focus(ctx, &state);
         }
         return state;
     }
     if ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Escape)) {
         state.open = false;
+        restore_focus(ctx, &state);
         return state;
     }
     // Arrow keys move the selection (consumed so the focused search field does
@@ -198,7 +223,10 @@ fn open_overlay(ctx: &egui::Context, mut state: PaletteState) -> PaletteState {
                         .hint_text("Type to filter commands")
                         .desired_width(f32::INFINITY)
                         .margin(egui::vec2(8.0, 6.0));
-                    let _ = ui.add(edit);
+                    // UI-H1 a11y contract: a screen reader must be able to name
+                    // this field; hint text alone is not an accessible label in
+                    // this egui version, so name the response explicitly.
+                    let _ = ui.add(edit).accessible_name("filter commands");
                     ui.add_space(4.0);
 
                     if rows.is_empty() {

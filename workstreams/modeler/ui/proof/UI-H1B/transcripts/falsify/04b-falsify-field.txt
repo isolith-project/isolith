@@ -1,0 +1,9 @@
+# UI-H1B falsification 2: part-name field name removed, audit must FAIL
+unnamed interactive widgets reachable at 1280x800: 1
+  gap: TextInput at 964,1234
+assertion `left == right` failed: reachable-and-unnamed interactive widgets must be EXACTLY the documented gap list; a new unnamed widget is a finding to name, a listed gap that got named needs the audit document updated
+  left: ["TextInput at 964,1234"]
+ right: []
+test every_interactive_widget_in_the_shipped_layout_is_named ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 183 filtered out; finished in 18.19s
+FALSIFY2_RC=101

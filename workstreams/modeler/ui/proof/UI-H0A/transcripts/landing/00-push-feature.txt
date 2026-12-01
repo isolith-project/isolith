@@ -1,0 +1,7 @@
+# git push github HEAD
+remote:
+To https://github.com/isolith-project/isolith.git
+ * [new branch]      HEAD -> ui/h0a-gate-fix-kittest
+
+# read-back of the pushed feature branch
+31d158ed020e2d778d56f6c668addc529c7f0714	refs/heads/ui/h0a-gate-fix-kittest

@@ -1,0 +1,64 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.19s
+     Running tests/autosave.rs (target/debug/deps/autosave-43954da0aa12b709)
+
+running 1 test
+test crash_kill9_recover_restores_content_with_equal_hash ... UUG3H0BOPEN viewport holds opened doc:
+file=CrashPart.oepdoc
+dirty=false
+hash=12175569885747434540
+saved=12175569885747434540
+bodies=0
+features=0
+
+panel_open=true
+target=remote
+address=http://127.0.0.1:35013/api/v1
+connected=true
+holder=alice
+items=1
+item=CrashPart;kind=part;rev=1;revs=1;lock=free
+working_item=CrashPart
+working_rev=1
+working_source=http://127.0.0.1:35013/api/v1
+working_filename=CrashPart.oepdoc
+working_hash=12175569885747434540
+working_editable=1
+
+UUG3AUTOSAVE path=/home/r1a/.hermes/cache/scratch/isolith-autosave-2867556-crash-crash_kill9_recover_restores_content_with_equal_hash/autosave/recovery.json size=548 sha256=2fbe61b3b0686b6590ca8120c3076c5e43aca6ab695a3bfbf744d6ffd196c247
+UUG3OFFER document=CrashPart saved_at=2026-11-29T20:42:25Z base_rev=1 sha256=2fbe61b3b0686b6590ca8120c3076c5e43aca6ab695a3bfbf744d6ffd196c247
+UUG3VIEWPORT file=CrashPart.oepdoc *
+dirty=true
+hash=7738174468852446519
+saved=
+bodies=0
+features=0
+
+UUG3H0BVIEWPORT after restore:
+file=CrashPart.oepdoc *
+dirty=true
+hash=7738174468852446519
+saved=
+bodies=0
+features=0
+
+panel_open=false
+target=remote
+address=http://127.0.0.1:35013/api/v1
+connected=true
+holder=alice
+items=1
+item=CrashPart;kind=part;rev=1;revs=1;lock=free
+working_item=CrashPart
+working_rev=1
+working_source=http://127.0.0.1:35013/api/v1
+working_filename=CrashPart.oepdoc
+working_hash=7738174468852446519
+working_editable=1
+
+UUG3HASHEQ autosave=2fbe61b3b0686b6590ca8120c3076c5e43aca6ab695a3bfbf744d6ffd196c247 recovered=2fbe61b3b0686b6590ca8120c3076c5e43aca6ab695a3bfbf744d6ffd196c247
+UUG3H0BGUARD recovered_doc_dirty=1 close_guard_document=CrashPart
+UUG3H0BCHECKIN rev=2 published_sha256=2fbe61b3b0686b6590ca8120c3076c5e43aca6ab695a3bfbf744d6ffd196c247 == recovered_sha256=2fbe61b3b0686b6590ca8120c3076c5e43aca6ab695a3bfbf744d6ffd196c247 (screen and vault agree)
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 184 filtered out; finished in 5.09s
+

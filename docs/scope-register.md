@@ -1,7 +1,7 @@
 ---
 title: "Isolith Scope Register: CATIA/SolidWorks Editor Parity Baseline"
 short_title: scope-register
-version: 1.1.0
+version: 1.2.0
 decision: editor_spine_parity_baseline
 date: 2026-10-22
 status: Ratified (decision #13 scope expansion, 2026-10-18; decision #19 editor spine, 2026-10-22)
@@ -74,9 +74,9 @@ honest-claims rule binds the Isolith `status` column, not these.
 | mass-properties - Mass properties (volume, mass, centroid, moments of inertia) | base | base | class-1-additive | editor: mass properties (card EDITOR-MASS-PROP, running) | planned | decision #13/#19; card EDITOR-MASS-PROP |
 | interference-clash - Assembly interference / clash detection | base | base | class-1-additive | editor: assembly interference/clash (card EDITOR-MASS-PROP, running) | building | green test: crates/oep-app/tests/assy_diagnostics.rs (UI-E3: exactly the known i-base x i-block pair, vol 750.0 mm3, no-false-positive) |
 | exploded-views - Exploded / assembly views | base | base | class-1-additive | editor: exploded views (card EDITOR-MASS-PROP, running) | building | green test: crates/oep-app/tests/assy_explode.rs (UI-E4: factor/offset predictable movement + byte-identical save/reopen round-trip) |
-| sheet-metal - Sheet metal design | base | base | class-3-kernel-gated | kernel seam P6-M3-T04 (oep-engine-occ) then editor vertical; workstream opens after the seam lands | planned | decision #13/#19; cost class 3 (kernel-gated); P6-M3-T01 ADR v1.1.0 |
-| weldments - Weldments (welded structures / frames) | module | base | class-3-kernel-gated | kernel seam P6-M3-T04 then editor vertical; workstream opens after the seam lands | planned | decision #13/#19; cost class 2/3 (model + kernel); P6-M3-T01 ADR v1.1.0 |
-| mold-tooling - Mold tooling design | base | base | class-3-kernel-gated | kernel seam P6-M3-T04 then editor vertical; workstream opens after the seam lands | planned | decision #13/#19; cost class 3 (kernel-gated); P6-M3-T01 ADR v1.1.0 |
+| sheet-metal - Sheet metal design | base | base | class-3-kernel-gated | kernel seam P6-M3-T04 (oep-engine-occ) then editor vertical; workstream opens after the seam lands | planned | decision #13/#19; cost class 3 (kernel-gated); P6-M3-T01 ADR v1.3.0 |
+| weldments - Weldments (welded structures / frames) | module | base | class-3-kernel-gated | kernel seam P6-M3-T04 then editor vertical; workstream opens after the seam lands | planned | decision #13/#19; cost class 2/3 (model + kernel); P6-M3-T01 ADR v1.3.0 |
+| mold-tooling - Mold tooling design | base | base | class-3-kernel-gated | kernel seam P6-M3-T04 then editor vertical; workstream opens after the seam lands | planned | decision #13/#19; cost class 3 (kernel-gated); P6-M3-T01 ADR v1.3.0 |
 | routing - Piping / tubing / routing | base | base | class-2-model-extend | modeler: routing vertical (opens after the kernel seam; class-2 model-extend) | planned | decision #13/#19; master plan 2027.2 scope |
 | electrical-harness - Electrical / harness (3D wire routing, flattening, harness design) | base | base | class-2-model-extend | modeler: electrical/harness vertical (2027.2+ workstream, not yet opened) | planned | decision #13/#19; master plan 2027.2 scope |
 | composites - Composites (laminate definition / ply handoff) | base | module | class-2-model-extend | modeler: composites evaluation (2027.2 review gate; no committed workstream) | planned | decision #13 (in scope, evaluated 2027.2+); master plan Bucket C |
@@ -114,7 +114,7 @@ by the same tests.
 | input-escape-semantics - Escape semantics: one press clears the active tool, measured and consistent | base | base | class-1-additive | editor bar active-tool model (no active-tool state in EditorSession yet) | building | green test: crates/oep-app/tests/sketch_draw.rs (escape ladder) + sketch_enter.rs |
 | input-cut-region - Cut-region selection from a sketch (choose which enclosed region an extrude consumes, without editing the sketch) | base | base | class-2-model-extend | editor feature vertical: region pick above the sketch profile (not yet opened) | planned | Don directive 2026-10-27; LTT practitioner test of SolidCraft and Purrametric (verified episode findings) |
 | input-datum-plane-legibility - Datum plane legibility: labelled without hover, not stacked into a white wash | base | base | class-1-additive | viewer: datum-plane render + label pass (no datum-plane entity in the tree yet) | building | green test: crates/oep-app/tests/sketch_enter.rs |
-| input-toolbar-customisation - Toolbar and tab customisation (add a tab or move a command to a missing workspace) | base | base | class-1-additive | shell: workbench layout registry (no toolbar/tab model - commands are a flat registry today) | planned | Don directive 2026-10-27; LTT practitioner test of SolidCraft and Purrametric (verified episode findings) |
+| input-toolbar-customisation - Toolbar and tab customisation (add a tab or move a command to a missing workspace) | base | base | class-1-additive | editor bar: customisable single-row command toolbar (UI-H3, wave H) - arrangement persists per user; workbench-layout registry (tabs / move-to-workspace) still planned | building | green test: crates/oep-app/tests/toolbar.rs (UI-H3: add/remove, persistence across restart, reset to exact shipped default, removed command stays reachable) |
 | input-undo-redo-parity - Single-press undo/redo parity and a visible undo step boundary per committed dimension | base | base | class-1-additive | shell: oep-shell EditorSession history (undo/redo/journal over canonical document snapshots) | building | green test: crates/oep-shell/tests/practitioner_input_contract.rs |
 
 ## Commitment order (decision #19, near term)
@@ -145,6 +145,17 @@ this table, then run `tests/test_scope_register.py` and the full gate.
 
 ## Change log
 
+- 1.2.0 (2026-11-30): wave-H parity-closeout audit (card UI-H7). Whole-ledger
+  re-verification on the merged wave-H head: every `building`/`shippable` row's
+  cited test suite was re-run and is green on the merged head. One justified
+  upgrade: `input-toolbar-customisation` moved `planned`-decision ->
+  `building`-test, evidenced by wave-H3's green `crates/oep-app/tests/toolbar.rs`
+  (197 passed / 0 failed) proving add/remove, persistence across restart, reset
+  to the exact shipped default, and command-palette reachability after removal;
+  the tabs / move-to-missing-workspace slice stays planned (no workbench layout
+  registry). No row downgraded. Kernel-gated decision refs updated from the stale
+  `P6-M3-T01 ADR v1.1.0` to the committed `v1.3.0` (boolean-ops-occ-adr.md).
+  Register `updated` field bumped to 2026-11-30; ROADMAP regenerated.
 - 1.1.0 (2026-10-27): practitioner input contract section added (card
   t_5b00868e, Don directive 2026-10-27; LTT practitioner test of SolidCraft /
   Purrametric). Nine input/behaviour rows, each with a test hook, under the

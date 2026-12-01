@@ -559,11 +559,18 @@ pub fn show(ui: &mut egui::Ui, app: &mut App, model: &mut super::SheetModel) {
         // Part name (a document property): one journaled command updates it.
         ui.add_space(3.0);
         ui.horizontal(|ui| {
-            let field = ui.add(
-                egui::TextEdit::singleline(&mut st.part_name_draft)
-                    .hint_text("part name")
-                    .desired_width(120.0),
-            );
+            // UI-H1B A11Y-NAMES: hint_text is a placeholder, not an accessible
+            // name in this egui version. There is no visible label next to the
+            // field to associate (`labelled_by`), so name the response
+            // directly exactly as egui 0.37 documents for a labelled-less text
+            // field.
+            let field = ui
+                .add(
+                    egui::TextEdit::singleline(&mut st.part_name_draft)
+                        .hint_text("part name")
+                        .desired_width(120.0),
+                )
+                .accessible_name("Part name");
             let apply = ui.button("Edit part name");
             let _ = field;
             if apply.clicked() {

@@ -48,6 +48,34 @@ pub mod vault;
 // edits vault.rs.
 pub mod history;
 
+// UI-H2 UI-KEYMAP: the context-true `?` overlay and footer hints, generated
+// from the one input table + the command registry (never a hand-written key
+// list). Registered here so app.rs wires `poll`, `overlay`, the status-bar
+// footer line and the palette-host "Keys (?)" affordance without this module
+// appearing in app.rs's data structures.
+pub mod keymap;
+
+// UI-H3 UI-TOOLBAR: the main command toolbar (flat single row, customisable,
+// persisted through the settings surface, reset restores the shipped default
+// exactly). Registered here so app.rs hosts `toolbar::strip` in the top-strip
+// region without this module appearing in app.rs's data structures.
+pub mod toolbar;
+
+// UI-H4 UI-PREFS: the user preferences surface (theme, units, autosave
+// cadence, and the decision #20 update-check toggle). Opened from a
+// "Preferences" affordance in the palette-host strip and drawn at top level
+// from app.rs (the same slot as the keymap/toolbar overlays). Registered here
+// so app.rs wires `host_button`, `apply_theme`, `pre_escape` and `overlay`
+// without this module appearing in app.rs's data structures.
+pub mod prefs;
+
+// UI-H5 UI-ONBOARDING: first-run guidance (names the three things that
+// matter, dismissible, never blocks, tracked in the settings surface) plus
+// the bundled sample part (`open_sample_part`: one click, offline, no vault).
+// Registered here so app.rs wires `show` + `pre_escape` without this module
+// appearing in app.rs's data structures.
+pub mod onboarding;
+
 // The settings surface (UI-E6): `src/settings.rs`, reached by the panels as
 // `panels::settings`. Registered in this module so no sibling file (app.rs,
 // main.rs) has to change to host the settings surface.

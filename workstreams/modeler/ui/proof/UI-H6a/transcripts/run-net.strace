@@ -1,0 +1,878 @@
+276514 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 4
+276514 connect(4, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X101"}, 22) = 0
+276514 getpeername(4, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X101"}, [124 => 22]) = 0
+276514 getsockname(4, {sa_family=AF_UNIX}, [124 => 2]) = 0
+276514 recvfrom(4, 0xca53f3fa5880, 8, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvfrom(4, "\1\0\v\0\0\0\217\3", 8, 0, NULL, NULL) = 8
+276514 recvfrom(4, "\223\245\270\0\0\0 \0\377\377\37\0\0\1\0\0\24\0\377\377\1\6\0\0  \10\377\0\0\0\0"..., 3644, 0, NULL, NULL) = 3644
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\1\0\0\0\0\0\1\205\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\2\0\0\0\0\0\377\377?\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\4\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\5\0\0\0\0\0\1\207U\211\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\1\6\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\7\0\0\0\0\0\1\226_\236\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\10\0\0\0\0\0\1\200\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\t\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\304\n\0\0\0\0\0\1\0\0\0\4\0\0\0pg\332\23\16\312\0\0P\267\230\321\377\377\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\v\0\0\0\0\0\1\226_\236\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\f\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\r\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\16\0\0\0\0\0\1\223\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\17\0\0\0\0\0\1\0\0\0\2\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\20\0\0\0\0\0\1\212W\214\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\21\0\0\0\0\0\5\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\22\0\200\26\0\0\220\0\0\0(\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 1312
+276514 recvfrom(4, "v\1\0\0\4\0\0\0\1\0\0\0\10\0\0\0\10\0\0\0\10\0\0\0\10\0\0\0\0\0\0\0"..., 21760, 0, NULL, NULL) = 3040
+276514 recvfrom(4, "\211\1\0\0\4\0\0\0\1\0\0\0\10\0\0\0\10\0\0\0\10\0\0\0\10\0\0\0\0\0\0\0"..., 18720, 0, NULL, NULL) = 3520
+276514 recvfrom(4, "\237\1\0\0\4\0\0\0\1\0\0\0\10\0\0\0\10\0\0\0\10\0\0\0\0\0\0\0\0\0\0\0"..., 15200, 0, NULL, NULL) = 4640
+276514 recvfrom(4, "\274\1\0\0\5\0\0\0\1\0\0\0\10\0\0\0\10\0\0\0\10\0\0\0\10\0\0\0\0\0\0\0"..., 10560, 0, NULL, NULL) = 5280
+276514 recvfrom(4, "\335\1\0\0\5\0\0\0\1\0\0\0\10\0\0\0\10\0\0\0\10\0\0\0\0\0\0\0\0\0\0\0"..., 5280, 0, NULL, NULL) = 5280
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\23\0\200h\0\0000\1\0\0,\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 4096
+276514 recvfrom(4, "&\0\0\0\377\377\377\377'\0\0\0\377\377\377\377(\0\0\0\377\377\377\377$\0\0\0\0\0\0\0"..., 102944, 0, NULL, NULL) = 17408
+276514 recvfrom(4, "\v\200\0\0\215\1\0\0\23\200\0\0~\0\0\0\22\200\0\0\1\0\0\0\4\0\0\0\1\0\0\0"..., 85536, 0, NULL, NULL) = 20416
+276514 recvfrom(4, "\v\200\0\0\0\0\0\0\23\200\0\0\270\0\0\0\22\200\0\0\1\0\0\0\4\0\0\0\1\0\0\0"..., 65120, 0, NULL, NULL) = 17600
+276514 recvfrom(4, "\v\200\0\0\0\0\0\0\23\200\0\0\352\0\0\0\22\200\0\0\0\0\0\0\4\0\0\0\1\0\0\0"..., 47520, 0, NULL, NULL) = 17952
+276514 recvfrom(4, "\v\200\0\0\333\1\0\0\23\200\0\0\35\1\0\0\22\200\0\0\1\0\0\0\4\0\0\0\1\0\0\0"..., 29568, 0, NULL, NULL) = 16192
+276514 recvfrom(4, "\v\200\0\0\0\0\0\0\23\200\0\0K\1\0\0\22\200\0\0\1\0\0\0\4\0\0\0\1\0\0\0"..., 13376, 0, NULL, NULL) = 13376
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\24\0\227\0\0\0\0\0\0\0\\\2\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 636
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 14
+276514 connect(14, {sa_family=AF_UNIX, sun_path="/run/dbus/system_bus_socket"}, 29) = 0
+276514 getsockname(14, {sa_family=AF_UNIX}, [128 => 2]) = 0
+276514 sendto(14, "\0", 1, MSG_NOSIGNAL, NULL, 0) = 1
+276514 sendto(14, "AUTH EXTERNAL 31303030\r\n", 24, MSG_NOSIGNAL, NULL, 0) = 24
+276514 sendto(14, "NEGOTIATE_UNIX_FD\r\n", 19, MSG_NOSIGNAL, NULL, 0) = 19
+276514 sendto(14, "BEGIN\r\n", 7, MSG_NOSIGNAL, NULL, 0) = 7
+276514 sendmsg(14, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\0\1\0\0\0\0\1\0\0\0n\0\0\0\1\1o\0\25\0\0\0/org/fre"..., iov_len=128}, {iov_base="", iov_len=0}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, MSG_NOSIGNAL) = 128
+276514 recvmsg(14, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\2\1\1\17\0\0\0\1\0\0\0E\0\0\0\6\1s\0\n\0\0\0:1.90569"..., iov_len=2048}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_CMSG_CLOEXEC) = 286
+276514 recvmsg(14, {msg_namelen=0}, MSG_CMSG_CLOEXEC) = -1 EAGAIN (Resource temporarily unavailable)
+276514 sendmsg(14, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\1\1\207\0\0\0\2\0\0\0\177\0\0\0\1\1o\0\25\0\0\0/org/fre"..., iov_len=144}, {iov_base="\202\0\0\0type='signal',sender='org.fr"..., iov_len=135}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, MSG_NOSIGNAL) = 279
+276514 sendmsg(14, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\1\1I\0\0\0\3\0\0\0\177\0\0\0\1\1o\0\25\0\0\0/org/fre"..., iov_len=144}, {iov_base="D\0\0\0type='signal',interface='nvi"..., iov_len=73}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, MSG_NOSIGNAL) = 217
+276514 sendmsg(14, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\0\1\0\0\0\0\4\0\0\0r\0\0\0\1\1o\0\25\0\0\0/org/fre"..., iov_len=136}, {iov_base="", iov_len=0}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, MSG_NOSIGNAL) = 136
+276514 recvmsg(14, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\2\1\1\357\6\0\0\3\0\0\0E\0\0\0\6\1s\0\n\0\0\0:1.90569"..., iov_len=2048}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_CMSG_CLOEXEC) = 1863
+276514 recvmsg(14, {msg_namelen=0}, MSG_CMSG_CLOEXEC) = -1 EAGAIN (Resource temporarily unavailable)
+276514 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 26
+276514 connect(26, {sa_family=AF_UNIX, sun_path="/run/dbus/system_bus_socket"}, 29) = 0
+276514 getsockname(26, {sa_family=AF_UNIX}, [128 => 2]) = 0
+276514 sendto(26, "\0", 1, MSG_NOSIGNAL, NULL, 0) = 1
+276514 sendto(26, "AUTH EXTERNAL 31303030\r\n", 24, MSG_NOSIGNAL, NULL, 0) = 24
+276514 sendto(26, "NEGOTIATE_UNIX_FD\r\n", 19, MSG_NOSIGNAL, NULL, 0) = 19
+276514 sendto(26, "BEGIN\r\n", 7, MSG_NOSIGNAL, NULL, 0) = 7
+276514 sendmsg(26, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\0\1\0\0\0\0\1\0\0\0n\0\0\0\1\1o\0\25\0\0\0/org/fre"..., iov_len=128}, {iov_base="", iov_len=0}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, MSG_NOSIGNAL) = 128
+276514 recvmsg(26, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\2\1\1\17\0\0\0\1\0\0\0E\0\0\0\6\1s\0\n\0\0\0:1.90569"..., iov_len=2048}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_CMSG_CLOEXEC) = 286
+276514 recvmsg(26, {msg_namelen=0}, MSG_CMSG_CLOEXEC) = -1 EAGAIN (Resource temporarily unavailable)
+276514 sendmsg(26, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\1\1\207\0\0\0\2\0\0\0\177\0\0\0\1\1o\0\25\0\0\0/org/fre"..., iov_len=144}, {iov_base="\202\0\0\0type='signal',sender='org.fr"..., iov_len=135}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, MSG_NOSIGNAL) = 279
+276514 sendmsg(26, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\1\1I\0\0\0\3\0\0\0\177\0\0\0\1\1o\0\25\0\0\0/org/fre"..., iov_len=144}, {iov_base="D\0\0\0type='signal',interface='nvi"..., iov_len=73}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, MSG_NOSIGNAL) = 217
+276514 sendmsg(26, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\0\1\0\0\0\0\4\0\0\0r\0\0\0\1\1o\0\25\0\0\0/org/fre"..., iov_len=136}, {iov_base="", iov_len=0}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, MSG_NOSIGNAL) = 136
+276514 recvmsg(26, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\2\1\1\377\6\0\0\3\0\0\0E\0\0\0\6\1s\0\n\0\0\0:1.90569"..., iov_len=2048}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_CMSG_CLOEXEC) = 1879
+276514 recvmsg(26, {msg_namelen=0}, MSG_CMSG_CLOEXEC) = -1 EAGAIN (Resource temporarily unavailable)
+276514 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 35
+276514 connect(35, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X101"}, 22) = 0
+276514 getpeername(35, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X101"}, [124 => 22]) = 0
+276514 getsockname(35, {sa_family=AF_UNIX}, [124 => 2]) = 0
+276514 recvfrom(35, 0xca53f433ca20, 8, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvfrom(35, "\1\0\v\0\0\0\217\3", 8, 0, NULL, NULL) = 8
+276514 recvfrom(35, "\223\245\270\0\0\0@\0\377\377\37\0\0\1\0\0\24\0\377\377\1\6\0\0  \10\377\0\0\0\0"..., 3644, 0, NULL, NULL) = 3644
+276514 recvmsg(35, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 shutdown(35, SHUT_RDWR)          = 0
+276514 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 35
+276514 connect(35, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X101"}, 22) = 0
+276514 getpeername(35, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X101"}, [124 => 22]) = 0
+276514 getsockname(35, {sa_family=AF_UNIX}, [124 => 2]) = 0
+276514 recvfrom(35, "\1\0\v\0\0\0\217\3", 8, 0, NULL, NULL) = 8
+276514 recvfrom(35, "\223\245\270\0\0\0@\0\377\377\37\0\0\1\0\0\24\0\377\377\1\6\0\0  \10\377\0\0\0\0"..., 3644, 0, NULL, NULL) = 3644
+276514 recvmsg(35, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 shutdown(35, SHUT_RDWR)          = 0
+276514 sendmsg(14, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\1\1\207\0\0\0\5\0\0\0\177\0\0\0\1\1o\0\25\0\0\0/org/fre"..., iov_len=144}, {iov_base="\202\0\0\0type='signal',sender='org.fr"..., iov_len=135}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, MSG_NOSIGNAL) = 279
+276514 sendmsg(14, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\1\1I\0\0\0\6\0\0\0\177\0\0\0\1\1o\0\25\0\0\0/org/fre"..., iov_len=144}, {iov_base="D\0\0\0type='signal',interface='nvi"..., iov_len=73}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, MSG_NOSIGNAL) = 217
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\27\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 shutdown(4, SHUT_RDWR)           = 0
+276514 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 4
+276514 connect(4, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X101"}, 22) = 0
+276514 getpeername(4, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X101"}, [124 => 22]) = 0
+276514 getsockname(4, {sa_family=AF_UNIX}, [124 => 2]) = 0
+276514 recvfrom(4, 0xca53f3e357d0, 8, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvfrom(4, "\1\0\v\0\0\0\217\3", 8, 0, NULL, NULL) = 8
+276514 recvfrom(4, "\223\245\270\0\0\0 \0\377\377\37\0\0\1\0\0\24\0\377\377\1\6\0\0  \10\377\0\0\0\0"..., 3644, 0, NULL, NULL) = 3644
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\1\0\0\0\0\0\1\205\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\2\0\0\0\0\0\377\377?\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\4\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\5\0\0\0\0\0\1\207U\211\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\1\6\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\7\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\10\0\0\0\0\0\1\214Y\223\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\t\0\0\0\0\0\1\0\0\0\3\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\n\0\0\0\0\0\346\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\v\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\0\3\f\0\0\0\0\0\0\0\2\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 64
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\16\0\0\0\0\0\347\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 512
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\36\0\0\0\0\0\366\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 800
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0007\0\0\0\0\0\17\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 576
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0I\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0J\0\0\0\0\0\355\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0K\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0L\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0M\0\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\2\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0Q\0\0\0\0\0\1\203B\201\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0R\0\0\0\0\0\1\207U\211\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1/S\0\0\0\0\0\2\0\3\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0T\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0U\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0V\0\0\0\0\0\1\207U\211\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\1W\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\3X\0\6\0\0\0\0\0\36\0\0\0\0\0\0\0\0\0\0\1\0\0\0\377\0\0\0\0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 56
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\3Y\0q\6\0\0\0\0\10\377\337\0\0\30\30\10o\1\370\10\200\0\370\0\0\0\10\370-\10"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 4096
+276514 recvfrom(4, "0\377\10\20\0\0\0\0\1\1\1\0003\377\10\20\0\0\0\0\1\1\1\0&\377\10\20\0\0\0\0"..., 2532, 0, NULL, NULL) = 2532
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\3Z\0`\0\0\0\377\377\377\377\377\7\0\0 \0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 4096
+276514 recvfrom(4, "I255BKSLAC12RALTALGRCOMPMENUTLDE"..., 588, 0, NULL, NULL) = 588
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\3]\0\17\0\0\0\1\1\1\0\0\0\0\0\0\0\0\0\224\2(\0,\1,\1\240\0(\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 92
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0^\0\6\0\0\0\25\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 844
+276514 recvfrom(4, "CTRL+ALT", 8, 0, NULL, NULL) = 8
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0r\0\2\0\0\0\5\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 2244
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\243\0\3\0\0\0\n\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 252
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\3\251\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\4\252\0\10\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 64
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\256\0\0\0\0\0\1\203B\201\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\1\257\0\0\0\0\0\2\0\4\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\260\0\0\0\0\0\1\203B\201\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\261\0\0\0\0\0\1\200\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\262\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\1\263\0\0\0\0\0\2\0\4\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\0010\264\0\202\3\0\0\6\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 3624
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\265\0\f\0\0\0\367\225\23!\367\225\23!\1\0\1\0\1\0\10\0\0\0\0\0\0\0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 80
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\266\0\2\0\0\0\367\225\23!\0\0\0\0\0\5 \3:\0\0\0\1\0\1\0\1\0\1\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 72
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\270\0\5\0\0\0\367\225\23!;\0\0\0\0\0\0\0\0\0\0\0\0\0\1\0\1\0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 52
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1(\271\0\16\0\0\0\377\1\0\0\0\0\0\0\0\0\200\2\0\0\220\1\0\0\200\2\0\0\220\1"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 88
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\273\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\274\0\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\0\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 44
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\34\0\275\0\2\0 \0'\0\0\0007\226\23!\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 96
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\34\0\300\0\2\0 \0\31\1\0\0007\226\23!\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 256
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\34\0\310\0\2\0 \0\353\0\0\0007\226\23!\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\312\0\0\0\0\0\37\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\315\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 14
+276514 connect(14, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X101"}, 22) = 0
+276514 getpeername(14, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X101"}, [124 => 22]) = 0
+276514 getsockname(14, {sa_family=AF_UNIX}, [124 => 2]) = 0
+276514 recvfrom(14, 0xca53f4548310, 8, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvfrom(14, "\1\0\v\0\0\0\217\3", 8, 0, NULL, NULL) = 8
+276514 recvfrom(14, "\223\245\270\0\0\0@\0\377\377\37\0\0\1\0\0\24\0\377\377\1\6\0\0  \10\377\0\0\0\0"..., 3644, 0, NULL, NULL) = 3644
+276514 recvmsg(14, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\1\0\0\0\0\0\1\205\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(14, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\2\0\0\0\0\0\377\377?\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(14, {msg_namelen=0}, 0)  = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(14, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\4\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(14, {msg_namelen=0}, 0)  = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(14, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\5\0\0\0\0\0\1\207U\211\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(14, {msg_namelen=0}, 0)  = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(14, {msg_namelen=0}, 0)  = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(14, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\1\6\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(14, {msg_namelen=0}, 0)  = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(14, {msg_namelen=0}, 0)  = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(14, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\7\0\0\0\0\0\1\226_\236\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(14, {msg_namelen=0}, 0)  = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(14, {msg_namelen=0}, 0)  = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(14, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\10\0\0\0\0\0\1\200\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(14, {msg_namelen=0}, 0)  = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(14, {msg_namelen=0}, 0)  = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(14, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\t\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(14, {msg_namelen=0}, 0)  = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(14, {msg_namelen=0}, 0)  = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(14, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1K\n\0\0\0\0\0\1\0\0\0\4\0\0\0\20\343\345\23\16\312\0\0P\267\230\321\377\377\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(14, {msg_namelen=0}, 0)  = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(14, {msg_namelen=0}, 0)  = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(14, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\v\0\0\0\0\0\1\226_\236\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(14, {msg_namelen=0}, 0)  = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(14, {msg_namelen=0}, 0)  = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(14, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\f\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(14, {msg_namelen=0}, 0)  = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(14, {msg_namelen=0}, 0)  = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(14, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\r\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(14, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\16\0\0\0\0\0\1\223\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(14, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\17\0\0\0\0\0\1\0\0\0\2\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(14, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\20\0\0\0\0\0\1\212W\214\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(14, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\21\0\0\0\0\0\5\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(14, {msg_namelen=0}, 0)  = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(14, {msg_namelen=0}, 0)  = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(14, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\22\0\200\26\0\0\220\0\0\0(\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 3072
+276514 recvfrom(14, "\201\1\0\0\4\0\0\0\1\0\0\0\10\0\0\0\10\0\0\0\10\0\0\0\10\0\0\0\0\0\0\0"..., 20000, 0, NULL, NULL) = 7520
+276514 recvfrom(14, "\260\1\0\0\5\0\0\0\1\0\0\0\10\0\0\0\10\0\0\0\10\0\0\0\10\0\0\0\0\0\0\0"..., 12480, 0, NULL, NULL) = 8480
+276514 recvfrom(14, "\345\1\0\0\5\0\0\0\1\0\0\0\10\0\0\0\10\0\0\0\10\0\0\0\0\0\0\0\0\0\0\0"..., 4000, 0, NULL, NULL) = 4000
+276514 recvmsg(14, {msg_namelen=0}, 0)  = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(14, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\23\0\200h\0\0000\1\0\0,\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 4096
+276514 recvfrom(14, "&\0\0\0\377\377\377\377'\0\0\0\377\377\377\377(\0\0\0\377\377\377\377$\0\0\0\0\0\0\0"..., 102944, 0, NULL, NULL) = 20576
+276514 recvfrom(14, "\v\200\0\0\226\1\0\0\23\200\0\0\207\0\0\0\22\200\0\0\1\0\0\0\4\0\0\0\1\0\0\0"..., 82368, 0, NULL, NULL) = 21120
+276514 recvfrom(14, "\v\200\0\0\0\0\0\0\23\200\0\0\303\0\0\0\22\200\0\0\1\0\0\0\4\0\0\0\1\0\0\0"..., 61248, 0, NULL, NULL) = 23936
+276514 recvfrom(14, "\v\200\0\0\305\1\0\0\23\200\0\0\7\1\0\0\22\200\0\0\1\0\0\0\4\0\0\0\1\0\0\0"..., 37312, 0, NULL, NULL) = 21824
+276514 recvfrom(14, "\v\200\0\0\0\0\0\0\23\200\0\0E\1\0\0\22\200\0\0\1\0\0\0\4\0\0\0\1\0\0\0"..., 15488, 0, NULL, NULL) = 15488
+276514 recvmsg(14, {msg_namelen=0}, 0)  = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(14, {msg_namelen=0}, 0)  = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(14, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\24\0\227\0\0\0\0\0\0\0\\\2\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 636
+276514 recvmsg(14, {msg_namelen=0}, 0)  = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(14, {msg_namelen=0}, 0)  = -1 EAGAIN (Resource temporarily unavailable)
+276514 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 32
+276514 connect(32, {sa_family=AF_UNIX, sun_path="/run/dbus/system_bus_socket"}, 29) = 0
+276514 getsockname(32, {sa_family=AF_UNIX}, [128 => 2]) = 0
+276514 sendto(32, "\0", 1, MSG_NOSIGNAL, NULL, 0) = 1
+276514 sendto(32, "AUTH EXTERNAL 31303030\r\n", 24, MSG_NOSIGNAL, NULL, 0) = 24
+276514 sendto(32, "NEGOTIATE_UNIX_FD\r\n", 19, MSG_NOSIGNAL, NULL, 0) = 19
+276514 sendto(32, "BEGIN\r\n", 7, MSG_NOSIGNAL, NULL, 0) = 7
+276514 sendmsg(32, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\0\1\0\0\0\0\1\0\0\0n\0\0\0\1\1o\0\25\0\0\0/org/fre"..., iov_len=128}, {iov_base="", iov_len=0}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, MSG_NOSIGNAL) = 128
+276514 recvmsg(32, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\2\1\1\17\0\0\0\1\0\0\0E\0\0\0\6\1s\0\n\0\0\0:1.90569"..., iov_len=2048}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_CMSG_CLOEXEC) = 286
+276514 recvmsg(32, {msg_namelen=0}, MSG_CMSG_CLOEXEC) = -1 EAGAIN (Resource temporarily unavailable)
+276514 sendmsg(32, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\1\1\207\0\0\0\2\0\0\0\177\0\0\0\1\1o\0\25\0\0\0/org/fre"..., iov_len=144}, {iov_base="\202\0\0\0type='signal',sender='org.fr"..., iov_len=135}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, MSG_NOSIGNAL) = 279
+276514 sendmsg(32, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\1\1I\0\0\0\3\0\0\0\177\0\0\0\1\1o\0\25\0\0\0/org/fre"..., iov_len=144}, {iov_base="D\0\0\0type='signal',interface='nvi"..., iov_len=73}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, MSG_NOSIGNAL) = 217
+276514 sendmsg(32, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\0\1\0\0\0\0\4\0\0\0r\0\0\0\1\1o\0\25\0\0\0/org/fre"..., iov_len=136}, {iov_base="", iov_len=0}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, MSG_NOSIGNAL) = 136
+276514 recvmsg(32, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\2\1\1\377\6\0\0\3\0\0\0E\0\0\0\6\1s\0\n\0\0\0:1.90569"..., iov_len=2048}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_CMSG_CLOEXEC) = 1879
+276514 recvmsg(32, {msg_namelen=0}, MSG_CMSG_CLOEXEC) = -1 EAGAIN (Resource temporarily unavailable)
+276514 getsockname(4, {sa_family=AF_UNIX}, [16 => 2]) = 0
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\317\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\320\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\321\0\0\0\0\0\1\223\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 64
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\323\0\0\0\0\0\1\202A\200\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\0\200\324\0\0\0\0\0\2\0\202\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 64
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\326\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\1\327\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\330\0\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\1\331\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\332\0\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\333\0\0\0\0\0\377\1\0\0\377\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\334\0\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\1\335\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\336\0\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\337\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\340\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\341\0\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 54
+276514 connect(54, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X101"}, 22) = 0
+276514 getpeername(54, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X101"}, [124 => 22]) = 0
+276514 getsockname(54, {sa_family=AF_UNIX}, [124 => 2]) = 0
+276514 recvfrom(54, 0xca53f62dae80, 8, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvfrom(54, "\1\0\v\0\0\0\217\3", 8, 0, NULL, NULL) = 8
+276514 recvfrom(54, "\223\245\270\0\0\0`\0\377\377\37\0\0\1\0\0\24\0\377\377\1\6\0\0  \10\377\0\0\0\0"..., 3644, 0, NULL, NULL) = 3644
+276514 recvmsg(54, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 shutdown(54, SHUT_RDWR)          = 0
+276514 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 54
+276514 connect(54, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X101"}, 22) = 0
+276514 getpeername(54, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X101"}, [124 => 22]) = 0
+276514 getsockname(54, {sa_family=AF_UNIX}, [124 => 2]) = 0
+276514 recvfrom(54, 0xca53f62da8e0, 8, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvfrom(54, "\1\0\v\0\0\0\217\3", 8, 0, NULL, NULL) = 8
+276514 recvfrom(54, "\223\245\270\0\0\0`\0\377\377\37\0\0\1\0\0\24\0\377\377\1\6\0\0  \10\377\0\0\0\0"..., 3644, 0, NULL, NULL) = 3644
+276514 recvmsg(54, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 shutdown(54, SHUT_RDWR)          = 0
+276514 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 54
+276514 connect(54, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X101"}, 22) = 0
+276514 getpeername(54, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X101"}, [124 => 22]) = 0
+276514 getsockname(54, {sa_family=AF_UNIX}, [124 => 2]) = 0
+276514 recvfrom(54, 0xca53f63264a0, 8, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvfrom(54, "\1\0\v\0\0\0\217\3", 8, 0, NULL, NULL) = 8
+276514 recvfrom(54, "\223\245\270\0\0\0`\0\377\377\37\0\0\1\0\0\24\0\377\377\1\6\0\0  \10\377\0\0\0\0"..., 3644, 0, NULL, NULL) = 3644
+276514 recvmsg(54, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 shutdown(54, SHUT_RDWR)          = 0
+276514 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 54
+276514 connect(54, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X101"}, 22) = 0
+276514 getpeername(54, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X101"}, [124 => 22]) = 0
+276514 getsockname(54, {sa_family=AF_UNIX}, [124 => 2]) = 0
+276514 recvfrom(54, "\1\0\v\0\0\0\217\3", 8, 0, NULL, NULL) = 8
+276514 recvfrom(54, "\223\245\270\0\0\0`\0\377\377\37\0\0\1\0\0\24\0\377\377\1\6\0\0  \10\377\0\0\0\0"..., 3644, 0, NULL, NULL) = 3644
+276514 recvmsg(54, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 shutdown(54, SHUT_RDWR)          = 0
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\342\0\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\0\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\344\0\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\0\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\346\0\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\0\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\350\0\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\0\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\352\0\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\0\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\354\0\0\0\0\0\377\1\0\0\377\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\356\0\0\0\0\0\1\206S\206\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 288
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\367\0\0\0\0\0\1\0\0\0\2\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\370\0\0\0\0\0\1\212W\214\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\371\0\0\0\0\0\6\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\372\0\0\0\0\0\1\214Y\223\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\373\0\0\0\0\0\1\0\0\0\3\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\374\0\f\0\0\0\367\225\23!\367\225\23!\1\0\1\0\1\0\10\0\0\0\0\0\0\0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 80
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\375\0\5\0\0\0\367\225\23!;\0\0\0\0\0\0\0\0\0\0\0\0\0\1\0\1\0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 52
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\376\0\0\0\0\0\377\1\0\0\377\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\0\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\1\1\0\0\0\0\377\1\0\0\377\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\3\1\0\0\0\0\377\1\0\0\377\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\5\1\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\0\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\7\1\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\0\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\t\1\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\0\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\v\1\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\0\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\r\1\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\0\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\17\1\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\0\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\21\1\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\0\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\23\1\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\0\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\25\1\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\0\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\27\1\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\0\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\31\1\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\0\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\33\1\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\0\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\35\1\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\0\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\37\1\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\0\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0!\1\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\0\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0#\1\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\0\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0%\1\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\0\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0'\1\0\0\0\0\1\0\0\0\2\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0(\1\0\0\0\0\5\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0*\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0,\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 sendmsg(32, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\0\1 \0\0\0\5\0\0\0\200\0\0\0\1\1o\0\25\0\0\0/org/fre"..., iov_len=144}, {iov_base="\27\0\0\0nvidia.nvfbc.pid_276514\0\6\0\0\0", iov_len=32}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, MSG_NOSIGNAL) = 176
+276514 recvmsg(32, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\3\1\1\213\0\0\0\4\0\0\0u\0\0\0\6\1s\0\n\0\0\0:1.90569"..., iov_len=2048}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_CMSG_CLOEXEC) = 275
+276514 recvmsg(32, {msg_namelen=0}, MSG_CMSG_CLOEXEC) = -1 EAGAIN (Resource temporarily unavailable)
+276514 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 77
+276514 connect(77, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X101"}, 22) = 0
+276514 sendmsg(77, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\0\v\0\0\0\22\0\20\0\0\0MIT-MAGIC-COOKIE-1\0\0"..., iov_len=48}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 48
+276514 recvmsg(77, {msg_name={sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X101"}, msg_namelen=128 => 22, msg_iov=[{iov_base="\1\0\v\0\0\0\217\3", iov_len=8}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_CMSG_CLOEXEC) = 8
+276514 recvmsg(77, {msg_name={sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X101"}, msg_namelen=128 => 22, msg_iov=[{iov_base="\223\245\270\0\0\0`\0\377\377\37\0\0\1\0\0\24\0\377\377\1\6\0\0  \10\377\0\0\0\0"..., iov_len=3644}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_CMSG_CLOEXEC) = 3644
+276514 sendmsg(77, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\t\0\0\0`\0\377\1\0\0\0\0\0\0\1\0\1\0\0\0\0\0\0\0\0\0\0\10\0\0"..., iov_len=36}, {iov_base="", iov_len=0}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, 0) = 36
+276514 sendmsg(77, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\20\0\5\0\t\0\0\0CLIPBOARD\0\0\0\20\0\4\0\7\0\0\0PRIM"..., iov_len=404}, {iov_base="", iov_len=0}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, 0) = 404
+276514 recvmsg(77, {msg_name={sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X101"}, msg_namelen=128 => 22, msg_iov=[{iov_base="\1\0\2\0\0\0\0\0!\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_CMSG_CLOEXEC) = 608
+276514 recvmsg(77, {msg_namelen=128}, MSG_CMSG_CLOEXEC) = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0.\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\1/\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0300\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276581 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 79
+276581 connect(79, {sa_family=AF_UNIX, sun_path="/run/user/1000/bus"}, 21) = 0
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0011\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276580 sendmsg(79, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\0AUTH EXTERNAL 31303030\r\n", iov_len=25}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, MSG_NOSIGNAL) = 25
+276580 recvmsg(79, {msg_namelen=128}, 0) = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0302\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276580 recvmsg(79, {msg_name={sa_family=AF_UNIX, sun_path="/run/user/1000/bus"}, msg_namelen=128 => 21, msg_iov=[{iov_base="OK a2ff9953c2774370a0262bf16ac46"..., iov_len=1024}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 37
+276514 recvmsg(4,  <unfinished ...>
+276580 sendmsg(79, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="NEGOTIATE_UNIX_FD\r\nBEGIN\r\nl\1\0\1\0\0"..., iov_len=154}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, MSG_NOSIGNAL <unfinished ...>
+276514 <... recvmsg resumed>{msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0003\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276580 <... sendmsg resumed>)           = 154
+276580 recvmsg(79, {msg_namelen=128}, 0) = -1 EAGAIN (Resource temporarily unavailable)
+276580 recvmsg(79, {msg_namelen=128}, 0) = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0004\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276580 recvmsg(79, {msg_name={sa_family=AF_UNIX, sun_path="/run/user/1000/bus"}, msg_namelen=128 => 21, msg_iov=[{iov_base="AGREE_UNIX_FD\r\n", iov_len=1024}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 15
+276580 recvmsg(79, {msg_namelen=128}, 0) = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4,  <unfinished ...>
+276580 recvmsg(79, {msg_name={sa_family=AF_UNIX, sun_path="/run/user/1000/bus"}, msg_namelen=128 => 21, msg_iov=[{iov_base="l\2\1\1\r\0\0\0\1\0\0\0E\0\0\0", iov_len=16}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 16
+276580 recvmsg(79,  <unfinished ...>
+276514 <... recvmsg resumed>{msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0305\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276580 <... recvmsg resumed>{msg_name={sa_family=AF_UNIX, sun_path="/run/user/1000/bus"}, msg_namelen=128 => 21, msg_iov=[{iov_base="\6\1s\0\10\0\0\0:1.22537\0\0\0\0\0\0\0\0\5\1u\0\1\0\0\0"..., iov_len=85}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 85
+276580 recvmsg(79, {msg_name={sa_family=AF_UNIX, sun_path="/run/user/1000/bus"}, msg_namelen=128 => 21, msg_iov=[{iov_base="l\4\1\1\r\0\0\0\2\0\0\0\225\0\0\0", iov_len=16}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 16
+276580 recvmsg(79, {msg_name={sa_family=AF_UNIX, sun_path="/run/user/1000/bus"}, msg_namelen=128 => 21, msg_iov=[{iov_base="\1\1o\0\25\0\0\0/org/freedesktop/DBus\0\0\0"..., iov_len=165}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 165
+276580 recvmsg(79, {msg_namelen=128}, 0) = -1 EAGAIN (Resource temporarily unavailable)
+276580 sendmsg(79, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\0\1\234\0\0\0\2\0\0\0\227\0\0\0\1\1o\0\25\0\0\0/org/fre"..., iov_len=324}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, MSG_NOSIGNAL) = 324
+276580 recvmsg(79, {msg_name={sa_family=AF_UNIX, sun_path="/run/user/1000/bus"}, msg_namelen=128 => 21, msg_iov=[{iov_base="l\2\1\1\0\0\0\0\3\0\0\0=\0\0\0", iov_len=16}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 16
+276580 recvmsg(79, {msg_name={sa_family=AF_UNIX, sun_path="/run/user/1000/bus"}, msg_namelen=128 => 21, msg_iov=[{iov_base="\6\1s\0\10\0\0\0:1.22537\0\0\0\0\0\0\0\0\5\1u\0\2\0\0\0"..., iov_len=64}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 64
+276580 recvmsg(79, {msg_namelen=128}, 0) = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0306\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276580 sendmsg(79, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\0\1\21\0\0\0\3\0\0\0\227\0\0\0\1\1o\0\25\0\0\0/org/fre"..., iov_len=185}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, MSG_NOSIGNAL) = 185
+276580 recvmsg(79, {msg_name={sa_family=AF_UNIX, sun_path="/run/user/1000/bus"}, msg_namelen=128 => 21, msg_iov=[{iov_base="l\2\1\1\n\0\0\0\4\0\0\0E\0\0\0", iov_len=16}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 16
+276580 recvmsg(79, {msg_name={sa_family=AF_UNIX, sun_path="/run/user/1000/bus"}, msg_namelen=128 => 21, msg_iov=[{iov_base="\6\1s\0\10\0\0\0:1.22537\0\0\0\0\0\0\0\0\5\1u\0\3\0\0\0"..., iov_len=82}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 82
+276580 recvmsg(79, {msg_namelen=128}, 0) = -1 EAGAIN (Resource temporarily unavailable)
+276580 sendmsg(79, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\0\1\204\0\0\0\4\0\0\0\227\0\0\0\1\1o\0\25\0\0\0/org/fre"..., iov_len=300}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, MSG_NOSIGNAL) = 300
+276580 recvmsg(79, {msg_name={sa_family=AF_UNIX, sun_path="/run/user/1000/bus"}, msg_namelen=128 => 21, msg_iov=[{iov_base="l\2\1\1\0\0\0\0\5\0\0\0=\0\0\0", iov_len=16}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 16
+276580 recvmsg(79, {msg_name={sa_family=AF_UNIX, sun_path="/run/user/1000/bus"}, msg_namelen=128 => 21, msg_iov=[{iov_base="\6\1s\0\10\0\0\0:1.22537\0\0\0\0\0\0\0\0\5\1u\0\4\0\0\0"..., iov_len=64}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 64
+276580 recvmsg(79, {msg_namelen=128}, 0) = -1 EAGAIN (Resource temporarily unavailable)
+276580 sendmsg(79, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\0\1\24\0\0\0\5\0\0\0\207\0\0\0\1\1o\0\r\0\0\0/org/a11"..., iov_len=172}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, MSG_NOSIGNAL) = 172
+276580 recvmsg(79, {msg_name={sa_family=AF_UNIX, sun_path="/run/user/1000/bus"}, msg_namelen=128 => 21, msg_iov=[{iov_base="l\2\1\1@\0\0\0{\27\0\0>\0\0\0", iov_len=16}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 16
+276580 recvmsg(79, {msg_name={sa_family=AF_UNIX, sun_path="/run/user/1000/bus"}, msg_namelen=128 => 21, msg_iov=[{iov_base="\6\1s\0\10\0\0\0:1.22537\0\0\0\0\0\0\0\0\10\1g\0\5a{s"..., iov_len=128}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 128
+276580 recvmsg(79, {msg_namelen=128}, 0) = -1 EAGAIN (Resource temporarily unavailable)
+276580 sendmsg(79, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\0\1\0\0\0\0\6\0\0\0q\0\0\0\1\1o\0\r\0\0\0/org/a11"..., iov_len=136}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, MSG_NOSIGNAL) = 136
+276580 recvmsg(79, {msg_name={sa_family=AF_UNIX, sun_path="/run/user/1000/bus"}, msg_namelen=128 => 21, msg_iov=[{iov_base="l\2\1\1N\0\0\0|\27\0\0006\0\0\0", iov_len=16}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 16
+276580 recvmsg(79, {msg_name={sa_family=AF_UNIX, sun_path="/run/user/1000/bus"}, msg_namelen=128 => 21, msg_iov=[{iov_base="\6\1s\0\10\0\0\0:1.22537\0\0\0\0\0\0\0\0\10\1g\0\1s\0\0"..., iov_len=134}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 134
+276580 recvmsg(79, {msg_namelen=128}, 0) = -1 EAGAIN (Resource temporarily unavailable)
+276581 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 83
+276581 connect(83, {sa_family=AF_UNIX, sun_path="/run/user/1000/at-spi/bus"}, 28) = 0
+276580 sendmsg(83, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\0AUTH EXTERNAL 31303030\r\n", iov_len=25}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, MSG_NOSIGNAL) = 25
+276580 recvmsg(83, {msg_namelen=128}, 0) = -1 EAGAIN (Resource temporarily unavailable)
+276580 recvmsg(83, {msg_name={sa_family=AF_UNIX, sun_path="/run/user/1000/at-spi/bus"}, msg_namelen=128 => 28, msg_iov=[{iov_base="OK ef49dac6f808f2ba2c36cfa36ac46"..., iov_len=1024}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 37
+276580 sendmsg(83, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="NEGOTIATE_UNIX_FD\r\nBEGIN\r\nl\1\0\1\0\0"..., iov_len=154}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, MSG_NOSIGNAL) = 154
+276580 recvmsg(83, {msg_namelen=128}, 0) = -1 EAGAIN (Resource temporarily unavailable)
+276580 recvmsg(83, {msg_name={sa_family=AF_UNIX, sun_path="/run/user/1000/at-spi/bus"}, msg_namelen=128 => 28, msg_iov=[{iov_base="AGREE_UNIX_FD\r\n", iov_len=1024}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 15
+276580 recvmsg(83, {msg_namelen=128}, 0) = -1 EAGAIN (Resource temporarily unavailable)
+276580 recvmsg(83, {msg_name={sa_family=AF_UNIX, sun_path="/run/user/1000/at-spi/bus"}, msg_namelen=128 => 28, msg_iov=[{iov_base="l\2\1\1\f\0\0\0\1\0\0\0=\0\0\0", iov_len=16}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 16
+276580 recvmsg(83, {msg_name={sa_family=AF_UNIX, sun_path="/run/user/1000/at-spi/bus"}, msg_namelen=128 => 28, msg_iov=[{iov_base="\6\1s\0\7\0\0\0:1.4867\0\5\1u\0\7\0\0\0\10\1g\0\1s\0\0"..., iov_len=76}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276580 sendmsg(83, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\0\0010\0\0\0\10\0\0\0\222\0\0\0\1\1o\0\37\0\0\0/org/a11"..., iov_len=216}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, MSG_NOSIGNAL) = 216
+276580 recvmsg(83, {msg_name={sa_family=AF_UNIX, sun_path="/run/user/1000/at-spi/bus"}, msg_namelen=128 => 28, msg_iov=[{iov_base="l\4\1\1\f\0\0\0\2\0\0\0\215\0\0\0", iov_len=16}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 16
+276580 recvmsg(83, {msg_name={sa_family=AF_UNIX, sun_path="/run/user/1000/at-spi/bus"}, msg_namelen=128 => 28, msg_iov=[{iov_base="\1\1o\0\25\0\0\0/org/freedesktop/DBus\0\0\0"..., iov_len=156}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 156
+276580 recvmsg(83, {msg_namelen=128}, 0) = -1 EAGAIN (Resource temporarily unavailable)
+276580 recvmsg(83, {msg_name={sa_family=AF_UNIX, sun_path="/run/user/1000/at-spi/bus"}, msg_namelen=128 => 28, msg_iov=[{iov_base="l\1\0\0010\0\0\0\376|\0\0\215\0\0\0", iov_len=16}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 16
+276580 recvmsg(83, {msg_name={sa_family=AF_UNIX, sun_path="/run/user/1000/at-spi/bus"}, msg_namelen=128 => 28, msg_iov=[{iov_base="\1\1o\0\37\0\0\0/org/a11y/atspi/accessib"..., iov_len=192}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 192
+276580 recvmsg(83, {msg_name={sa_family=AF_UNIX, sun_path="/run/user/1000/at-spi/bus"}, msg_namelen=128 => 28, msg_iov=[{iov_base="l\2\1\0010\0\0\0\377|\0\0005\0\0\0", iov_len=16}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 16
+276580 recvmsg(83, {msg_name={sa_family=AF_UNIX, sun_path="/run/user/1000/at-spi/bus"}, msg_namelen=128 => 28, msg_iov=[{iov_base="\6\1s\0\7\0\0\0:1.4867\0\5\1u\0\10\0\0\0\10\1g\0\4(so"..., iov_len=104}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 104
+276580 recvmsg(83, {msg_namelen=128}, 0) = -1 EAGAIN (Resource temporarily unavailable)
+276580 sendmsg(83, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\4\0\1<\0\0\0\t\0\0\0\216\0\0\0\1\1o\0\37\0\0\0/org/a11"..., iov_len=220}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, MSG_NOSIGNAL) = 220
+276580 sendmsg(83, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\2\0\1\0\0\0\0\n\0\0\0(\0\0\0\5\1u\0\376|\0\0\6\1s\0\4\0\0\0"..., iov_len=56}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, MSG_NOSIGNAL) = 56
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\23\08\1\2\0 \0\2\0 \0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 308
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\34\0;\1\2\0 \0'\0\0\0\276\230\23!\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 64
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\34\0=\1\2\0 \0\30\1\0\0\276\230\23!\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30>\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0?\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\1@\1\0\0\0\0\2\0 \0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30A\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\1B\1\0\0\0\0\2\0 \0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30C\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0D\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0E\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30F\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30G\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30I\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30J\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0K\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\1L\1\0\0\0\0\2\0 \0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30M\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276578 +++ exited with 0 +++
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\1N\1\0\0\0\0\2\0 \0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30O\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0P\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0Q\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30R\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30S\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30U\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30V\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0W\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\1X\1\0\0\0\0\2\0 \0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30Y\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\1Z\1\0\0\0\0\2\0 \0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30[\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\\\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0]\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30^\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30_\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30a\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30b\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\0010c\1\202\3\0\0\6\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 3624
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0d\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0e\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\1f\1\0\0\0\0\2\0 \0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30g\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30h\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0i\1\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\2\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0k\1\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\2\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0m\1\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\2\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0o\1\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\2\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0q\1\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\2\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0s\1\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\2\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0u\1\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\2\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0w\1\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\2\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0y\1\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\2\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0{\1\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\2\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0}\1\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\2\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\200\1\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\203\1\3\0\0\0!\0\0\0\1\0\0\1\377\377\377\377\0\0\0\0\0\1\2\0 \0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\205\1\0\0\0\0\1\0\0\0\2\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\206\1\0\0\0\0\5\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\210\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\212\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 sendmsg(32, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\0\1 \0\0\0\6\0\0\0\200\0\0\0\1\1o\0\25\0\0\0/org/fre"..., iov_len=144}, {iov_base="\27\0\0\0nvidia.nvfbc.pid_276514\0\6\0\0\0", iov_len=32}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, MSG_NOSIGNAL) = 176
+276514 recvmsg(32, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\3\1\1\213\0\0\0\5\0\0\0u\0\0\0\6\1s\0\n\0\0\0:1.90569"..., iov_len=2048}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_CMSG_CLOEXEC) = 275
+276514 recvmsg(32, {msg_namelen=0}, MSG_CMSG_CLOEXEC) = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\1\214\1\0\0\0\0\2\0 \0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\215\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\1\216\1\0\0\0\0\2\0 \0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\217\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\220\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\221\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\222\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\223\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\1\224\1\0\0\0\0\2\0 \0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\225\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\1\226\1\0\0\0\0\2\0 \0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\227\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\230\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\231\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\232\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\233\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276580 sendmsg(83, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\4\0\1p\0\0\0\v\0\0\0\207\0\0\0\1\1o\0\37\0\0\0/org/a11"..., iov_len=264}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, MSG_NOSIGNAL) = 264
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\235\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\236\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\237\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\240\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\241\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\242\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\1\243\1\0\0\0\0\2\0 \0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\244\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\1\245\1\0\0\0\0\2\0 \0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\246\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\247\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\250\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\251\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\252\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\254\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\255\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\256\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\257\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\260\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\261\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\1\262\1\0\0\0\0\2\0 \0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\263\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\1\264\1\0\0\0\0\2\0 \0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\265\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\266\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\267\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\270\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\271\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\273\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\274\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\275\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\276\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\277\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\300\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\1\301\1\0\0\0\0\2\0 \0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\302\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\1\303\1\0\0\0\0\2\0 \0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\304\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\305\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\306\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\307\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\310\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\312\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\313\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\314\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\315\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\316\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\317\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\1\320\1\0\0\0\0\2\0 \0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\321\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\1\322\1\0\0\0\0\2\0 \0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\323\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\324\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\325\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\326\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\327\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\331\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\30\332\1\0\0\0\0\377\1\0\0\0\0\0\0\0\5 \3\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\333\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 sendmsg(77, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\27\0\2\0!\1\0\0", iov_len=8}, {iov_base="", iov_len=0}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, 0) = 8
+276579 recvmsg(77, {msg_name={sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X101"}, msg_namelen=128 => 22, msg_iov=[{iov_base="\1\0\25\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_CMSG_CLOEXEC) = 32
+276579 recvmsg(77, {msg_namelen=128}, MSG_CMSG_CLOEXEC) = -1 EAGAIN (Resource temporarily unavailable)
+276514 sendmsg(77, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\4\0\2\0\0\0`\0", iov_len=8}, {iov_base="", iov_len=0}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, 0) = 8
+276579 recvmsg(77, {msg_name={sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X101"}, msg_namelen=128 => 22, msg_iov=[{iov_base="\21\0\26\0\0\0`\0\0\0`\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_CMSG_CLOEXEC) = 32
+276579 recvmsg(77, {msg_namelen=128}, MSG_CMSG_CLOEXEC) = -1 EAGAIN (Resource temporarily unavailable)
+276579 +++ exited with 0 +++
+276580 sendmsg(83, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\4\0\1x\0\0\0\f\0\0\0\207\0\0\0\1\1o\0\37\0\0\0/org/a11"..., iov_len=272}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, MSG_NOSIGNAL) = 272
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\335\1\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\22\0\340\1\2\0 \0\2\0 \0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 492
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(4, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\341\1\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(4, {msg_namelen=0}, 0)   = -1 EAGAIN (Resource temporarily unavailable)
+276572 +++ exited with 0 +++
+276514 sendmsg(26, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\1\1\207\0\0\0\5\0\0\0\177\0\0\0\1\1o\0\25\0\0\0/org/fre"..., iov_len=144}, {iov_base="\202\0\0\0type='signal',sender='org.fr"..., iov_len=135}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, MSG_NOSIGNAL) = 279
+276514 sendmsg(26, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\1\1I\0\0\0\6\0\0\0\177\0\0\0\1\1o\0\25\0\0\0/org/fre"..., iov_len=144}, {iov_base="D\0\0\0type='signal',interface='nvi"..., iov_len=73}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, MSG_NOSIGNAL) = 217
+276577 +++ exited with 0 +++
+276576 +++ exited with 0 +++
+276574 +++ exited with 0 +++
+276575 +++ exited with 0 +++
+276573 +++ exited with 0 +++
+276514 sendmsg(32, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\1\1\207\0\0\0\7\0\0\0\177\0\0\0\1\1o\0\25\0\0\0/org/fre"..., iov_len=144}, {iov_base="\202\0\0\0type='signal',sender='org.fr"..., iov_len=135}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, MSG_NOSIGNAL) = 279
+276514 sendmsg(32, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\1\1I\0\0\0\10\0\0\0\177\0\0\0\1\1o\0\25\0\0\0/org/fre"..., iov_len=144}, {iov_base="D\0\0\0type='signal',interface='nvi"..., iov_len=73}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, MSG_NOSIGNAL) = 217
+276514 recvmsg(14, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\27\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+276514 recvmsg(14, {msg_namelen=0}, 0)  = -1 EAGAIN (Resource temporarily unavailable)
+276514 recvmsg(14, {msg_namelen=0}, 0)  = -1 EAGAIN (Resource temporarily unavailable)
+276514 shutdown(14, SHUT_RDWR)          = 0
+276582 +++ exited with 0 +++
+276581 +++ exited with 0 +++
+276580 +++ exited with 0 +++
+276571 +++ exited with 0 +++
+276570 +++ exited with 0 +++
+276569 +++ exited with 0 +++
+276568 +++ exited with 0 +++
+276567 +++ exited with 0 +++
+276566 +++ exited with 0 +++
+276565 +++ exited with 0 +++
+276564 +++ exited with 0 +++
+276563 +++ exited with 0 +++
+276562 +++ exited with 0 +++
+276561 +++ exited with 0 +++
+276560 +++ exited with 0 +++
+276559 +++ exited with 0 +++
+276557 +++ exited with 0 +++
+276556 +++ exited with 0 +++
+276555 +++ exited with 0 +++
+276554 +++ exited with 0 +++
+276553 +++ exited with 0 +++
+276552 +++ exited with 0 +++
+276551 +++ exited with 0 +++
+276550 +++ exited with 0 +++
+276549 +++ exited with 0 +++
+276548 +++ exited with 0 +++
+276547 +++ exited with 0 +++
+276546 +++ exited with 0 +++
+276542 +++ exited with 0 +++
+276541 +++ exited with 0 +++
+276540 +++ exited with 0 +++
+276544 +++ exited with 0 +++
+276538 +++ exited with 0 +++
+276537 +++ exited with 0 +++
+276536 +++ exited with 0 +++
+276535 +++ exited with 0 +++
+276534 +++ exited with 0 +++
+276543 +++ exited with 0 +++
+276533 +++ exited with 0 +++
+276532 +++ exited with 0 +++
+276531 +++ exited with 0 +++
+276539 +++ exited with 0 +++
+276545 +++ exited with 0 +++
+276514 +++ exited with 0 +++
+276512 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=276514, si_uid=1000, si_status=0, si_utime=11 /* 0.11 s */, si_stime=73 /* 0.73 s */} ---
+276512 +++ exited with 0 +++

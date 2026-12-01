@@ -33,6 +33,10 @@ mod config;
 #[allow(dead_code)]
 mod theme;
 
+#[path = "common/mod.rs"]
+#[allow(dead_code)]
+mod common;
+
 use std::net::TcpListener;
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
@@ -272,6 +276,8 @@ fn is_panel_open(harness: &Harness<'_, app::App>) -> bool {
 /// env guard already held by the caller).
 fn harness_with(holder: &str) -> Harness<'static, app::App> {
     let holder = holder.to_string();
+    // UI-H0A: one wgpu context per test process (see common/mod.rs).
+    common::ctx();
     Harness::builder()
         .with_size([1280.0, 1500.0])
         .with_context_setup(move |ctx| {

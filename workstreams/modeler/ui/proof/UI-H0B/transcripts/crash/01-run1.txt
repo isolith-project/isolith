@@ -1,0 +1,6 @@
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+CRASH1_ACTION=restore
+CRASH1_AUTOSAVE_BYTES=549
+CRASH1_PID=2844685
+ 2844786

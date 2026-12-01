@@ -1,7 +1,7 @@
 {
  "schema_version": 2,
  "task": "FEATURE-BASELINE (t_a686d2b9)",
- "updated": "2026-11-28",
+ "updated": "2026-11-30",
  "description": "Isolith CATIA/SolidWorks editor parity baseline. Decision #19 sets the product bar: same-or-greater editor functionality than CATIA/SolidWorks for the working engineer. This register stops being an exclusion list and becomes the PARITY BASELINE inventory an engineer reads to judge whether Isolith covers their main job. Machine-checkable copy of docs/scope-register.md. Every row carries a current-status token (not-scoped / planned / building / shippable) and evidence; a row may NOT claim a status higher than a green accepted test proves (honest-claims discipline, enforced by python/oep_tooling/scope_register_check.py and tests/test_scope_register.py). Also carries the practitioner_input_contract section (schema 2): the INPUT AND BEHAVIOUR contract an experienced user carries in their hands, free-specified by the LTT practitioner test of SolidCraft and Purrametric (Don directive 2026-10-27) - one row per behaviour with an explicit test hook, under the same honest-claims status ceiling.",
  "policy": {
   "product_bar": "same-or-greater editor functionality than CATIA/SolidWorks for the working engineer (decision #19, 2026-10-22)",
@@ -176,7 +176,7 @@
    "status": "planned",
    "evidence": {
     "kind": "decision",
-    "ref": "decision #13 and #19; master plan cost class 3 (kernel-gated); P6-M3-T01 ADR (boolean-ops-occ-adr.md v1.1.0)",
+    "ref": "decision #13 and #19; master plan cost class 3 (kernel-gated); P6-M3-T01 ADR (boolean-ops-occ-adr.md v1.3.0)",
     "note": "rests on real B-Rep ops; blocked until oep-engine-occ lands behind the oep-geo Evaluator seam"
    }
   },
@@ -190,7 +190,7 @@
    "status": "planned",
    "evidence": {
     "kind": "decision",
-    "ref": "decision #13 and #19; master plan cost class 2/3 (model + kernel); P6-M3-T01 ADR v1.1.0",
+    "ref": "decision #13 and #19; master plan cost class 2/3 (model + kernel); P6-M3-T01 ADR v1.3.0",
     "note": "CATIA ships this via the Weld Design (WD1) workbench lineage (vendor tier from recorded register: add-ons); classified kernel-gated (class 3) because full weldment B-Rep rests on the seam"
    }
   },
@@ -204,7 +204,7 @@
    "status": "planned",
    "evidence": {
     "kind": "decision",
-    "ref": "decision #13 and #19; master plan cost class 3 (kernel-gated); P6-M3-T01 ADR v1.1.0",
+    "ref": "decision #13 and #19; master plan cost class 3 (kernel-gated); P6-M3-T01 ADR v1.3.0",
     "note": "CATIA Mold Tooling Design (MTD) + Machining context; classic kernel-gated vertical"
    }
   },
@@ -407,14 +407,14 @@
     "catia": "base",
     "solidworks": "base",
     "cost_class": "class-1-additive",
-    "workstream": "shell: workbench layout registry (no toolbar/tab model - commands are a flat registry today)",
-    "status": "planned",
+    "workstream": "editor bar: customisable single-row command toolbar (UI-H3, wave H) - arrangement persists per user; workbench-layout registry (tabs / move-to-workspace) still planned",
+    "status": "building",
     "evidence": {
-     "kind": "decision",
-     "ref": "Don directive 2026-10-27; LTT practitioner test of SolidCraft and Purrametric (verified episode findings)",
-     "note": "customising the command surface (add a tab / move a command) needs a layout model over the flat command registry; none exists yet"
+     "kind": "test",
+     "ref": "crates/oep-app/tests/toolbar.rs",
+     "note": "wave H (UI-H3) proves the toolbar arrangement slice: the flat single-row command toolbar is user-customisable (add, remove), the arrangement persists byte-identically across a restart, Reset returns exactly the shipped default, and removing a command never removes it from the registry or the command palette (crates/oep-app/tests/toolbar.rs, 197 passed / 0 failed on the merged wave-H head, UI-H7 re-verified). Tabs and moving a command to a missing workspace still need the workbench layout registry - that slice stays planned."
     },
-    "test_hook": "workbench layout registry add/move (needs a layout model over the command registry)"
+    "test_hook": "panels::toolbar arrangement add/remove/reset + persistence over the oep-shell command registry; crates/oep-app/tests/toolbar.rs"
    },
    {
     "id": "input-undo-redo-parity",
