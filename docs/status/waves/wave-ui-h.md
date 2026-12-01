@@ -177,11 +177,10 @@ gitignored build outputs in `dist/`):
   `3633bfb` (`github/main`) filling the landing tokens above with the
   verified shas. After that merge the Gitea mirror was exactly one commit
   behind (`208931d`), the gap this close's convention predicts; the mirror
-  was re-synced to `3633bfb` and verified equal (gitea main == github main,
-  gitea tag `f7ebb33` == github tag). The re-sync and the two read-backs are
-  quoted in `proof/UI-H8/transcripts/landing/02-stage5-resync.txt`, and this
-  record's own landing-value note (PR #51, merged `29d6666`) is folded into
-  the same transcript. Landing values remain as verified: PR #49, main
+  was re-synced and verified equal (gitea main == github main, gitea tag
+  `f7ebb33` == github tag). The re-sync and both read-backs are quoted in
+  `proof/UI-H8/transcripts/landing/02-stage5-resync.txt`. The landing
+  VALUES are the stable facts of this wave and never change: PR #49, main
   `208931d`, tag `f7ebb33` -> checkpoint `119caf3b`.
 
 ## Files owned by the close card
