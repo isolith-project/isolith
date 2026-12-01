@@ -1,0 +1,5 @@
+# UI-H5 full gate
+# head: be195a096ce2328ce500f1b3e19a8b726ae1b2d6 (ui/h5-onboarding)
+# diff vs github/wave/ui-h:  25 files changed, 13 insertions(+), 2179 deletions(-)
+# rustc/cargo: rustc 1.98.1 (48a229cea 2026-09-01), cargo 1.98.1 (797e8a9bc 2026-08-05)
+# date: 2026-11-30T16:09:41-08:00

@@ -71,5 +71,12 @@ kernel = ["oep-geo/kernel"]
 name = "isolith"
 path = "src/main.rs"
 
+# UI-H6a UI-INSTALLERS (package metadata only, no dependency change): the
+# canonical installer mapping, read by packaging/appimage and packaging/
+# windows so the shipped icon and binary name never drift from the crate.
+[package.metadata.installer]
+icon = "assets/brand/logo/png/isolith-mark-1024.png"
+binary = "isolith"
+
 [dev-dependencies]
 egui_kittest = { version = "0.37", features = ["eframe"] }

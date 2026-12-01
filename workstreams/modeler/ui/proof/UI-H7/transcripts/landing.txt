@@ -1,0 +1,29 @@
+UI-H7 landing record
+=====================
+Branch: ui/h7-parity-closeout (feature) -> merge-UI-H7 -> github/wave/ui-h
+Feature head: 7a6ee61 (docs+proof commits, all four green)
+Merge commit: 2aab63942e361aab31dbd6bfd9ad2702e106b2c3 (no-ff)
+Merge parents: 27fc9a4 (wave/ui-h base) + 7a6ee61 (feature head)
+
+git fetch github
+  github/wave/ui-h before merge == 27fc9a4 (base unchanged)
+  github/main             == 42bc2610 (untouched, as prior cards recorded)
+
+git switch -c merge-UI-H7 github/wave/ui-h
+git merge --no-ff ui/h7-parity-closeout    # clean, no conflicts
+git push github HEAD:wave/ui-h             # 27fc9a4..2aab639
+
+read back:
+  local  HEAD: 2aab63942e361aab31dbd6bfd9ad2702e106b2c3
+  remote wave: 2aab63942e361aab31dbd6bfd9ad2702e106b2c3
+  READBACK_MATCH
+  github/main: 42bc26109e2f37b8b9467921d4e05268bda2523d (untouched)
+
+Merged tree == gated feature tree (git diff --stat empty): the six-leg gate
+run on feature head 7a6ee61 applies to the merged head 2aab639 unchanged.
+
+Feature commits: a976e92 (register audit + roadmap regen), dc94a3c (docs
+site editor page), 74a3c6b (proof + README + wave record), 7a6ee61
+(licensing report refresh).
+
+target/ deletion: done after the gate (post-landing disk hygiene).

@@ -28,6 +28,15 @@ use oep_viewer::gpu::device;
 fn main() -> eframe::Result<()> {
     let smoke = std::env::args().any(|arg| arg == "--smoke");
 
+    // UI-H6A UI-INSTALLERS (card-mandated acceptance): `--version` / `-V`
+    // prints the exact product banner (the same string the window title bar
+    // carries) and exits headless, so packaged builds (AppImage, MSI) can
+    // state their version without opening a window. No dependency added.
+    if std::env::args().any(|arg| arg == "--version" || arg == "-V") {
+        println!("{}", config::title());
+        return Ok(());
+    }
+
     // UI-D1: pick the eframe renderer from device availability (the same
     // predicate the viewport's backend selector uses, so the label below and
     // the actual viewport backend agree by construction).

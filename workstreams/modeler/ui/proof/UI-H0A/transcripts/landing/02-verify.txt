@@ -1,0 +1,6 @@
+# verify feature is the merge's second parent (all feature commits ride the wave)
+git log --format='%H %P' -1 33c7c4b
+33c7c4b6aea35c487c8f6b9af3112fbb1eab2349 a5bcf4a9b6ba3d9a4d2ed783d7e436053ee89b57 31d158ed020e2d778d56f6c668addc529c7f0714
+
+# second parent == feature tip 31d158e: every commit under the branch is in the wave.
+# main untouched (no merge to main; wave/ui-h advanced only).

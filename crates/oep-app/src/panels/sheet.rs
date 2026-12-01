@@ -420,11 +420,36 @@ pub fn show(ui: &mut egui::Ui, app: &mut App) {
                 .map(|dr| dr.sheets.clone())
                 .unwrap_or_default();
             if sheets.is_empty() {
-                ui.label(
-                    egui::RichText::new("No sheets in the drawing")
-                        .weak()
-                        .italics(),
-                );
+                // UI-H5 UI-ONBOARDING: the "no drawing sheet" empty state. A
+                // drawing sheet is where views, dimensions and notes are laid
+                // out; the ONE action that fills it is the Add sheet button
+                // directly below (same frame, same control row).
+                let p = oep_ui_theme::Palette::resolve(mode);
+                egui::Frame::new()
+                    .fill(p.surface_raised)
+                    .stroke(egui::Stroke::new(1.0, p.accent))
+                    .corner_radius(egui::CornerRadius::same(4))
+                    .inner_margin(egui::Margin::same(8))
+                    .show(ui, |ui| {
+                        ui.set_width(240.0);
+                        ui.label(
+                            theme::heading(theme::mode_of(ui), "No drawing sheet yet").size(12.0),
+                        );
+                        ui.label(
+                            egui::RichText::new(
+                                "A drawing sheet is where your part's views, dimensions and \
+                                 notes are laid out. Add a sheet to start the drawing.",
+                            )
+                            .weak()
+                            .size(11.0),
+                        );
+                        ui.add_space(4.0);
+                        ui.label(
+                            egui::RichText::new("Action: Add sheet below")
+                                .weak()
+                                .small(),
+                        );
+                    });
             }
             for sheet in &sheets {
                 let selected = model.selection.as_deref() == Some(sheet.id.as_str());

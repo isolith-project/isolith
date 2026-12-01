@@ -1,0 +1,9 @@
+# em-dash guard (leg 6): owned src+test files
+# rc is the LAST line
+crates/oep-app/src/panels/prefs.rs: 0 em-dashes
+crates/oep-app/src/settings.rs: 0 em-dashes
+crates/oep-app/src/autosave.rs: 0 em-dashes
+crates/oep-app/src/app.rs: 0 em-dashes
+crates/oep-app/tests/prefs.rs: 0 em-dashes
+EMDASH_COUNT=0
+LEG6_EMDASH_RC=0

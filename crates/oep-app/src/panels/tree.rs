@@ -11,13 +11,13 @@
 //! through the doc panel's plain-`String` oracle ([`DOC_REPORT_KEY`]) and
 //! reported the file name plus the body/feature counts that oracle carries.
 //! UI-C1 EXTENDS that same panel instead of retiring it: the A11 header lines
-//! (file name, "N bodies, M features", the wave-C note) are kept verbatim -
-//! they are locked by the `--test tree_empty_state` contract - and the real
-//! feature tree is added underneath, sourced from a live,
-//! [`doc_io::EditHistory`]-owned model document instead of the count oracle.
-//! No second parallel empty-state/tree mechanism is introduced; the header
-//! still answers "is a document open", and the tree below it renders only
-//! when a document is actually open.
+//! (file name, "N bodies, M features") are kept verbatim - they are locked by
+//! the `--test tree_empty_state` contract - and the real feature tree is added
+//! underneath, sourced from a live, [`doc_io::EditHistory`]-owned model
+//! document instead of the count oracle. No second parallel
+//! empty-state/tree mechanism is introduced; the header still answers "is a
+//! document open", and the tree below it renders only when a document is
+//! actually open.
 //!
 //! ## The live document
 //!
@@ -32,6 +32,22 @@
 //! Sketch / Variable Set row, so all five row kinds the card names (part,
 //! body, features, sketch, variable set) come from the document whenever it
 //! contains them.
+//!
+//! ## UI-H5B: the tree follows the OPEN document (bound, never seeded once)
+//!
+//! The doc panel owns what is actually open, and publishes only its plain
+//! `String` report (`file=`, `hash=`, `recent=`) under [`DOC_REPORT_KEY`].
+//! This panel therefore follows the live document by IDENTITY: each frame it
+//! reads that report's content hash (the FNV-1a of the live document's
+//! canonical JSON) and, when it changes (a vault open, the bundled sample
+//! part, an import, a recent open, a new document), it re-reads the document
+//! from the SAME editorial sources (`onboarding::SAMPLE_PART_EMBEDDED_JSON`,
+//! each `recent=` path, the committed demo STEP, the vault working document)
+//! and adopts the one whose `doc_io::document_hash` equals the report's hash -
+//! byte-exact, so the tree can never show one document's rows under another
+//! document's name. A test seed under [`TREE_SEED_KEY`] is honoured as the
+//! standing initial document (the seam), and is replaced when the live
+//! identity changes after it, exactly like any other stale document.
 //!
 //! All edits are ROUTED MUTATIONS through the UI-B2 journal seam
 //! ([`doc_io::EditHistory::apply`]): rename writes the entity's `name` and
@@ -59,8 +75,11 @@
 //!   `EditHistory::apply`, the sanctioned routed seam, so the only collection
 //!   touches in this panel are `keep_if`-style predicates and plain `name`
 //!   field writes.
-//! - UI-B3 sketch node and the UI-A11 header text are preserved verbatim for
-//!   the frozen `--test tree_empty_state` / `--test sketch_enter` contracts.
+//! - UI-B3 sketch node and the UI-A11 header text (file name, "N bodies,
+//!   M features") are preserved for the `--test tree_empty_state` /
+//!   `--test sketch_enter` contracts; UI-H5B dropped only the wave-C promise
+//!   note (the tree now binds to the open document, so there is no placeholder)
+//!   and updated the tree_empty_state contract deliberately to match.
 
 use eframe::egui;
 
@@ -130,7 +149,8 @@ const RENAME_FIELD_WIDTH: f32 = 180.0;
 const DEPTH_INDENT: f32 = 14.0;
 
 /// Doc-oracle field prefixes (the lines UI-A7's doc panel writes under
-/// [`DOC_REPORT_KEY`], which this panel parses for its header).
+/// [`DOC_REPORT_KEY`], which this panel parses for its header and its live
+/// document identity).
 mod field {
     /// The doc panel's visible display name, e.g. `edpart.step *` (dirty star).
     pub const FILE: &str = "file=";
@@ -138,6 +158,11 @@ mod field {
     pub const BODIES: &str = "bodies=";
     /// Feature count taken from the current document itself.
     pub const FEATURES: &str = "features=";
+    /// The FNV-1a-64 content hash of the doc panel's live document (what
+    /// [`doc_io::document_hash`] returns for it). The tree's binding identity.
+    pub const HASH: &str = "hash=";
+    /// A persisted recent `.oepdoc` path the doc panel lists (a re-read source).
+    pub const RECENT: &str = "recent=";
 }
 
 /// What the tree panel's header currently shows about the open document
@@ -145,8 +170,9 @@ mod field {
 enum TreeState {
     /// No document open: keep the honest "No model open" line.
     Empty,
-    /// A document is open: name it, report its real contents, and keep the
-    /// wave-C note the frozen tree_empty_state contract locks.
+    /// A document is open: name it and report its real contents. The old
+    /// wave-C promise note was dropped with UI-H5B (the tree is bound to the
+    /// open document, so there is no placeholder to promise away).
     Open {
         /// The live display name (with dirty star when the doc is dirty).
         file_name: String,
@@ -377,6 +403,20 @@ struct TreeModel {
     confirm_delete: Option<String>,
     /// Whether the model has been seeded from the source document.
     seeded: bool,
+    /// Whether the initial model came from the `TREE_SEED_KEY` test seam (a
+    /// test injected a canonical `.oepdoc` before the first frame). Kept so
+    /// the first live-report sight does not replace an injected seed; a later
+    /// live identity CHANGE still replaces it exactly like any other stale
+    /// document (the card's "a stale seeded model is replaced when the live
+    /// document changes").
+    seeded_bytest_key: bool,
+    /// The live-document identity the tree is currently bound to: the doc
+    /// panel's report `hash=` (FNV-1a of the live document's canonical JSON)
+    /// the model document was last synced to. `None` until the first live
+    /// report is seen. When it changes (a vault open, the sample part, an
+    /// import, a new document), the tree re-reads the live document and
+    /// replaces this model - it is never seeded once and left stale.
+    bound_hash: Option<u64>,
 }
 
 fn read_model(ctx: &egui::Context) -> TreeModel {
@@ -400,6 +440,7 @@ fn seed_model(ctx: &egui::Context, model: &mut TreeModel) {
             model.history.clear();
             model.document = Some(doc);
             model.seeded = true;
+            model.seeded_bytest_key = true;
             return;
         }
     }
@@ -407,6 +448,132 @@ fn seed_model(ctx: &egui::Context, model: &mut TreeModel) {
         model.document = doc_io::import_step(&path).ok();
     }
     model.seeded = true;
+}
+
+/// The content hash the doc panel's report currently carries for the live
+/// document, or `None` when no real document is open (the report's `file=`
+/// names its no-document sentinel then). The hash is `doc_io::document_hash`
+/// over the live document's canonical JSON: content identity, so a save or a
+/// dirty-star flip does not change it, and a different open document does.
+fn live_report_hash(ctx: &egui::Context) -> Option<u64> {
+    let report: Option<String> =
+        ctx.data(|d| d.get_temp::<String>(egui::Id::unique(DOC_REPORT_KEY)));
+    let report = report?;
+    let mut file = None;
+    let mut hash = None;
+    for line in report.lines() {
+        if let Some(v) = line.strip_prefix(field::FILE) {
+            file = Some(v.to_string());
+        } else if let Some(v) = line.strip_prefix(field::HASH) {
+            hash = v.parse().ok();
+        }
+    }
+    let file = file?;
+    if file.is_empty() || file == "Untitled" {
+        return None;
+    }
+    hash
+}
+
+/// Re-read the document the editor currently has open, from the SAME sources
+/// the doc panel opens documents from, and adopt exactly the one whose
+/// canonical `document_hash` equals the report's hash - a byte-exact gate, so
+/// the tree literally cannot adopt a document that is not the one the report
+/// names. Sources, each hash-verified: the committed demo STEP import, the
+/// bundled sample part (embedded JSON), every recent `.oepdoc` path the report
+/// lists, and the vault working document JSON. `None` means no known source
+/// reproduces the reported hash.
+fn re_read_live_document(ctx: &egui::Context, hash: u64) -> Option<oep_import::Document> {
+    let mut sources: Vec<oep_import::Document> = Vec::new();
+
+    // 1. The committed demo STEP (the first-frame auto-open and Ctrl+O).
+    if let Some(path) = doc_io::demo_step_path() {
+        if let Ok(doc) = doc_io::import_step(&path) {
+            sources.push(doc);
+        }
+    }
+    // 2. The bundled sample part (the one-click "Open the sample part" path).
+    if let Ok(doc) =
+        oep_import::Document::from_json_pretty(super::onboarding::SAMPLE_PART_EMBEDDED_JSON)
+    {
+        sources.push(doc);
+    }
+    // 3. Every recent `.oepdoc` path the doc panel lists (a recent open).
+    if let Some(report) = ctx.data(|d| d.get_temp::<String>(egui::Id::unique(DOC_REPORT_KEY))) {
+        for line in report.lines() {
+            if let Some(p) = line.strip_prefix(field::RECENT) {
+                if let Ok(doc) = doc_io::read_oepdoc(std::path::Path::new(p)) {
+                    sources.push(doc);
+                }
+            }
+        }
+    }
+    // 4. The vault working document (a vault open / crash-recovery restore).
+    if let Some(json) = super::vault::working_doc_canonical_json(ctx) {
+        if let Ok(doc) = oep_import::Document::from_json_pretty(&json) {
+            sources.push(doc);
+        }
+    }
+
+    sources
+        .into_iter()
+        .find(|d| doc_io::document_hash(d) == hash)
+}
+
+/// Bind the tree's model to the CURRENT live document (UI-H5B).
+///
+/// The doc panel owns what is actually open and publishes its report every
+/// frame under [`DOC_REPORT_KEY`]; the tree follows that document's content
+/// hash. On the FIRST sight of a live report the tree records the identity
+/// WITHOUT re-reading - the initial model (a `TREE_SEED_KEY` test seed, or the
+/// demo STEP in a real run) stands as the panel's starting document, exactly
+/// the seam the card keeps. When the identity then CHANGES (a vault open, the
+/// bundled sample part, an import, a recent open, a new document), the tree
+/// re-reads that document and replaces its model - a stale seed is replaced by
+/// the live document, never left describing a different document under a new
+/// name. A change the tree cannot resolve to a hash-verified source yields an
+/// honest empty tree rather than another document's rows.
+fn bind_to_current_document(ctx: &egui::Context, model: &mut TreeModel) {
+    let Some(hash) = live_report_hash(ctx) else {
+        return; // no document open: nothing to bind to
+    };
+    if model.bound_hash == Some(hash) {
+        return; // still the same live document
+    }
+    let first_sight = model.bound_hash.is_none();
+    model.bound_hash = Some(hash);
+    if first_sight {
+        // First live report sight. A test seed injected under TREE_SEED_KEY is
+        // this panel's standing document (the card's test-only seam); a real
+        // run's initial model is the demo STEP the doc panel auto-opened, which
+        // is exactly the live document. Either way the initial model stands
+        // until a later identity CHANGE re-reads it.
+        if model.seeded_bytest_key || model.document.is_some() {
+            return;
+        }
+        // No model yet (seed import failed): fall through to the live re-read.
+    }
+    let clear_editor_state = |model: &mut TreeModel| {
+        model.selection = None;
+        model.renaming = None;
+        model.confirm_delete = None;
+        model.rename_draft.clear();
+    };
+    match re_read_live_document(ctx, hash) {
+        Some(doc) => {
+            model.history.clear();
+            model.document = Some(doc);
+            model.seeded_bytest_key = false;
+            clear_editor_state(model);
+        }
+        None => {
+            // Unresolvable: honest empty tree, never rows from another doc.
+            model.history.clear();
+            model.document = None;
+            model.seeded_bytest_key = false;
+            clear_editor_state(model);
+        }
+    }
 }
 
 /// Find the live row with document id `id` (selection/confirm resolution).
@@ -627,6 +794,28 @@ pub fn show(ui: &mut egui::Ui, app: &mut App) {
     let header_open = match tree_state(ui.ctx()) {
         TreeState::Empty => {
             ui.label(egui::RichText::new("No model open").weak().italics());
+            // UI-H5 UI-ONBOARDING: the tree's empty state also names its
+            // purpose and the ONE action that fills it - open the bundled
+            // sample part (offline, no vault). Additive below the locked
+            // "No model open" line, never replacing it.
+            ui.label(
+                egui::RichText::new(
+                    "The model tree lists your parts, bodies and features. Open the sample \
+                     part to see a ready one.",
+                )
+                .weak()
+                .small(),
+            );
+            if ui
+                .add_sized(
+                    [200.0, 24.0],
+                    egui::Button::new(egui::RichText::new("Open the sample part").size(11.0)),
+                )
+                .on_hover_text("Loads the bundled sample part: no vault, no network.")
+                .clicked()
+            {
+                super::onboarding::open_sample_part(ui.ctx());
+            }
             false
         }
         TreeState::Open {
@@ -638,21 +827,17 @@ pub fn show(ui: &mut egui::Ui, app: &mut App) {
             let body_word = if bodies == 1 { "body" } else { "bodies" };
             let feature_word = if features == 1 { "feature" } else { "features" };
             ui.label(format!("{bodies} {body_word}, {features} {feature_word}"));
-            // The wave-C note the frozen tree_empty_state contract locks.
-            ui.label(
-                egui::RichText::new("Feature tree arrives in wave C (UI-C1)")
-                    .weak()
-                    .italics(),
-            );
             true
         }
     };
 
-    // 2. Tree model state (seeded once from the live document source).
+    // 2. Tree model state (seeded once, then BOUND to the live open document
+    //    every frame - UI-H5B, so a new document replaces the stale model).
     let mut model = read_model(ui.ctx());
     if !model.seeded {
         seed_model(ui.ctx(), &mut model);
     }
+    bind_to_current_document(ui.ctx(), &mut model);
 
     // 3. Live rows from the document.
     let mut rows = rows_of(&model.document);
@@ -660,7 +845,12 @@ pub fn show(ui: &mut egui::Ui, app: &mut App) {
     let mut action = TreeAction::None;
 
     // 4. Rows only render while a document is open (an empty session keeps the
-    //    honest header and no fabricated rows).
+    //    honest header and no fabricated rows). A document that is open but
+    //    genuinely holds nothing to show gets an honest empty-state line in
+    //    the product's voice - the old wave-C promise is gone. UI-H5B: the
+    //    tree is BOUND to the open document, so "has nothing to show" means
+    //    the open document itself has no part/body/feature rows, never "the
+    //    tree is still waiting for a future wave".
     if header_open && !rows.is_empty() {
         ui.add_space(4.0);
         let mut clicked: Option<String> = None;
@@ -800,6 +990,17 @@ pub fn show(ui: &mut egui::Ui, app: &mut App) {
                 model.confirm_delete = None;
             }
         }
+    } else if header_open {
+        // A document is genuinely open but holds nothing to show. Honest
+        // product-voice empty state in place of the old wave-C placeholder:
+        // this is not a promise waiting on a future wave, it is the document's
+        // real state.
+        ui.add_space(4.0);
+        ui.label(
+            egui::RichText::new("this part has no features yet")
+                .weak()
+                .italics(),
+        );
     }
 
     // 8. Apply the collected gesture. Document edits happen ONLY inside

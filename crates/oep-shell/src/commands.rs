@@ -845,6 +845,35 @@ pub fn commands() -> &'static [CommandSpec] {
     COMMANDS
 }
 
+/// Footer-hint priority for the interactive keymap overlay (wave H, UI-H2).
+///
+/// Additive to the registry: each entry names a registered command (by
+/// canonical `name`) and the stable priority the footer hint surface uses to
+/// choose which keys to surface in the status bar. Lower number = higher
+/// priority (shown first); a command with no entry is never a footer hint.
+/// `keymap.rs` reads this same table, and `crates/oep-app/tests/keymap.rs`
+/// asserts every name here resolves through [`find`] (no dangling entry) and
+/// that the hint surface never shows a key that is not active in the current
+/// context, so this table cannot drift from the registry it is part of.
+pub const HINT_PRIORITY: &[(&str, u8)] = &[
+    ("search", 1),
+    ("undo", 2),
+    ("sk:solve", 3),
+    ("view:frame", 4),
+    ("save", 5),
+    ("editor:open", 6),
+];
+
+/// The footer-hint priority of a registered command by canonical name, when
+/// it is one. `None` for a command that is not a footer hint (keys outside
+/// the top five, or commands the keymap never hints regardless of context).
+pub fn hint_priority(name: &str) -> Option<u8> {
+    HINT_PRIORITY
+        .iter()
+        .find(|(registered, _)| *registered == name)
+        .map(|(_, priority)| *priority)
+}
+
 /// Look a command up by its canonical name (e.g. "load:cgr").
 pub fn find(name: &str) -> Option<&'static CommandSpec> {
     COMMANDS.iter().find(|c| c.name == name)

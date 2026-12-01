@@ -1,0 +1,8 @@
+== quality gate: ui-h1 ==
+  [run]  pytest
+  [ok]   pytest (559 passed, 28 skipped, 2 warnings in 276.42s (0:04:36))
+  [run]  cargo test
+  [ok]   cargo test
+  [skip] no UI files staged
+  [skip] render mode not configured
+== gate PASS ==

@@ -29,6 +29,10 @@ mod config;
 #[allow(dead_code)]
 mod theme;
 
+#[path = "common/mod.rs"]
+#[allow(dead_code)]
+mod common;
+
 use egui_kittest::kittest::{NodeT, Queryable};
 use egui_kittest::Harness;
 
@@ -44,6 +48,10 @@ const REGION_NAMES: [&str; 5] = [
 
 /// Build the harness around the real `app::App` at a given window size.
 fn real_app_harness(size: [f32; 2]) -> Harness<'static, app::App> {
+    // UI-H0A: one wgpu context per test process (see `common/mod.rs` for the
+    // teardown-SIGSEGV mechanism); must run before the first frame calls
+    // `select_backend`.
+    common::ctx();
     Harness::builder()
         .with_size(size)
         .build_eframe(|_cc| app::App::new(false))

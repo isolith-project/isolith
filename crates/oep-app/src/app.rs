@@ -107,7 +107,11 @@ impl App {
         let region = self.layout.regions(window);
 
         // Top strip: command palette host. The stub `palette::show` is the
-        // seam UI-A6 fills.
+        // seam UI-A6 fills. UI-H2 adds the "Keys (?)" affordance beside it so
+        // the palette surface opens the keymap the same way the `?` key does.
+        // UI-H3 adds the main toolbar row (flat single row of command buttons)
+        // to the SAME strip - the shell's one existing button panel - so the
+        // toolbar adds no new region and no new AccessKit pane.
         self.region(
             ui,
             "command_palette_host",
@@ -115,7 +119,23 @@ impl App {
             panels::RegionKind::PaletteHost,
             region.palette_host,
             |ui, app| {
-                ui.label(theme::heading(theme::mode_of(ui), "Command Palette Host").size(13.0));
+                ui.horizontal(|ui| {
+                    ui.label(theme::heading(theme::mode_of(ui), "Command Palette Host").size(13.0));
+                    // UI-H2: the palette-host control that opens the
+                    // keyboard-map overlay (a plain labelled button, so its
+                    // text is its accessible name).
+                    panels::keymap::host_button(ui);
+                    ui.separator();
+                    // UI-H3: the main command toolbar - flat single row, its
+                    // buttons route through the same dispatch seam the palette
+                    // uses; Customise / Reset ride the same row.
+                    panels::toolbar::strip(ui);
+                    ui.separator();
+                    // UI-H4: the user preferences surface (theme, units,
+                    // autosave cadence, update-check toggle). A labelled
+                    // button opens the overlay; the toggle state is live.
+                    panels::prefs::host_button(ui);
+                });
                 panels::palette::show(ui.ctx(), app);
             },
         );
@@ -199,6 +219,18 @@ impl App {
                         ui.label(format!("{} rolled back", app.rolled));
                     }
                 }
+                // UI-H2: the context-true footer hints (three to five keys for
+                // the current context, from the registry hint priority).
+                ui.separator();
+                ui.label(panels::keymap::footer_text(ui.ctx()));
+                // UI-H4: the live units readout (the user's unit-system
+                // preference, mm default). Updates the next frame when the
+                // preference changes -- no restart needed.
+                ui.separator();
+                ui.label(
+                    egui::RichText::new(format!("units: {}", panels::prefs::active_unit(ui.ctx())))
+                        .weak(),
+                );
             },
         );
     }
@@ -304,9 +336,39 @@ impl eframe::App for App {
             }
         }
 
+        // UI-H4 UI-PREFS: apply the persisted/live theme every frame BEFORE
+        // the shell draws so a preference change (and a persisted-dark
+        // restart) renders immediately -- no restart needed when a preference
+        // flips. Fresh profiles resolve to light, which matches the startup
+        // install, so this is a no-op there.
+        panels::prefs::apply_theme(ui.ctx());
+
         egui::CentralPanel::default().show(ui, |ui| {
             self.show_shell(ui);
         });
+
+        // UI-H2 UI-KEYMAP: early Escape seam - while the overlay is open,
+        // Escape closes it BEFORE the central panel runs, so it wins over the
+        // viewport's sketch-exit Escape in every context. When the overlay is
+        // closed this consumes nothing, so all surfaces keep their Escape.
+        panels::keymap::pre_escape(ui.ctx());
+
+        // UI-H4 UI-PREFS: the same early-Escape contract for the preferences
+        // overlay -- while it is open, Escape closes it (never trapped).
+        panels::prefs::pre_escape(ui.ctx());
+
+        // UI-H5 UI-ONBOARDING: the same early-Escape contract for the
+        // first-run guidance -- while it is shown, Escape dismisses it
+        // permanently (persisted, never re-appears). Once dismissed (or never
+        // shown) it consumes nothing, so all other surfaces keep their Escape.
+        panels::onboarding::pre_escape(ui.ctx());
+
+        // UI-H2 UI-KEYMAP: the `?` toggle runs after the central panel (so a
+        // focused text field - palette filter, doc recent - claims the
+        // literal `?` first) and before the doc panel's per-frame Escape
+        // consume; when the overlay is closed this poll leaves every key
+        // untouched, so the panels keep their keys exactly as before.
+        panels::keymap::poll(ui.ctx());
 
         // The doc lifecycle seam (UI-A7) hangs off the ctx/app shape app.rs
         // already calls; it draws nothing until that card fills it.
@@ -330,11 +392,36 @@ impl eframe::App for App {
         // it). Wiring only: the module owns all its state.
         autosave::show(ui.ctx(), self);
 
+        // UI-H2 UI-KEYMAP: the `?` overlay and footer hints. `poll` ran
+        // before the doc panel above (its Escape wins only while its own
+        // overlay is open); the overlay is drawn last so it sits above every
+        // other layer. Pure context-store wiring; nothing here mutates a
+        // document.
+        panels::keymap::overlay(ui.ctx());
+
+        // UI-H3 UI-TOOLBAR: the customise overlay (add / remove / reorder /
+        // reset). Drawn at top level like the keymap overlay so its Area is
+        // never clipped by a region rect; closed it draws nothing.
+        panels::toolbar::overlay(ui.ctx());
+
+        // UI-H4 UI-PREFS: the preferences overlay (theme, units, autosave
+        // cadence, update-check toggle + one-off disable offer). Drawn at top
+        // level, above the toolbar customise overlay so it never clips and the
+        // offer modal sits above every other layer; closed it draws nothing.
+        panels::prefs::overlay(ui.ctx());
+
+        // UI-H5 UI-ONBOARDING: the first-run guidance overlay (names the three
+        // things that matter, dismissible, never blocks the editor). Drawn at
+        // top level above the other overlays so a fresh profile actually sees
+        // it once; once dismissed or completed it draws nothing and never
+        // reappears (persisted through the settings surface).
+        panels::onboarding::show(ui.ctx());
+
         // The one input table (UI-B1 UI-INPUT-ROUTER) runs LAST so every
         // panel-owned key wins first this frame (palette Ctrl+K, doc panel
-        // Escape + Ctrl+O/S/R, viewport drags); only key presses no panel
-        // claimed reach the router, which resolves them to command tokens and
-        // routes them through the shared registry. It draws nothing, so the
+        // Escape + Ctrl+O/S/R, viewport drags, UI-H2 `?`); only key presses no
+        // panel claimed reach the router, which resolves them to command tokens
+        // and routes them through the shared registry. It draws nothing, so the
         // one-Pane AccessKit contract is untouched.
         input::poll(ui.ctx());
     }

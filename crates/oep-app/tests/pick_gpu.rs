@@ -32,6 +32,10 @@ mod config;
 #[allow(dead_code)]
 mod theme;
 
+#[path = "common/mod.rs"]
+#[allow(dead_code)]
+mod common;
+
 use egui_kittest::kittest::{NodeT, Queryable};
 use egui_kittest::Harness;
 
@@ -194,6 +198,8 @@ fn world_to_screen(cam: &oep_viewer::Camera, p: &Vec3, w: f32, h: f32) -> Option
 /// Build the real app harness with the viewport backend AND the pick surface
 /// both pointed at `scene`, so the pick resolves exactly what is drawn.
 fn harness_with_scene(scene: &oep_viewer::Scene) -> Harness<'static, app::App> {
+    // UI-H0A: one wgpu context per test process (see common/mod.rs).
+    common::ctx();
     let h = Harness::builder()
         .with_size([config::WINDOW_SIZE[0], config::WINDOW_SIZE[1]])
         .build_eframe(|_cc| app::App::new(false));
@@ -358,8 +364,7 @@ fn id_buffer_pick_equals_analytic_ray_pick_for_20_sampled_points() {
     let cam = oep_viewer::Camera::framed(&bounds);
     let (w, h) = (800.0, 600.0);
 
-    let gpu = oep_viewer::gpu::device::acquire()
-        .expect("a GPU adapter is required for the id-buffer acceptance");
+    let gpu = common::ctx().expect("a GPU adapter is required for the id-buffer acceptance");
     let pass = oep_viewer::gpu::idbuffer::IdPass::new(gpu, scene.clone(), cam, 800, 600)
         .expect("id pass resources created");
 

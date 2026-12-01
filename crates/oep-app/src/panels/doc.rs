@@ -84,6 +84,11 @@ struct DocState {
     selected: usize,
     /// Title last pushed to the native title bar (avoid re-sending).
     last_title: String,
+    /// UI-H5: when a harness seam forces the genuinely-empty session, the
+    /// first-frame demo auto-open must not fight it. Production never sets
+    /// this (the shipped binary auto-opens the committed demo STEP whenever it
+    /// is present, exactly as before).
+    no_auto_open: bool,
 }
 
 impl DocState {
@@ -308,9 +313,12 @@ pub fn show(ctx: &egui::Context, app: &mut App) {
     //    frame's actions and the overlay interaction.
     let mut state = read_state(ctx);
 
-    if state.document.is_none() {
+    if state.document.is_none() && !state.no_auto_open {
         // First frame of a fresh session: auto-open the committed demo STEP
         // and restore the persisted recent list from the config directory.
+        // (UI-H5: `no_auto_open` lets a harness seam observe the genuinely
+        // empty session the shipped binary reaches when no demo STEP is
+        // present; production never sets it.)
         state.recent = doc_io::load_recent(&DocState::config_dir());
         state.open_demo_step();
     }
@@ -389,4 +397,127 @@ pub fn show(ctx: &egui::Context, app: &mut App) {
             }
         }
     }
+
+    // 6. UI-H5 UI-ONBOARDING: the "no document open" empty state. When no
+    //    document is open (a shipped install where the committed demo STEP is
+    //    not present, or a genuinely empty session), the centre of the editor
+    //    must say what it is for and offer the ONE action that fills it - open
+    //    the bundled sample part (which never needs a vault or a network).
+    //    Suppressed while the first-run guidance itself is shown (the guidance
+    //    is the first-run helper; once it is dismissed, this empty state takes
+    //    its place). Draws nothing when a document is open.
+    if state.document.is_none() && !super::onboarding::is_shown(ctx) {
+        empty_state_overlay(ctx);
+    }
+}
+
+/// The "no document open" empty state (UI-H5): a non-blocking overlay over the
+/// viewport telling the user what the editor is for and offering the one
+/// action that fills it (open the bundled sample part, offline, no vault).
+fn empty_state_overlay(ctx: &egui::Context) {
+    egui::Area::new(egui::Id::unique("ui_h5_doc_empty_state"))
+        .order(egui::Order::Foreground)
+        .anchor(egui::Align2::CENTER_TOP, egui::vec2(0.0, 240.0))
+        .constrain(true)
+        .fade_in(false)
+        .show(ctx, |ui| {
+            egui::Frame::popup(ui.style()).show(ui, |ui| {
+                ui.set_width(520.0);
+                ui.with_layout(egui::Layout::top_down(egui::Align::Center), |ui| {
+                    ui.label(theme::heading(theme::mode_of(ui), "No document open").size(15.0));
+                    ui.add_space(6.0);
+                    ui.label(
+                        egui::RichText::new(
+                            "This is where your part appears. Open the sample part to see \
+                             a ready-made part and a drawing sheet in one click.",
+                        )
+                        .weak()
+                        .size(12.0),
+                    );
+                    ui.add_space(10.0);
+                    if ui
+                        .add_sized(
+                            [280.0, 28.0],
+                            egui::Button::new(
+                                egui::RichText::new("Open the sample part").size(13.0),
+                            ),
+                        )
+                        .on_hover_text("Loads the bundled sample part: no vault, no network.")
+                        .clicked()
+                    {
+                        super::onboarding::open_sample_part(ctx);
+                    }
+                    ui.add_space(6.0);
+                    ui.label(
+                        egui::RichText::new("Ctrl+O opens a STEP or .oepdoc from disk")
+                            .weak()
+                            .small(),
+                    );
+                });
+            });
+        });
+}
+
+/// Harness seam: force the genuinely-empty session (no document) so the "no
+/// document open" empty state and the shutdown surface can be observed
+/// deterministically, without touching the demo auto-open path. Mirrors the
+/// seeded-oracle idiom the tree_empty_state suite uses.
+#[allow(dead_code)]
+pub fn set_no_document(ctx: &egui::Context) {
+    let mut state = read_state(ctx);
+    state.document = None;
+    state.file_name = String::new();
+    state.current_hash = 0;
+    // A clean empty session (saved == current) so the tree's honest
+    // no-document check (`name != "Untitled"`) resolves to "No model open"
+    // instead of a dirty star inventing an open document.
+    state.saved_hash = Some(0);
+    state.recent_open = false;
+    state.last_error = None;
+    // Stop the first-frame demo auto-open from fighting the empty session.
+    state.no_auto_open = true;
+    write_state(ctx, &state);
+}
+
+// ---------------------------------------------------------------------------
+// UI-H0B VIEWPORT-SYNC-RECOVERY: the ONE hand-off entry the viewport needs.
+//
+// The crash-recovery gap (G3 Limits) was that recovered content landed only in
+// the VAULT working document; the user was asked to check in a document they
+// could not see. This single function closes it: it makes a canonical document
+// the EDITOR'S current document exactly as if the user had opened that vault
+// item - the doc panel adopts it as its live model, so the native title bar,
+// the status-bar document field and the model-tree header all name it, and the
+// DOC_REPORT_KEY oracle publishes its file name and content hash (the doc
+// panel's report, the sanctioned viewport observable). The recovered content
+// is marked UNSAVED (saved_hash = None, dirty star on), the same
+// unsaved-changes state G3 established.
+//
+// This is the single code path: open-from-vault (`vault::open_item`) and the
+// recovery offer both route through `vault`'s hand-off into this one entry, so
+// the viewport never renders a separate "recovered document" model.
+#[allow(dead_code)]
+pub fn hand_document_to_viewport(
+    ctx: &egui::Context,
+    file_name: &str,
+    canonical_json: &str,
+    unsaved: bool,
+) -> Result<(), String> {
+    let document = oep_import::Document::from_json_pretty(canonical_json)
+        .map_err(|e| format!("oepdoc parse failed: {e}"))?;
+    let hash = doc_io::document_hash(&document);
+    let mut state = read_state(ctx);
+    state.file_name = file_name.to_string();
+    state.document = Some(document);
+    state.current_hash = hash;
+    state.saved_hash = if unsaved { None } else { Some(hash) };
+    state.recent_open = false;
+    state.last_error = None;
+    let title = format!("{} - {}", config::APP_NAME, state.display_name());
+    if title != state.last_title {
+        ctx.send_viewport_cmd(egui::ViewportCommand::Title(title.clone()));
+        state.last_title = title;
+    }
+    write_state(ctx, &state);
+    Ok(())
 }

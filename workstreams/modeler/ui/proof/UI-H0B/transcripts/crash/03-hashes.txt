@@ -1,0 +1,7 @@
+UUGH0B seed: path=workstreams/modeler/ui/proof/UI-H0B/transcripts/crash/00-seed-recovery.json size=498 whole_file_sha256=e197a12c51074a54c5436d1593b21ba28c73f9175d793b7e4451f3497e0a1cfb
+UUGH0B seed: document=CrashPart base_rev=1 saved_at=2026-11-29T00:00:00Z doc_sha256=f3e3081573a7cb3a81f7ebd89900e0e9d5f807209b15e3e1484aa0fee79c5fc4 recomputed=f3e3081573a7cb3a81f7ebd89900e0e9d5f807209b15e3e1484aa0fee79c5fc4 -> MATCH
+UUGH0B run1: path=workstreams/modeler/ui/proof/UI-H0B/transcripts/crash/01-run1-recovery.json size=549 whole_file_sha256=2448b175579b2c46f93012b6f6a6f8a16ef652960ffcd063ea85bb1a57d116d1
+UUGH0B run1: document=CrashPart base_rev=1 saved_at=2026-11-29T20:34:51Z doc_sha256=dd2db4769d62623875c7429f478f7e7cff6e6daf8f025e537cb88397ac6f06af recomputed=dd2db4769d62623875c7429f478f7e7cff6e6daf8f025e537cb88397ac6f06af -> MATCH
+UUGH0B run2: path=workstreams/modeler/ui/proof/UI-H0B/transcripts/crash/02-run2-recovery.json size=549 whole_file_sha256=1244cc47a12172a1b13719f4000c37b3cb0c1bf96ef36307817c0c50f9d7ad9d
+UUGH0B run2: document=CrashPart base_rev=1 saved_at=2026-11-29T20:35:02Z doc_sha256=dd2db4769d62623875c7429f478f7e7cff6e6daf8f025e537cb88397ac6f06af recomputed=dd2db4769d62623875c7429f478f7e7cff6e6daf8f025e537cb88397ac6f06af -> MATCH
+UUGH0B HASHEQ recovered(run2).doc_sha256=dd2db4769d62623875c7429f478f7e7cff6e6daf8f025e537cb88397ac6f06af == autosave(run1).doc_sha256=dd2db4769d62623875c7429f478f7e7cff6e6daf8f025e537cb88397ac6f06af -> TRUE

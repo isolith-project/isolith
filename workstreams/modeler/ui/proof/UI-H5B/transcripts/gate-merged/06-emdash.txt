@@ -1,0 +1,7 @@
+# em-dash guard (leg 6): owned src+test files
+# rc is the LAST line
+crates/oep-app/src/panels/tree.rs: 0 em-dashes
+crates/oep-app/tests/tree_empty_state.rs: 0 em-dashes
+crates/oep-app/tests/tree_binding.rs: 0 em-dashes
+EMDASH_COUNT=0
+LEG6_EMDASH_RC=0

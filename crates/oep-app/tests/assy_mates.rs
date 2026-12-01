@@ -38,6 +38,10 @@ mod config;
 #[allow(dead_code)]
 mod theme;
 
+#[path = "common/mod.rs"]
+#[allow(dead_code)]
+mod common;
+
 use egui_kittest::kittest::Queryable;
 use egui_kittest::Harness;
 
@@ -59,6 +63,8 @@ const FIXTURE_MODEL: &str =
 /// the region - it never reshapes it.
 fn seeded_harness() -> Harness<'static, app::App> {
     let json = FIXTURE_MODEL.to_string();
+    // UI-H0A: one wgpu context per test process (see common/mod.rs).
+    common::ctx();
     Harness::builder()
         .with_size([1280.0, 1800.0])
         .with_context_setup(move |ctx| {

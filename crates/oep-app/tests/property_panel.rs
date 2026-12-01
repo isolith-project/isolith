@@ -36,6 +36,10 @@ mod config;
 #[allow(dead_code)]
 mod theme;
 
+#[path = "common/mod.rs"]
+#[allow(dead_code)]
+mod common;
+
 // The exact properties-panel source the app compiles, included here so the
 // acceptance computes the widget rects, the oracle keys, the validation rule
 // and the expected volume from the app's own code (the same `#[path]` copy
@@ -81,6 +85,8 @@ type Snapshot = (f64, f64, f64, f64, f64, f64, f64, u64);
 /// `json` (a canonical `.oepdoc`) BEFORE the first frame.
 fn seeded_harness(json: &str) -> Harness<'static, app::App> {
     let json = json.to_string();
+    // UI-H0A: one wgpu context per test process (see common/mod.rs).
+    common::ctx();
     Harness::builder()
         .with_size([config::WINDOW_SIZE[0], config::WINDOW_SIZE[1]])
         .with_context_setup(move |ctx| {

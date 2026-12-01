@@ -1,0 +1,19 @@
+{
+  "old_sha256": "08a6c2971a4718dc0f5b2ad6591d27bd7352f6e55abc5d4fc2f13b24e3cc46e8",
+  "new_sha256": "0700f5ceaefdd380494df53360330f326d8b85c2fd722c010bad260b2ca913c4",
+  "moved_pixels": 124608,
+  "total_pixels": 1024000,
+  "moved_percent": 12.169,
+  "bbox_x": [
+    1,
+    875
+  ],
+  "bbox_y": [
+    88,
+    311
+  ],
+  "components": [
+    "left tree column: wave-C note removed, rows shifted up (this card)",
+    "centre viewport band: UI-H5 first-run guidance overlay present in the new frame, absent from the UI-H4-era golden"
+  ]
+}

@@ -1,0 +1,7 @@
+# git ls-remote github wave/ui-h   (remote read-back)
+33c7c4b6aea35c487c8f6b9af3112fbb1eab2349	refs/heads/wave/ui-h
+
+# git rev-parse HEAD   (local merge head)
+33c7c4b6aea35c487c8f6b9af3112fbb1eab2349
+
+# local HEAD == remote wave/ui-h, verified.

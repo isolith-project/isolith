@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Isolith
+Comment=Parametric CAD modeler and 3D drawing editor
+Exec=isolith
+Icon=isolith
+Categories=Graphics;Engineering;
+StartupWMClass=Isolith 0.1.0
+Terminal=false

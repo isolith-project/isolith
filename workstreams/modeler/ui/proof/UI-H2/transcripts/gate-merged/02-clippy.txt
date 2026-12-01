@@ -1,0 +1,3 @@
+    Checking oep-shell v0.1.0 (/home/r1a/isolith-main/.worktrees/ui-h2/crates/oep-shell)
+    Checking oep-app v0.1.0 (/home/r1a/isolith-main/.worktrees/ui-h2/crates/oep-app)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.09s

@@ -16,6 +16,8 @@ browser with no external assets.
     admin-guide.html      online + air-gap install, TLS, backup, DR, update posture
     format-matrix.html    the honest format capability table (rendered)
     format-matrix.json    machine-checkable copy of the table + truth anchors
+    editor.html           what the editor is, the eight waves that built it, and
+                          the honest parity table (same words as the scope register)
     downloads.html        desktop downloads page (rows rendered from downloads.json)
     downloads.json        machine-readable downloads manifest (schema isolith.
                           downloads-manifest.v1: platform, artifact, version,

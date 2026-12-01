@@ -1,0 +1,23 @@
+UI-H6A landing record
+=====================
+Branch: ui/h6a-installers (feature) -> merge-UI-H6A -> github/wave/ui-h
+Feature head: 6cb3dc8 (proof: six-leg gate transcripts)
+Merge commit: c9dc6416c762bf0739146ebbbcd70175342026ca (no-ff)
+Merge parents: f3e065f (wave/ui-h base) + 6cb3dc8 (feature head)
+
+git fetch github
+  github/wave/ui-h before merge == f3e065f (base unchanged)
+  github/main             == 42bc2610 (untouched, as prior cards recorded)
+
+git switch -c merge-UI-H6A github/wave/ui-h
+git merge --no-ff ui/h6a-installers    # clean, no conflicts
+git push github HEAD:wave/ui-h         # f3e065f..c9dc641
+
+read back:
+  local  HEAD: c9dc6416c762bf0739146ebbbcd70175342026ca
+  remote wave: c9dc6416c762bf0739146ebbbcd70175342026ca
+  READBACK_MATCH
+  github/main: 42bc26109e2f37b8b9467921d4e05268bda2523d (untouched)
+
+Merged tree == gated feature tree (git diff --stat empty): the six-leg gate
+run on feature head 6cb3dc8 applies to the merged head c9dc641 unchanged.

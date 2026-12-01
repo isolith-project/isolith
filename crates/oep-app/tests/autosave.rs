@@ -34,6 +34,10 @@ mod config;
 #[allow(dead_code)]
 mod theme;
 
+#[path = "common/mod.rs"]
+#[allow(dead_code)]
+mod common;
+
 use std::net::TcpListener;
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
@@ -51,6 +55,10 @@ use oep_pdm::adapter::PdmAdapter;
 const AUTOSAVE_REPORT_KEY: &str = "ui_g3_autosave_report";
 /// The vault panel's `String` report oracle key (must match `vault.rs`).
 const VAULT_REPORT_KEY: &str = "ui_g1_vault_report";
+/// The doc panel's `String` report oracle key (must match `doc.rs`); the doc
+/// panel is the viewport's current-document surface, so its report is the
+/// sanctioned "what the viewport sees" observable for UI-H0B.
+const DOC_REPORT_KEY: &str = "ui_a7_doc_report";
 /// The holder override key (must match `vault.rs`).
 const HOLDER_KEY: &str = "ui_g1_vault_holder";
 
@@ -215,6 +223,40 @@ fn v_report(harness: &Harness<'_, app::App>) -> String {
         .unwrap_or_default()
 }
 
+/// Read the doc panel oracle through the shared context (the viewport's
+/// current-document surface: file name, dirty, hash, body/feature counts).
+fn d_report(harness: &Harness<'_, app::App>) -> String {
+    harness
+        .ctx
+        .data(|d| d.get_temp::<String>(egui::Id::unique(DOC_REPORT_KEY)))
+        .unwrap_or_default()
+}
+
+/// UI-H0B viewport assertion: the doc panel (the viewport's current document)
+/// holds `name` with a dirty star, and its content hash equals the vault's
+/// `working_hash` (both FNV over the same canonical bytes), proving the
+/// viewport and the vault agree on the recovered document. Returns the quoted
+/// doc report for the proof.
+fn assert_viewport_holds(harness: &Harness<'_, app::App>, name: &str) -> String {
+    let d = d_report(harness);
+    let dirty_star = format!("{name} *");
+    assert_eq!(
+        field(&d, "file"),
+        Some(dirty_star.as_str()),
+        "doc panel (viewport) names the recovered document with a dirty star: {d}"
+    );
+    assert_eq!(field(&d, "dirty"), Some("true"), "{d}");
+    let v = v_report(harness);
+    let working_hash = field(&v, "working_hash").unwrap_or("missing_working_hash");
+    assert_eq!(
+        field(&d, "hash"),
+        Some(working_hash),
+        "viewport content hash equals the vault working hash (screen == vault):\nd={d}\nv={v}"
+    );
+    println!("UUG3VIEWPORT {d}");
+    d
+}
+
 /// A labeled UI node exists on this frame.
 fn has_label_containing(harness: &Harness<'_, app::App>, sub: &str) -> bool {
     harness.query_all_by_label_contains(sub).next().is_some()
@@ -350,6 +392,8 @@ fn open_vault_panel(harness: &mut Harness<'_, app::App>) {
 /// env guard already held by the caller).
 fn harness_with(holder: &str) -> Harness<'static, app::App> {
     let holder = holder.to_string();
+    // UI-H0A: one wgpu context per test process (see common/mod.rs).
+    common::ctx();
     Harness::builder()
         .with_size([1280.0, 1500.0])
         .with_context_setup(move |ctx| {
@@ -433,6 +477,26 @@ fn crash_kill9_recover_restores_content_with_equal_hash() {
         h.run();
         connect_via_ui(&mut h, &srv.base);
         click_label(&mut h, "Open CrashPart");
+
+        // UI-H0B: an open FROM THE VAULT also reaches the viewport (the same
+        // hand-off a recovery restore uses): the doc panel names the opened
+        // file (clean, no star, because it is the opened revision) and its
+        // content hash equals the vault working hash for the same bytes.
+        let d_open = d_report(&h);
+        assert_eq!(
+            field(&d_open, "file"),
+            Some("CrashPart.oepdoc"),
+            "doc panel (viewport) names the opened vault document: {d_open}"
+        );
+        assert_eq!(field(&d_open, "dirty"), Some("false"), "{d_open}");
+        let v_open = v_report(&h);
+        assert_eq!(
+            field(&d_open, "hash"),
+            field(&v_open, "working_hash"),
+            "viewport content hash equals the vault hash on open: {d_open}\n{v_open}"
+        );
+        println!("UUG3H0BOPEN viewport holds opened doc:\n{d_open}\n{v_open}");
+
         set_edit_text_input(&mut h, "crash-edited-A");
         click_label(&mut h, "Apply edit");
 
@@ -517,6 +581,13 @@ fn crash_kill9_recover_restores_content_with_equal_hash() {
         "vault revision untouched: {v}"
     );
 
+    // UI-H0B VIEWPORT-SYNC-RECOVERY: the recovered document now appears in
+    // the VIEWPORT (the doc panel), not only in the vault working set. The doc
+    // panel names the recovered file with a dirty star and its content hash
+    // equals the vault working hash for the same bytes (screen == vault).
+    let viewport = assert_viewport_holds(&h, "CrashPart.oepdoc");
+    println!("UUG3H0BVIEWPORT after restore:\n{viewport}\n{v}");
+
     // A fresh autosave of the recovered content: its hash must equal the
     // autosave hash (the crash-recovery hash equality is the acceptance).
     app::autosave::autosave_now(&h.ctx);
@@ -535,6 +606,57 @@ fn crash_kill9_recover_restores_content_with_equal_hash() {
     assert_eq!(
         sha_from_file, sha1,
         "file-level doc_sha256 equals the quoted hash"
+    );
+
+    // UI-H0B acceptance 3: the dirty-close guard treats the RECOVERED
+    // document as dirty - closing the app after recovery still prompts and
+    // still names the recovered document. Cancel keeps the app open.
+    app::autosave::request_close(&h.ctx);
+    h.step();
+    h.step();
+    let a = a_report(&h);
+    assert_eq!(field(&a, "close_guard"), Some("1"), "{a}");
+    assert_eq!(
+        field(&a, "close_guard_document"),
+        Some("CrashPart"),
+        "the guard names the recovered document: {a}"
+    );
+    click_label(&mut h, "Cancel");
+    let a = a_report(&h);
+    assert_eq!(field(&a, "close_guard"), Some("0"), "{a}");
+    assert_eq!(field(&a, "event"), Some("close_cancelled"), "{a}");
+    println!("UUG3H0BGUARD recovered_doc_dirty=1 close_guard_document=CrashPart");
+
+    // UI-H0B acceptance: check in the recovered content and quote the
+    // published revision with the SAME sha256 as the recovered content, so
+    // the screen and the vault agree (the viewport holds the recovered doc,
+    // and the vault's next revision is those same bytes).
+    let v_before = v_report(&h);
+    assert_eq!(
+        field(&v_before, "connected"),
+        Some("true"),
+        "session B is connected to the live service: {v_before}"
+    );
+    open_vault_panel(&mut h);
+    click_label(&mut h, "Check in");
+    for _ in 0..4 {
+        h.step();
+    }
+    let v = v_report(&h);
+    let checked_in = field(&v, "checked_in").unwrap_or("-").to_string();
+    assert!(checked_in.starts_with("CrashPart@"), "{v}");
+    let rev = checked_in.rsplit('@').next().unwrap_or("");
+    assert_eq!(rev, "2", "{v}");
+    let mut raw = PdmAdapter::new(&srv.base).unwrap();
+    let opened = raw.open_from_pdm("CrashPart").unwrap();
+    assert_eq!(opened.rev, "2");
+    let published_sha = oep_shell::sha256::sha256_hex(&opened.bytes);
+    assert_eq!(
+        published_sha, sha1,
+        "the published revision's sha256 equals the recovered content sha256"
+    );
+    println!(
+        "UUG3H0BCHECKIN rev=2 published_sha256={published_sha} == recovered_sha256={sha1} (screen and vault agree)"
     );
 }
 
@@ -752,6 +874,24 @@ fn offline_autosave_then_recovery_then_checkin_publishes_recovered_content() {
     click_label(&mut h, "Restore");
     let a = a_report(&h);
     assert_eq!(field(&a, "dirty"), Some("1"), "{a}");
+    // UI-H0B acceptance 4 (offline): the recovered document reaches the
+    // VIEWPORT even while the vault service is down, and the disconnected
+    // state is reported with the edit kept.
+    let viewport_offline = assert_viewport_holds(&h, "OfflinePart.oepdoc");
+    let v_offline = v_report(&h);
+    assert_eq!(
+        field(&v_offline, "connected"),
+        Some("false"),
+        "disconnected state reported: {v_offline}"
+    );
+    assert_eq!(
+        field(&v_offline, "working_editable"),
+        Some("1"),
+        "still editable offline: {v_offline}"
+    );
+    println!(
+        "UUG3H0BOFFLINE viewport holds recovered doc while disconnected:\n{viewport_offline}\n{v_offline}"
+    );
     app::autosave::autosave_now(&h.ctx);
     let a = a_report(&h);
     let recovered_sha = field(&a, "autosave_sha256").unwrap_or("").to_string();

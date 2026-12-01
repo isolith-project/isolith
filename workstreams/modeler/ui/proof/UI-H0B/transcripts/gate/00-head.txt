@@ -1,0 +1,5 @@
+# UI-H0B full gate on the merged head (merge-UI-H0B onto wave/ui-h)
+# head: 210d73573b0124c4adceeaf4d872faea2dc4cf36
+# github/wave/ui-h == 210d73573b0124c4adceeaf4d872faea2dc4cf36
+# rustc/cargo: rustc 1.98.1 (48a229cea 2026-09-01), cargo 1.98.1 (797e8a9bc 2026-08-05)
+# date: 2026-11-29T12:51:46-08:00
