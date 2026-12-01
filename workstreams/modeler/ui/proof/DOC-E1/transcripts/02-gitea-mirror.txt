@@ -1,0 +1,19 @@
+DOC-E1 Gitea mirror read-backs, run on 2026-12-01 (PST) after `git fetch gitea`.
+Mirror host: http://192.168.0.101:3200/isolith/isolith.git (remote `gitea`).
+
+Gitea mirror main (at the time of verification, before this card's PR merged):
+$ git ls-remote gitea 'refs/heads/main'
+27cb4b62984e1cd2c3780baab855983e6f2de542	refs/heads/main
+
+Gitea mirror tag wave-ui-e (annotated object + peeled):
+$ git ls-remote gitea 'refs/tags/wave-ui-e'
+166e0b05488f52bc3d5381fd6d562a16bfcfbb38	refs/tags/wave-ui-e
+$ git ls-remote gitea 'refs/tags/wave-ui-e^{}'
+5f8d9db35ab70670ac22bd87806ef23d2679e1fd	refs/tags/wave-ui-e^{}
+
+Local tag object equals the mirror tag object:
+$ git rev-parse wave-ui-e^{tag}
+166e0b05488f52bc3d5381fd6d562a16bfcfbb38   (MATCH: mirror tag object == local)
+
+Post-merge mirror read-back (new main sha after the PR merged) appended as
+transcripts/03-post-merge.txt after landing.
