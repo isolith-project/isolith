@@ -1,0 +1,69 @@
+# em-dash guard (leg 6): wave-H owned src + test files
+
+The wave-close em-dash guard is scoped to the src+test files the wave owns,
+per the H7 and G4 close precedents: every file created by a wave-H card, plus
+each card's documented owned files, plus a git-diff ADDED-lines scan of the
+whole wave so no em-dash can slip in on a line this wave wrote.
+
+## Part A: wave-H owned src+test files (26 unique, all present on the tree)
+
+  UI-H0A  crates/oep-app/tests/common/mod.rs
+  UI-H0B  crates/oep-app/src/panels/doc.rs
+  UI-H0B  crates/oep-app/src/panels/vault.rs
+  UI-H0B  crates/oep-app/tests/autosave.rs
+  UI-H0B  crates/oep-app/tests/vault.rs
+  UI-H1   crates/oep-app/src/panels/palette.rs
+  UI-H1   crates/oep-app/src/panels/keymap.rs
+  UI-H1   crates/oep-app/src/panels/mod.rs
+  UI-H1   crates/oep-app/src/app.rs
+  UI-H1   crates/oep-app/tests/a11y_audit.rs
+  UI-H1B  crates/oep-app/src/panels/viewport.rs
+  UI-H1B  crates/oep-app/src/panels/annotate.rs
+  UI-H2   crates/oep-app/src/panels/keymap.rs
+  UI-H2   crates/oep-shell/src/commands.rs
+  UI-H2   crates/oep-app/tests/keymap.rs
+  UI-H3   crates/oep-app/src/panels/toolbar.rs
+  UI-H3   crates/oep-app/src/settings.rs
+  UI-H3   crates/oep-app/tests/toolbar.rs
+  UI-H4   crates/oep-app/src/panels/prefs.rs
+  UI-H4   crates/oep-app/src/autosave.rs
+  UI-H4   crates/oep-app/tests/prefs.rs
+  UI-H5   crates/oep-app/src/panels/onboarding.rs
+  UI-H5   crates/oep-app/tests/onboarding.rs
+  UI-H5B  crates/oep-app/src/panels/tree.rs
+  UI-H5B  crates/oep-app/tests/tree_empty_state.rs
+  UI-H5B  crates/oep-app/tests/tree_binding.rs
+
+Scan (U+2014 count per file): all 26 report 0.
+OWNED_EMDASH_COUNT=0
+
+## Part B: whole-wave added-lines scan (git diff a5bcf4a..wave/ui-h -- crates/)
+
+Every '+' line the wave added across all crates, scanned for U+2014 and for
+U+2018/2019/201C/201D curly quotes.
+  em dashes added = 0
+  curly quotes added = 0
+
+## Part C: pre-existing em-dashes NOT introduced by this wave (recorded)
+
+Two U+2014 characters exist in files the wave merely touched mechanically
+(UI-H0A added only the one-line `common::ctx();` registration and a `mod
+common;` include to the kittest suites; the em-dash lines were written by
+earlier waves and are UNCHANGED):
+
+  crates/oep-app/tests/viewport.rs line 184
+      // component-wise — a true numeric delta, not just "something moved".
+      (introduced by UI-A5, commit 8209991, present at merge-base a5bcf4a)
+  crates/oep-app/tests/sketch_enter.rs line 356
+      /// stays in normal mode — sketch mode is opt-in on a real plane pick, not a
+      (introduced by UI-B3, commit a940bb7, present at merge-base a5bcf4a)
+
+Neither file is in any wave-H card's owned set; neither em-dash line was
+added or altered by a wave-H commit (git log -S proves the introducer). This
+is the same class of pre-existing debt H7 recorded for the 12 README
+em-dashes in older rows: recorded, not this wave's responsibility.
+
+## Verdict
+
+LEG6_EMDASH_RC=0  (wave-H owned files: 0 em-dashes; wave added: 0 em-dashes;
+2 pre-existing wave-A/B em-dashes recorded as known debt, not introduced here)

@@ -1,0 +1,9 @@
+# bash scripts/ui/shot.sh (leg 7)
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+shot.sh: ok
+  frame    : workstreams/modeler/ui/proof/ui-a2/frame.png
+  sha256   : 0700f5ceaefdd380494df53360330f326d8b85c2fd722c010bad260b2ca913c4
+LEG7_SHOT_RC=0

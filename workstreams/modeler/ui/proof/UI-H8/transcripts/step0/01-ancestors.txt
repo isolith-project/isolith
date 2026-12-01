@@ -1,0 +1,38 @@
+UI-H8 wave-close: Stage 1 ancestry audit against github/wave/ui-h (fbad8c9)
+
+The wave head fbad8c9 is the UI-H7 landing record on top of the H6A merge.
+Each of the eleven wave-H cards recorded a feature branch at its close; each
+branch tip must be an ancestor of the wave head, proving no card evidence is
+stranded on an unmerged branch.
+
+Check: git merge-base --is-ancestor <tip> github/wave/ui-h
+Exit 0 = ancestor (pass), 1 = not ancestor (fail).
+
+UI-H0A | branch ui/h0a-gate-fix-kittest | tip 31d158e | is-ancestor of wave/ui-h: exit 0
+UI-H0B | branch ui/h0b-viewport-sync-recovery | tip c1e3695 | is-ancestor of wave/ui-h: exit 0
+UI-H1 | branch ui/h1-a11y-audit | tip 9bebf9e | is-ancestor of wave/ui-h: exit 0
+UI-H1B | branch ui/h1b-a11y-names | tip e38df7a | is-ancestor of wave/ui-h: exit 0
+UI-H2 | branch ui/h2-keymap | tip 20b8c4e | is-ancestor of wave/ui-h: exit 0
+UI-H3 | branch ui/h3-toolbar | tip 313aec9 | is-ancestor of wave/ui-h: exit 0
+UI-H4 | branch ui/h4-prefs | tip d800d56 | is-ancestor of wave/ui-h: exit 0
+UI-H5 | branch ui/h5-onboarding | tip b7217ef | is-ancestor of wave/ui-h: exit 0
+UI-H5B | branch ui/h5b-tree-binding | tip a221f39 | is-ancestor of wave/ui-h: exit 0
+UI-H6A | branch ui/h6a-installers | tip 6cb3dc8 | is-ancestor of wave/ui-h: exit 0
+UI-H7 | branch ui/h7-parity-closeout | tip 7a6ee61 | is-ancestor of wave/ui-h: exit 0
+
+Result: 11/11 branches are ancestors of github/wave/ui-h. No card branch is
+missing from the wave; none was superseded. Each no-ff merge onto the wave
+has its second parent exactly at the recorded feature tip, cross-checked
+below and confirmed equal to the audited tip (string identical):
+
+UI-H0A | merge 33c7c4b | branch ui/h0a-gate-fix-kittest | second parent 31d158e
+UI-H0B | merge 210d735 | branch ui/h0b-viewport-sync-recovery | second parent c1e3695
+UI-H1 | merge 03fab19 | branch ui/h1-a11y-audit | second parent 9bebf9e
+UI-H1B | merge 2b0fab4 | branch ui/h1b-a11y-names | second parent e38df7a
+UI-H2 | merge 290db14 | branch ui/h2-keymap | second parent 20b8c4e
+UI-H3 | merge 30c4b05 | branch ui/h3-toolbar | second parent 313aec9
+UI-H4 | merge f36f74e | branch ui/h4-prefs | second parent d800d56
+UI-H5 | merge 9a365ab | branch ui/h5-onboarding | second parent b7217ef
+UI-H5B | merge 8a96bda | branch ui/h5b-tree-binding | second parent a221f39
+UI-H6A | merge c9dc641 | branch ui/h6a-installers | second parent 6cb3dc8
+UI-H7 | merge 2aab639 | branch ui/h7-parity-closeout | second parent 7a6ee61
