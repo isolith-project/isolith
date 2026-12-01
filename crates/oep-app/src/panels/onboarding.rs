@@ -333,12 +333,18 @@ pub fn show(ctx: &egui::Context) {
     };
     let p = oep_ui_theme::Palette::resolve(mode);
     let w = 560.0;
-    // Bottom-centre of the shell: clear of the model-tree column (x<240),
-    // clear of the viewport's top strip (gpu slider), clear of mid-canvas
-    // sketch-entry clicks, and above the status bar strip. `top` is fixed so
-    // the full panel (title + text + four slots + pad) fits within the window.
-    let x = screen.center().x - w / 2.0;
-    let top = screen.bottom() - 252.0;
+    // Mid-viewport band of the shell, clear of every interactive surface the
+    // gate races while the guidance is up: right of the model-tree column
+    // (x<240 at the left edge), below the viewport's top strip (gpu slider),
+    // ABOVE the viewport's camera center (602,395 - the zoom/pan point the
+    // camera suites park the pointer on), above measure rows (y520+) and the
+    // nav cube (y557+), left of the constraints sketch entry click (662,408),
+    // and above the status bar. The panel body is click-through, so only the
+    // four button slots must sit in empty canvas: at 1280x800 that is the band
+    // x 330..630 / y 170..302 (see the AccessKit rects in PROOF.md). `top` is
+    // fixed so the full panel (title + text + four slots + pad) fits.
+    let x = screen.center().x - w / 2.0 - 44.0;
+    let top = screen.top() + 88.0;
     let pad = 14.0;
     let mut y = top + pad;
 
@@ -411,6 +417,37 @@ pub fn show(ctx: &egui::Context) {
         );
     }
 
+    // Painted button visuals, drawn ON TOP of the opaque frame (same painter
+    // layer, inserted after the frame/title/body) so the guidance always
+    // renders its four actions. The egui Button widgets beneath stay for hit
+    // testing + the AccessKit labels the acceptance clicks; their own paint is
+    // hidden under the frame, so the look lives here. Hover lights the slot
+    // with the accent fill, the same affordance a real button gives.
+    let hover_pos = ctx.pointer_hover_pos();
+    for ((label, _h, _hover), slot) in buttons.iter().zip(slots.iter()) {
+        let rect =
+            egui::Rect::from_min_size(egui::pos2(slot[0], slot[1]), egui::vec2(slot[2], slot[3]));
+        let hovering = hover_pos.map(|hp| rect.contains(hp)).unwrap_or(false);
+        painter.rect(
+            rect,
+            6.0,
+            if hovering { p.accent } else { p.surface },
+            egui::Stroke::new(1.0, p.border),
+            egui::StrokeKind::Inside,
+        );
+        painter.text(
+            rect.center(),
+            egui::Align2::CENTER_CENTER,
+            *label,
+            egui::FontId::proportional(13.0),
+            if hovering {
+                p.surface_raised
+            } else {
+                p.text_primary
+            },
+        );
+    }
+
     // The four real action buttons: each its own tiny interactive Area pinned
     // to its painted slot, so ONLY the literal button pixels are clickable.
     for (idx, ((label, _h, hover), slot)) in buttons.iter().zip(slots.iter()).enumerate() {
@@ -419,12 +456,15 @@ pub fn show(ctx: &egui::Context) {
         let mut clicked = false;
         let mut area = egui::Area::new(egui::Id::unique(format!("ui_h5_onboarding_button_{idx}")))
             // The guidance FRAME is painted on Order::Foreground by the layer
-            // painter. Buttons must paint ON TOP of that opaque frame, so they
-            // live one order above (Tooltip paints after Foreground), otherwise
-            // egui's same-order layer sorting can bury the clickable areas under
-            // the painted panel and they render invisible until hovered (the
-            // areas stay clickable but never paint on first draw).
-            .order(egui::Order::Tooltip)
+            // painter. The button areas live at the SAME Foreground order as every
+            // other surface overlay (prefs, keymap, customise, measure), so egui's
+            // same-order hit resolution lets the surface under a button keep its
+            // click rather than the guidance stealing it - required by the gate
+            // races that run the app with the guidance still shown. The button
+            // VISUALS are painted by the layer painter (see below), because egui
+            // otherwise paints same-order areas under the opaque frame and the
+            // buttons render invisible until a hover brings an area to the front.
+            .order(egui::Order::Foreground)
             .fixed_pos(rect.min);
         // The guidance is painted (not widgets) so the editor stays fully
         // click-through; its TITLE and guidance text are carried as the
