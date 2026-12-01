@@ -1,0 +1,37 @@
+DOC-E1 landing-value verification, run on 2026-12-01 (PST) in the doc-e1 worktree after `git fetch github gitea`.
+
+PR #42 merge commit (subject, full hash, parents):
+$ git log -1 --format='%H%n%s%nparents: %P' a68505d
+a68505da10107ad8ff8756cf242a83a82591f6d7
+Merge pull request #42 from isolith-project/checkpoint/wave-ui-e-1a1c0f1
+parents: a4cd2db683a8663c4b9442c56ee7273ab09ef271 5f8d9db35ab70670ac22bd87806ef23d2679e1fd
+
+Checkpoint 5f8d9db IS an ancestor of github/main:
+$ git merge-base --is-ancestor 5f8d9db github/main && echo TRUE
+TRUE
+
+Old figure 41fc910 is NOT an ancestor of github/main:
+$ git merge-base --is-ancestor 41fc910 github/main && echo TRUE || echo FALSE
+FALSE
+
+Both commits are the same message + same parents (41fc910 is the pre-amend version):
+$ git log -1 --format='%H%n%s%nparents: %P' 41fc910^{commit}
+41fc9104b788b3af786042c210c91f35d1f96380
+checkpoint(wave-ui-e): assembly lane - cards UI-E1..UI-E6
+parents: a4cd2db683a8663c4b9442c56ee7273ab09ef271 6b61b90d108484b2822bda3e986736b90a7381a5
+$ git log -1 --format='%H%n%s%nparents: %P' 5f8d9db^{commit}
+5f8d9db35ab70670ac22bd87806ef23d2679e1fd
+checkpoint(wave-ui-e): assembly lane - cards UI-E1..UI-E6
+parents: a4cd2db683a8663c4b9442c56ee7273ab09ef271 6b61b90d108484b2822bda3e986736b90a7381a5
+
+Tag wave-ui-e is an annotated tag object peeling to 5f8d9db:
+$ git rev-parse wave-ui-e^{tag}
+166e0b05488f52bc3d5381fd6d562a16bfcfbb38
+$ git rev-parse wave-ui-e^{}
+5f8d9db35ab70670ac22bd87806ef23d2679e1fd
+$ git cat-file -t wave-ui-e
+tag
+
+Next wave branch wave/ui-f forks at a68505d (the landing merge):
+$ git merge-base a68505d github/wave/ui-f
+a68505da10107ad8ff8756cf242a83a82591f6d7

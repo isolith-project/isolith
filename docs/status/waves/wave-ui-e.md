@@ -36,18 +36,20 @@ nav-cube branch) IS an ancestor of the wave head (audit
   tree is byte-identical to the wave tree; `git diff --stat` HEAD vs
   `github/wave/ui-e` is empty. The six-leg gate therefore measures the same
   tree as the checkpoint merged head.
-- Landing: PR #<PR> merged as `<MAIN>` (`github/main`), annotated tag `wave-ui-e`
-  (`<TAG>`) -> checkpoint `41fc9104b788b3af786042c210c91f35d1f96380`, Gitea
-  mirror fast-forwarded to `<MAIN>` with the tag, and `github/wave/ui-f`
-  created at `<MAIN>`. Transcripts
-  `proof/UI-E5/transcripts/landing/`.
+- Landing: PR #42 merged as `a68505d` (`github/main`), annotated tag `wave-ui-e`
+  (`166e0b05`, peeling to `5f8d9db`) -> checkpoint `5f8d9db`, Gitea
+  mirror fast-forwarded to `a68505d` with the tag, and `github/wave/ui-f`
+  created at `a68505d`. Transcripts
+  `proof/UI-E5/transcripts/landing/`. (The earlier checkpoint
+  `41fc9104b788b3af786042c210c91f35d1f96380` was the pre-amend commit;
+  `5f8d9db` is the amended commit actually on main.)
 - The UI-E5 record (this file, the README row, `proof/UI-E5/`) is folded into
   the single checkpoint commit and re-committed onto the wave branch, per the
   wave-close convention.
 
 ## Full gate on the checkpoint merged head
 
-Checkpoint merged head: `41fc9104b788b3af786042c210c91f35d1f96380`, parents
+Checkpoint merged head: `5f8d9db`, parents
 `a4cd2db` (github/main) + `6b61b90` (wave/ui-e head). Transcripts in
 `workstreams/modeler/ui/proof/UI-E5/transcripts/checkpoint-merged-head/`:
 
