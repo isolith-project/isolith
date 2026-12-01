@@ -1,0 +1,20 @@
+== selfcheck: desktop entry ==
+  [ok] desktop-file-validate clean
+== selfcheck: hicolor icons ==
+  [ok] packaging/appimage/icons/hicolor/64x64/apps/isolith.png
+  [ok] packaging/appimage/icons/hicolor/128x128/apps/isolith.png
+  [ok] packaging/appimage/icons/hicolor/256x256/apps/isolith.png
+  [ok] packaging/appimage/icons/hicolor/512x512/apps/isolith.png
+== selfcheck: shell syntax ==
+  [ok] packaging/appimage/build-appimage.sh
+  [ok] packaging/windows/build-msi.sh
+  [ok] packaging/appimage/generate-icons.py
+  [ok] scripts/build-installers.sh
+== selfcheck: wix source well-formed ==
+  [ok] isolith.wxs well-formed XML
+== selfcheck: license payloads exist ==
+  [ok] LICENSE
+  [ok] LICENSE-APACHE
+  [ok] LICENSE-AGPL
+  [ok] NOTICE
+SELFCHECK_OK

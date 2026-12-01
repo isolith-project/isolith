@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+# AppImage runtime entry (AppImageKit AppRun contract): run the bundled
+# release binary straight through from where AppImage mounted it.
+set -eu
+exec "$APPDIR/usr/bin/isolith" "$@"

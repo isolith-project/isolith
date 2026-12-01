@@ -1,0 +1,3 @@
+=== CLIPPY ===
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.74s
+LEG_CLIPPY_RC=0
