@@ -1,0 +1,9 @@
+== quality gate: ui-h7 ==
+  [run]  pytest
+  [ok]   pytest (559 passed, 28 skipped, 2 warnings in 387.52s (0:06:27))
+  [run]  cargo test
+  [ok]   cargo test
+  [skip] no UI files staged
+  [skip] render mode not configured
+== gate PASS ==
+LEG_PRECOMMIT_RC=0
