@@ -12,8 +12,10 @@ Subcommands:
   manifest   --wave N --branch wave/N [--base main] [--out PATH]
              Compute the wave checkpoint manifest (schema
              isolith.wave-checkpoint.v1) and print or write it.
-  checkpoint --wave N --branch wave/N [--base main] [--dir workstreams/release-engineering/wave-checkpoints]
-             Emit the manifest JSON and the human wave report MD.
+  checkpoint --wave N --branch wave/N [--base main] [--dir DIR]
+             Emit the manifest JSON and the human wave report MD. Without
+             --dir, write into OEP_PAPER_ARCHIVE/workstreams/release-engineering/
+             wave-checkpoints; refuse to write records into the repository.
   verify     --manifest PATH
              Re-verify a manifest against its repository.
   repos      [--repo DIR] [--allow isolith,isolith-canary]
@@ -35,7 +37,8 @@ import urllib.request
 
 SCHEMA = "isolith.wave-checkpoint.v1"
 POLICY = "workstreams/release-engineering/wave-integration-and-checkpoint-policy.md"
-DEFAULT_DIR = "workstreams/release-engineering/wave-checkpoints"
+DEFAULT_DIR = None
+ARCHIVE_CHECKPOINT_DIR = "workstreams/release-engineering/wave-checkpoints"
 # Policy section 6: the program has exactly these repositories and no others.
 ALLOWED_REPOS = {"isolith", "isolith-canary"}
 # Grandfathered legacy repo (wave-1 kickoff). No new work; archive pending Don.
@@ -247,13 +250,16 @@ def selfcheck(root):
     text = open(policy, encoding="utf-8").read()
     for needle in ("wave/N", "isolith.wave-checkpoint.v1",
                    "isolith/isolith-canary", "Definition of done",
-                   "anti-proliferation"):
+                   "anti-proliferation", "OEP_PAPER_ARCHIVE",
+                   "Paper trail records"):
         if needle not in text:
             problems.append("policy doc missing required content: %r" % needle)
     if text.count(EM_DASH):
         problems.append("policy doc contains %d em dash(es)" % text.count(EM_DASH))
     if len(ALLOWED_REPOS) != 2:
         problems.append("ALLOWED_REPOS must name exactly two repositories")
+    if not os.path.isfile(os.path.join(root, "PAPER-TRAIL.md")):
+        problems.append("PAPER-TRAIL.md missing")
     return problems
 
 
@@ -280,7 +286,8 @@ def main(argv=None):
     p.add_argument("--wave", required=True)
     p.add_argument("--branch", required=True)
     p.add_argument("--base", default="main")
-    p.add_argument("--dir", default=DEFAULT_DIR)
+    p.add_argument("--dir", default=DEFAULT_DIR,
+                   help="output directory; defaults to the paper-trail archive")
 
     p = sub.add_parser("verify")
     p.add_argument("--manifest", required=True)
@@ -318,8 +325,20 @@ def main(argv=None):
 
     if args.cmd == "checkpoint":
         m = build_manifest(args.repo, args.wave, args.branch, args.base)
-        jp = os.path.join(root, args.dir, "wave-%s.json" % args.wave)
-        mp = os.path.join(root, args.dir, "wave-%s.md" % args.wave)
+        if args.dir:
+            outdir = args.dir
+        else:
+            archive = os.environ.get("OEP_PAPER_ARCHIVE")
+            if not archive:
+                raise SystemExit(
+                    "set OEP_PAPER_ARCHIVE to the paper-trail archive, or pass --dir; "
+                    "wave checkpoints are records and do not live in the repository")
+            outdir = os.path.join(archive, ARCHIVE_CHECKPOINT_DIR)
+        if not os.path.isabs(outdir):
+            outdir = os.path.join(root, outdir)
+        os.makedirs(outdir, exist_ok=True)
+        jp = os.path.join(outdir, "wave-%s.json" % args.wave)
+        mp = os.path.join(outdir, "wave-%s.md" % args.wave)
         write_manifest(jp, m)
         write_report(mp, m)
         print("wrote %s" % jp)

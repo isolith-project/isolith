@@ -70,11 +70,13 @@ what prevents the pile.
 At wave end the integrator emits, in the same commit that merges `wave/N` to
 `main`:
 
-- `workstreams/release-engineering/wave-checkpoints/wave-N.json`, schema `isolith.wave-checkpoint.v1`:
+- `workstreams/release-engineering/wave-checkpoints/wave-N.json` in the
+  paper-trail archive, schema `isolith.wave-checkpoint.v1`:
   wave id; the source `wave/N` tip sha and the resulting `main` sha; every
   card (id, title, PR number, squashed commit sha); every gate proof path with
   its SHA-256; test counts; and the list of deferrals.
-- `workstreams/release-engineering/wave-checkpoints/wave-N.md`: the human wave report. What shipped, what
+- `workstreams/release-engineering/wave-checkpoints/wave-N.md` in the
+  paper-trail archive: the human wave report. What shipped, what
   was deferred and why, gate results, known risks, decisions taken.
 - An annotated tag `wave-N` on the checkpoint commit, so the whole wave is one
   `git diff wave-(N-1)..wave-N` away and revertible in a single step.
@@ -178,9 +180,28 @@ practice. The retrofit applies this policy backward as a one-time operation:
 After the retrofit the repository reflects the product, and the release drill
 cuts from a checkpoint rather than from a chain tip.
 
-## 10. Change log
+## 10. Paper trail records
+
+The internal paper trail (decision records, reverse-engineering notes,
+per-milestone evidence, integration logs, status snapshots and wave
+checkpoints) lives in the NAS archive, not in this repository. The archive is
+`01 Archive/Dad/Business/Isolith/99 Archive/paper-trail/` and carries
+`manifest.json` plus `SHA256SUMS`; the vault note `Topics/Isolith/Paper Trail
+Index` is the human index. The repository keeps product source, product
+documentation and the product verification that acceptance tests assert.
+
+A wave checkpoint is a record. `wave_checkpoint.py checkpoint` writes the
+manifest and report into the archive when `OEP_PAPER_ARCHIVE` points at the
+archive root, and refuses to write into the repository. `scripts/paper-harness.py
+verify` checks archive integrity; record-content checks run with
+`OEP_PAPER_ARCHIVE` set, not in repository CI.
+
+## 11. Change log
 
 - 1.0.0 (2026-10-18): Initial ratification. Establishes the per-wave
   integration branch, the changed definition of done, the checkpoint manifest
   and report, the two-repository hygiene bound, the release-train composition,
   and the waves 1-3 retrofit.
+- 1.1.0 (2026-12-02): Paper-trail records relocate to the NAS archive. Wave
+  checkpoints and record-content checks write to and read from the archive;
+  the repository keeps product, product docs and product verification.
