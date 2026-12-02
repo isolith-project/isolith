@@ -128,13 +128,13 @@ viewport rasters taken straight from the editor, with no anti-aliasing and no wi
 | Path | What lives there |
 | --- | --- |
 | `crates/` | One crate per subsystem: `oep-app` (editor shell), `oep-geo` (geometry seam), `oep-engine-occ` (kernel binding), the readers, `oep-pdm`, `oep-drafting`, `oep-shell`, and the rest. |
-| `workstreams/` | Design records, decision notes, and the proof transcripts behind each lane. |
+| `workstreams/` | Product workstreams, lane documentation, and the verification proof that product tests assert. The paper trail itself is archived outside the repository (see [`PAPER-TRAIL.md`](PAPER-TRAIL.md)). |
 | `docs-site/` | The documentation site the delivery stack serves, with its media and provenance manifest. |
 | `docs/` | Layout map, licensing boundary, scope register, format and competitive records. |
 | `tests/`, `python/`, `xtask/` | Workspace acceptance tests, Python tooling, build tasks. |
 | `assets/brand/` | Identity kit: mark, palette, type, usage rules. |
 
-The full mapping is in [`docs/layout.md`](docs/layout.md).
+The full mapping is in [`docs/layout.md`](docs/layout.md). Decision records, reverse-engineering notes, status snapshots and wave checkpoints live in the paper-trail archive, described in [`PAPER-TRAIL.md`](PAPER-TRAIL.md).
 
 ## Build and test
 

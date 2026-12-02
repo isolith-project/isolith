@@ -1,10 +1,14 @@
 # Isolith Monorepo Layout
 
-Isolith (public brand for the Open Engineering Platform, OEP) is a monorepo at
-`don/isolith` on NAS Gitea; `isolith` is the internal-only codename.
-One crate per code workstream, under `crates/`; Python tooling lives under
-`python/`. This file is the machine-verifiable contract checked by
-`tests/monorepo_layout_test.py`.
+Isolith (public brand for the Open Engineering Platform, OEP) is the public
+monorepo at `isolith-project/isolith` on GitHub; the NAS Gitea repository is a
+read-only mirror. One crate per code workstream, under `crates/`; Python
+tooling lives under `python/`. This file is the machine-verifiable contract
+checked by `tests/monorepo_layout_test.py`.
+
+Decision records, reverse-engineering notes, status snapshots and wave
+checkpoints moved to the internal paper-trail archive on 2026-12-02. Paths in
+this map that point at those records are historical; see `PAPER-TRAIL.md`.
 
 Public identity: the Isolith brand kit lives in `assets/brand/` (mark, palette
 tokens, usage rules, trademark evidence). Any public-facing surface uses it
