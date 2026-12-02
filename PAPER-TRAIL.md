@@ -47,6 +47,7 @@ them. They are verification evidence, not the paper trail.
 | `workstreams/compute/gpu/proof/` | Checkpoint and resume artifacts asserted by acceptance tests. |
 | `workstreams/compute/workers/proof/` | Render-worker screenshots asserted by acceptance tests. |
 | `workstreams/delivery/airgap/proof/` | Air-gap install proof asserted by acceptance tests. |
+| `workstreams/geometry-core/viewer/proof/` | Preview-viewer screenshots asserted by acceptance tests. |
 | `workstreams/delivery/update-checker/proof/video/` | Update-checker transcript fixtures asserted by the brand scan. |
 | `workstreams/pdm/service/proof/health.json` | Web-stack health proof asserted by acceptance tests. |
 | `workstreams/pdm/sync/proof/airgap-proof.json` | Hybrid-cloud role proof asserted by acceptance tests. |
