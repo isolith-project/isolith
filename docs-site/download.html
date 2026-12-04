@@ -37,20 +37,18 @@
     verify them by checksum before you run anything.
   </p>
 
-  <h2>Current release: 2027.1.0-rc2</h2>
+  <h2>Current release: 2027.1.0</h2>
   <p>
-    2027.1.0-rc2 is the interop and PDM foundation release: the format
-    readers, the geometry core, the self-hosted PDM, and the delivery stack.
-    It is a release candidate, not the product GA, and it does not claim to be
-    the editor. The changelog and release notes are on the
-    <a href="releases.html">releases page</a>.
+    2027.1.0 is the product GA: the interop and PDM foundation release,
+    shipped 2026-11-20, with the format readers, the geometry core, the
+    self-hosted PDM, and the delivery stack. It does not claim to be the
+    editor. The changelog and release notes are on the
+    <a href="SITE-REPO-URL/releases/tag/v2027.1.0">v2027.1.0 release notes</a>.
   </p>
   <p>
-    Installers are published at the project's GitHub Releases page. The
-    repository address is the single placeholder constant
-    <code>SITE-REPO-URL</code> in <code>docs-site/site.json</code>: it is
-    substituted at site generation, and the real GitHub address lands there
-    when the GitHub migration completes.
+    Installers are published at the project's GitHub Releases page, and the
+    source repository lives at
+    <a href="SITE-REPO-URL">SITE-REPO-URL</a>, the canonical download home.
   </p>
 
   <h2>Checksums, and why you check them</h2>
@@ -66,12 +64,11 @@
     tampered index is detectable on its own.
   </p>
   <p>
-    The checksums for the current release, 2027.1.0-rc2, as committed by the
-    release gate (in <code>dist/2027.1.0-rc2</code>):
+    The checksums for the current release, 2027.1.0, as published by the
+    release gate:
   </p>
-  <pre><code>1f2d4adcf5b535095f04c189fac30f59814add0b2c52ac6fe8c27a103612ac08  RELEASE-MANIFEST.json
-35a33bc3a6bef18ad29fc2df676f70fd707be071b293467a071683ded855cd9a  SHA256SUMS
-5895edab20317857a816c8788274355d285ea43adc6db225de6695a7ecf60dfb  CHANGELOG-2027.1.0-rc2.md</code></pre>
+  <pre><code>a365f49c7eb08e37a7f8884206aef0d54726475840674d972f2d3f356b0ff025  RELEASE-MANIFEST.json
+af56887b34af6f5dac618397acde05364d348ce3d270180eeee47c8bc2f01647  SHA256SUMS</code></pre>
   <p>
     The full per-artifact list is inside <code>SHA256SUMS</code> itself; the
     hash of that file is listed above so the list can be checked for
@@ -117,7 +114,7 @@
 
 <footer class="site">
   <div class="wrap">
-    Isolith documentation - version 0.1.0. This site never hosts binaries;
+    Isolith documentation - version 0.2.0. This site never hosts binaries;
     downloads point at GitHub Releases and are verified by checksum.
   </div>
 </footer>

@@ -72,11 +72,10 @@
 cd isolith/workstreams/delivery/deploy/deploy
 ./install.sh</code></pre>
   <p>
-    <code>SITE-REPO-URL</code> is the single repository placeholder
-    constant (defined in <code>docs-site/site.json</code>). The project does
-    not hard-code a repository origin in the shipped tree; the public GitHub
-    address is substituted where the SITE_ORIGIN build is generated, and it
-    lands for real when the GitHub migration completes.
+    The repository is at
+    <a href="SITE-REPO-URL">SITE-REPO-URL</a>, substituted from
+    <code>docs-site/site.json</code> at site generation. The clone and the
+    install script are exactly the commands above.
   </p>
   <p>
     From a clean state it preflights Docker/Compose/disk, writes <code>.env</code>
@@ -139,7 +138,7 @@ cd isolith/workstreams/delivery/deploy/deploy
 
 <footer class="site">
   <div class="wrap">
-    Isolith documentation - version 0.1.0.
+    Isolith documentation - version 0.2.0.
   </div>
 </footer>
 </body>

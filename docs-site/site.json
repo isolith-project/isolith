@@ -4,18 +4,17 @@
   "site_name": "Isolith",
   "expansion": "Open Engineering Platform",
   "site_origin": "",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "release_train": "2027.1",
-  "current_release": "2027.1.0-rc2",
-  "repo_url": "",
-  "repo_url_display": "the public repository (address published when the GitHub migration lands)",
+  "current_release": "2027.1.0",
+  "repo_url": "https://github.com/isolith-project/isolith",
+  "repo_url_display": "the public repository at https://github.com/isolith-project/isolith",
   "contact_email": "hello@isolith.dev",
   "security_email": "security@isolith.dev",
   "conduct_email": "conduct@isolith.dev",
   "checksums": {
-    "release_manifest": "1f2d4adcf5b535095f04c189fac30f59814add0b2c52ac6fe8c27a103612ac08",
-    "sha256sums": "35a33bc3a6bef18ad29fc2df676f70fd707be071b293467a071683ded855cd9a",
-    "changelog": "5895edab20317857a816c8788274355d285ea43adc6db225de6695a7ecf60dfb"
+    "release_manifest": "a365f49c7eb08e37a7f8884206aef0d54726475840674d972f2d3f356b0ff025",
+    "sha256sums": "af56887b34af6f5dac618397acde05364d348ce3d270180eeee47c8bc2f01647"
   },
   "pages": [
     "index.html",

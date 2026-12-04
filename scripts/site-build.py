@@ -184,7 +184,7 @@ _WHAT_NOT_BODY = r"""<!DOCTYPE html>
 
 <footer class="site">
   <div class="wrap">
-    Isolith documentation - version 0.1.0. This page is generated from
+    Isolith documentation - version 0.2.0. This page is generated from
     <code>format-matrix.json</code> by scripts/site-build.py; edit the matrix,
     not the page.
   </div>
@@ -292,11 +292,10 @@ def public_build(site_dir, origin, out_dir):
     if os.path.exists(out_dir):
         shutil.rmtree(out_dir)
     shutil.copytree(site_dir, out_dir)
-    # The repository URL is a single placeholder constant, not a hard-coded
-    # origin. Its value rides in docs-site/site.json (repo_url); while the
-    # GitHub migration is pending the constant stays a placeholder and no
-    # account name is invented. GITHUB-PRIMARY-MIGRATION fills the value into
-    # site.json; this code never invents one.
+    # The repository URL is a single constant, not a hard-coded origin. Its
+    # value rides in docs-site/site.json (repo_url). The committed pages keep
+    # the SITE-REPO-URL token so the air-gap tree stays origin-free; the
+    # public build substitutes the configured value here.
     site_cfg = {}
     if os.path.isfile(SITE_JSON):
         site_cfg = read_json(SITE_JSON)
@@ -308,13 +307,11 @@ def public_build(site_dir, origin, out_dir):
             receipt[name] = "missing"
             continue
         text = inject_canonical(read(path), origin, name)
-        # The repository URL is a single placeholder constant, not a
-        # hard-coded origin. Its value rides in docs-site/site.json
-        # (repo_url); while the GitHub migration is pending the pages keep the
-        # SITE-REPO-URL token (same convention as SECURITY.md's
-        # SITE-DOMAIN-PLACEHOLDER) so no account name is invented.
-        # GITHUB-PRIMARY-MIGRATION fills the value into site.json; this code
-        # never invents one.
+        # The repository URL is a single constant, not a hard-coded origin.
+        # Its value rides in docs-site/site.json (repo_url); the committed
+        # pages carry the SITE-REPO-URL token so the air-gap tree stays
+        # origin-free, and the public build substitutes the configured value.
+        # This code never invents an origin.
         if repo_url:
             text = text.replace("SITE-REPO-URL", repo_url)
         write(path, text)
