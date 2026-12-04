@@ -43,11 +43,12 @@ carries the settings that site generation consumes:
 
 - `site.json`.`site_origin` - the SITE_ORIGIN value (empty in the committed
   tree = air-gap build; `https://isolith.dev` is what the public build uses).
-- `repo_url` - the single placeholder constant for the repository URL. While
-  the GitHub migration is pending it stays a placeholder so no account name
-  is invented; pages carry the `SITE-REPO-URL` token exactly like
-  SECURITY.md carries a placeholder until the real value lands.
-- `checksums` - the committed SHA-256 values shown on the download page.
+- `repo_url` - the canonical public repository URL
+  (`https://github.com/isolith-project/isolith`). The committed pages carry
+  the `SITE-REPO-URL` token so the air-gap tree stays origin-free; the public
+  build substitutes the token with this value.
+- `checksums` - the committed SHA-256 values of the current release shown on
+  the download page.
 
 `scripts/site-build.py` is the single consumer of these settings:
 

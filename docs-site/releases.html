@@ -44,15 +44,15 @@
     <thead><tr><th>Version</th><th>What it is</th><th>Status</th></tr></thead>
     <tbody>
       <tr>
-        <td><code>2027.1.0-rc2</code></td>
-        <td>Interop/PDM foundation release candidate: format readers, geometry
-            core, self-hosted PDM, delivery stack. Read, inspect, manage.</td>
-        <td>Release candidate (pre-GA)</td>
+        <td><code>2027.1.0</code></td>
+        <td>Interop/PDM foundation GA: format readers, geometry core,
+            self-hosted PDM, delivery stack. Read, inspect, manage.</td>
+        <td>GA (shipped 2026-11-20)</td>
       </tr>
       <tr>
         <td><code>2027.1</code></td>
-        <td>The GA target of the first train</td>
-        <td><a href="workstreams/security/export-control/2027.1.0-rc2.classification.toml">export-control classification</a> filed</td>
+        <td>The first release train</td>
+        <td><a href="workstreams/security/export-control/2027.1.0.classification.toml">export-control classification</a> filed</td>
       </tr>
     </tbody>
   </table>
@@ -61,12 +61,12 @@
   <p>
     The changelog is generated, never hand-written: it is built from the
     conventional-commit history by <code>git-cliff</code> and committed with
-    each release. For 2027.1.0-rc2 it is
-    <code>CHANGELOG-2027.1.0-rc2.md</code> in the repository, with its own
-    <code>sha256</code> sidecar. Release notes for installers are published as
-    GitHub Releases, on the same page as the downloads. The repository address
-    is the placeholder constant <code>SITE-REPO-URL</code> in
-    <code>docs-site/site.json</code>, substituted at site generation.
+    each release. Release notes for installers are published as GitHub
+    Releases, on the same page as the downloads. For the GA, the changelog is
+    the release notes of the
+    <a href="SITE-REPO-URL/releases/tag/v2027.1.0">v2027.1.0 release</a>;
+    the GA publishes no separate in-tree changelog asset. The repository
+    address is <a href="SITE-REPO-URL">SITE-REPO-URL</a>.
   </p>
 
   <h2>Support window</h2>
@@ -83,7 +83,7 @@
 
 <footer class="site">
   <div class="wrap">
-    Isolith documentation - version 0.1.0. Releases follow the calendar-train
+    Isolith documentation - version 0.2.0. Releases follow the calendar-train
     and semantic-versioning decisions.
   </div>
 </footer>
