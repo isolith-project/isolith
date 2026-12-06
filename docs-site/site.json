@@ -4,11 +4,32 @@
   "site_name": "Isolith",
   "expansion": "Open Engineering Platform",
   "site_origin": "",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "release_train": "2027.1",
   "current_release": "2027.1.0",
   "repo_url": "https://github.com/isolith-project/isolith",
   "repo_url_display": "the public repository at https://github.com/isolith-project/isolith",
+  "distribution_claims": {
+    "release": "2027.1.0",
+    "note": "the download pages may name ONLY these platform/architecture/artifact triples; enforced by scripts/check-platform-claims.py against docs-site/downloads.json (DIST-PLATFORM-TRUTH)",
+    "platforms": [
+      {
+        "platform": "windows",
+        "arch": "x86_64",
+        "artifact": "isolith-oep-workbench-x86_64-pc-windows-gnu-2027.1.0.msi"
+      },
+      {
+        "platform": "linux",
+        "arch": "aarch64",
+        "artifact": "oep-workbench-isolith-oep-aarch64.AppImage"
+      },
+      {
+        "platform": "linux",
+        "arch": "arm64",
+        "artifact": "isolith-oep-2027.1.0-arm64.deb"
+      }
+    ]
+  },
   "contact_email": "hello@isolith.dev",
   "security_email": "security@isolith.dev",
   "conduct_email": "conduct@isolith.dev",

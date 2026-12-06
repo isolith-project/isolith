@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Download - Isolith</title>
-<meta name="description" content="Download Isolith. Installers for Windows, macOS and Linux ship from GitHub Releases together with SHA-256 checksums. This site hosts documentation only; it never hosts binaries or source downloads.">
+<meta name="description" content="Download Isolith. The 2027.1.0 release ships desktop installers for Windows (x86_64) and Linux (ARM aarch64 AppImage and arm64 .deb) from GitHub Releases together with SHA-256 checksums. This site hosts documentation only; it never hosts binaries or source downloads.">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -31,10 +31,53 @@
   <p class="kicker">Get Isolith</p>
   <h1>Download</h1>
   <p class="lead">
-    Installers for Windows, macOS and Linux ship from GitHub Releases, with a
-    SHA-256 checksum sidecar next to every file. This documentation site hosts
-    no binaries and no source downloads: the artifacts live on GitHub, and you
-    verify them by checksum before you run anything.
+    Every desktop installer here is listed under the exact platform and
+    architecture it was built for, and the exact release asset you will
+    download. Nothing on this page names a platform the current release does
+    not carry an artifact for. The 2027.1.0 release ships installers for
+    Windows (x86_64) and Linux on ARM (aarch64 AppImage and arm64 .deb); there
+    is no Apple desktop artifact and no x86_64 Linux artifact in this release.
+    Every file has a SHA-256 checksum sidecar, and this documentation site
+    hosts no binaries and no source downloads: the artifacts live on GitHub,
+    and you verify them by checksum before you run anything.
+  </p>
+
+  <h2>Platforms and architectures in 2027.1.0</h2>
+  <p>
+    These are the platforms, architectures and artifacts the current release
+    ships, exactly:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Platform</th>
+        <th>Architecture</th>
+        <th>Artifact</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Windows</td>
+        <td>x86_64</td>
+        <td><code>isolith-oep-workbench-x86_64-pc-windows-gnu-2027.1.0.msi</code></td>
+      </tr>
+      <tr>
+        <td>Linux</td>
+        <td>aarch64 (ARM)</td>
+        <td><code>oep-workbench-isolith-oep-aarch64.AppImage</code></td>
+      </tr>
+      <tr>
+        <td>Linux</td>
+        <td>arm64 (ARM)</td>
+        <td><code>isolith-oep-2027.1.0-arm64.deb</code></td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    The Linux AppImage and the Linux .deb are aarch64/arm64 only today. There
+    is no Windows on ARM build, no Apple desktop build and no x86_64 Linux
+    build in 2027.1.0. Those gaps are tracked work, not hidden: the Windows
+    x86_64 MSI and the Linux ARM packages above are what this release offers.
   </p>
 
   <h2>Current release: 2027.1.0</h2>
@@ -114,7 +157,7 @@ af56887b34af6f5dac618397acde05364d348ce3d270180eeee47c8bc2f01647  SHA256SUMS</co
 
 <footer class="site">
   <div class="wrap">
-    Isolith documentation - version 0.2.0. This site never hosts binaries;
+    Isolith documentation - version 0.3.0. This site never hosts binaries;
     downloads point at GitHub Releases and are verified by checksum.
   </div>
 </footer>
