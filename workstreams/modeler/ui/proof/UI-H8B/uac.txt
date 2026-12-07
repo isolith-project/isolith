@@ -1,0 +1,3 @@
+uac_EnableLUA=1
+uac_ConsentPromptBehaviorAdmin=0
+user_admin=True

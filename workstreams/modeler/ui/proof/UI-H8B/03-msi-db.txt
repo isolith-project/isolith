@@ -1,0 +1,19 @@
+== MSI DB tables (from the downloaded MSI) ==
+--- Property ---
+Manufacturer|Isolith
+ProductLanguage|1033
+ProductCode|{6F2F3186-DB20-4EE6-9428-B61408B91DEE}
+ProductName|Isolith OEP oep-workbench
+ProductVersion|2027.1.0
+--- Directory (selected) ---
+INSTALLLOCATION|ProgramFilesFolder|Isolith
+ProgramFilesFolder|TARGETDIR|.
+TARGETDIR||SourceDir
+--- File ---
+oep.exe|main.exe|oep-workbench.exe|27900651|||512|1
+--- Shortcut ---
+--- Component ---
+main.exe|{FC6922A5-0822-5C9C-B29E-A1C21483E375}|BINDIR|0||oep.exe
+--- Registry ---
+--- Feature ---
+Complete||Isolith OEP oep-workbench||2|1||0

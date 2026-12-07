@@ -1,0 +1,17 @@
+== UNINSTALL (Apps & Features / msiexec /x {productcode}) ==
+uninstall_start=[2026-12-06T23:53:32.4454425-08:00]
+uninstall_exit=0 (0=success) duration_s=0.2
+uninstall_end=[2026-12-06T23:53:32.6576160-08:00]
+pf_x86_Isolith_exists_after=False
+pf_Isolith_exists_after=False
+arp_entries_after=0
+hklm_software_isolith_exists_after=False
+=== user data survival (should persist if app created any) ===
+C:\Users\allen\AppData\Roaming\Isolith => False
+C:\Users\allen\AppData\Local\Isolith => False
+C:\Users\allen\AppData\Roaming\oep => False
+C:\Users\allen\AppData\Local\oep => False
+C:\Users\allen\.isolith => False
+C:\Users\allen\.oep => False
+C:\Users\allen\AppData\Roaming\Isolith OEP => False
+start_menu_lnk_after=none

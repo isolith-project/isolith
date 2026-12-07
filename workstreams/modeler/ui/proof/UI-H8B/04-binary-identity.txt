@@ -1,0 +1,8 @@
+PE_machine=0x8664
+PE_subsystem=3 (CONSOLE)
+PE_timestamp=19542016 1970-08-15 04:20
+version_exit=1
+version_stdout=failed: unknown command '--version': run 'help' for the full command index
+
+version_stderr=oep-workbench: update check: OFF (no source configured; non-phoning default)
+

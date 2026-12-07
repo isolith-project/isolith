@@ -1,0 +1,28 @@
+== INSTALL-STATE AFTER MSI (issue #59 evidence) ==
+=== ARP (64-bit) ===
+DisplayName=Isolith OEP oep-workbench
+DisplayVersion=2027.1.0
+InstallLocation=
+Publisher=Isolith
+InstallDate=20261206
+EstimatedSize=27232
+PSChildName={6F2F3186-DB20-4EE6-9428-B61408B91DEE}
+UninstallString=MsiExec.exe /I{6F2F3186-DB20-4EE6-9428-B61408B91DEE}
+=== files under Program Files x86 Isolith ===
+  C:\Program Files (x86)\Isolith\bin [1]
+  C:\Program Files (x86)\Isolith\bin\oep-workbench.exe [27900651]
+=== files under Program Files Isolith ===
+  (none)
+=== exe version info ===
+FileVersion=
+ProductVersion=
+FileDescription=
+ProductName=
+OriginalFilename=
+CompanyName=
+SHA256=5834464CD7FD1BBADBBFA85ED4A6D3F96D30770BF9EFED700081C80BD94584C8
+Signed=NotSigned
+=== Start menu entries ===
+  (none found)
+=== HKLM Software Isolith ===
+
