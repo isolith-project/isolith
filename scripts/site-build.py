@@ -184,7 +184,7 @@ _WHAT_NOT_BODY = r"""<!DOCTYPE html>
 
 <footer class="site">
   <div class="wrap">
-    Isolith documentation - version 0.2.0. This page is generated from
+    Isolith documentation - version 0.3.0. This page is generated from
     <code>format-matrix.json</code> by scripts/site-build.py; edit the matrix,
     not the page.
   </div>
@@ -385,7 +385,29 @@ def main():
             print(f"  [FAIL] {p}", file=sys.stderr)
         print("SITE-DOMAIN-ORIGIN: air-gap check FAIL", file=sys.stderr)
         return 1
-    print(f"SITE-DOMAIN-ORIGIN: air-gap check PASS ({len(PUBLIC_PAGES)} pages, no absolute origin)")
+    # DIST-PLATFORM-TRUTH: the site may only name platforms/architectures that
+    # the current release carries an asset for. Runs on the same committed tree
+    # so a false platform claim fails the site gate before it can deploy.
+    try:
+        import importlib.util
+        _claims_script = os.path.join(ROOT, "scripts", "check-platform-claims.py")
+        _spec = importlib.util.spec_from_file_location("_check_platform_claims", _claims_script)
+        _mod = importlib.util.module_from_spec(_spec)
+        _spec.loader.exec_module(_mod)
+        claim_problems, claim_info = _mod.check_platform_claims(site_dir)
+    except Exception as e:  # noqa: BLE001
+        print(f"  [FAIL] platform-claims checker crashed: {e!r}", file=sys.stderr)
+        return 1
+    if claim_problems:
+        for p in claim_problems:
+            print(f"  [FAIL] {p}", file=sys.stderr)
+        print(f"DIST-PLATFORM-TRUTH: air-gap platform claims check FAIL "
+              f"({len(claim_problems)} problem(s)), release "
+              f"v{claim_info['release_in_manifest']}", file=sys.stderr)
+        return 1
+    print(f"SITE-DOMAIN-ORIGIN: air-gap check PASS ({len(PUBLIC_PAGES)} pages, "
+          f"no absolute origin; DIST-PLATFORM-TRUTH: {len(claim_info['claims'])} "
+          f"claimed platform/arch, {len(claim_info['assets'])} assets)")
     return 0
 
 

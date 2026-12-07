@@ -7,7 +7,7 @@
   "base_url": "https://github.com/isolith-project/isolith/releases/download/v2027.1.0",
   "signature_id": "e84406ed95b05cbe7003296a7296cd782bb4c45087323fc165f7230017a6a811",
   "unsigned_note": "binaries are NOT code-signed in 2027.1.0; Windows SmartScreen will warn on install",
-  "macos_note": "no macOS artifact ships in 2027.1.0; source build documented only (macos-cli.md)",
+  "macos_note": "no Apple desktop artifact ships in 2027.1.0; a source build is documented only (macos-cli.md)",
   "downloads": [
     {
       "platform": "linux-aarch64",
