@@ -38,6 +38,20 @@ prebuilt ships in 2027.1.0; a source build is documented in the packaging
 docs. The update-feed row is the signed update manifest, not a platform. The
 PDM server, web UI and workers are the Docker distribution, not part of this
 download.</p>
+
+<h2>Two ways to run</h2>
+<p>Isolith opens a working vault two ways, unchanged from how each is deployed:</p>
+<ul>
+  <li><strong>Solo door (zero setup).</strong> Install a desktop app and launch
+  it. The first launch starts Isolith's own local PDM server
+  (<code>oep-pdm</code>) on <code>127.0.0.1</code>, creates a local vault under
+  your app-data folder, and opens it as a client - no prompts, no config file,
+  no Docker. Draw, save, close, reopen: the vault and document come back.</li>
+  <li><strong>Team door (compose).</strong> Run the Docker Compose stack (PDM,
+  viewer, P2P) on a shared server and point clients at its address. The
+  compose stack is unchanged and documented in the install and admin guides;
+  the same desktop clients connect to it.</li>
+</ul>
 <script>
 fetch('downloads.json').then(function (r) { return r.json(); }).then(function (m) {
   var rows = document.getElementById('rows');

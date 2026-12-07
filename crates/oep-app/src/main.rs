@@ -79,7 +79,16 @@ fn main() -> eframe::Result<()> {
             // Install the semantic tokens as the egui style/visuals at
             // startup (wave A, card UI-A3). Light is the default mode.
             theme::install(&cc.egui_ctx, oep_ui_theme::Mode::default());
-            Ok(Box::new(app::App::new(smoke)))
+            // SOLO-BOOTSTRAP: the shipped binary auto-creates the default local
+            // vault on first launch (zero prompts). The headless `--smoke`
+            // mode stays inert - it is a bounded CI check, never a real first
+            // run, so it must not spawn a local PDM.
+            let app = if smoke {
+                app::App::new(smoke)
+            } else {
+                app::App::solo(smoke)
+            };
+            Ok(Box::new(app))
         }),
     )
 }
