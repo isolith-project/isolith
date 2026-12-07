@@ -68,10 +68,14 @@ jobs:
           sw_vers
           rustc --version || true
 
-      - name: Build the editor + workbench CLI (release, kernel-OFF; fresh runner, deps fetched at build time)
+      - name: Build the editor, workbench CLI, and local PDM (release, kernel-OFF; fresh runner, deps fetched at build time)
         run: |
           cargo build --release -p oep-app
           cargo build --release -p oep-shell --example workbench
+          # The editor crate's autosave / vault suites spawn a REAL oep-pdm
+          # binary resolved from target/release/oep-pdm (tests/autosave.rs
+          # panics otherwise, measured 2026-12-07 on the first macOS run).
+          cargo build --release -p oep-pdm
 
       - name: Run the unit tests (the shipped editor crate, on Apple silicon)
         # Scoped to -p oep-app on purpose (measured 2026-12-07 on hosted Apple
