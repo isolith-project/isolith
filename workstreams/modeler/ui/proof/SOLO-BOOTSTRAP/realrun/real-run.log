@@ -1,0 +1,15 @@
+[real] vault.conf present: yes
+[real] vault.conf bytes: mode=local|path=workstreams/modeler/ui/proof/SOLO-BOOTSTRAP/realrun/cfg/vault|
+[real] oep-pdm processes on :48787 = 1
+[real] /health answers = yes
+[real] LEG 2: adopt-existing-server across two app launches (real binary)
+[real] oep-pdm processes before relaunch = 1
+[real] oep-pdm processes after relaunch = 1 (no second server if 1)
+[real] /health still answers = yes
+[real] oep-pdm processes after app exit = 1
+[real] /health after app exit = yes  (adopted server NOT killed on exit if yes)
+[real] LEG 3: clean shutdown stops the OWNED server (real binary, graceful close)
+[real] leg3 owned server spawned? oep-pdm=1 /health=yes
+[real] after graceful close: oep-pdm=0
+0 /health=no  (owned server stopped if 0/no)
+[real] END real-binary manual run

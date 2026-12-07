@@ -71,11 +71,32 @@ pub struct App {
     /// Number of rolled-back (hidden downstream) features, published by the
     /// tree panel every frame (UI-C4) and shown in the status bar.
     rolled: usize,
+    /// SOLO-BOOTSTRAP: when true, this app instance auto-creates the default
+    /// local vault on first launch (shipped binary; set via [`App::solo`]).
+    /// Test harnesses leave it false, so unrelated suites keep today's
+    /// "first run = no vault" seam and never spawn a local PDM.
+    pub solo_bootstrap: bool,
 }
 
 impl App {
     /// Create the application root, loading persisted shell geometry.
     pub fn new(smoke: bool) -> Self {
+        Self::build(smoke, false)
+    }
+
+    /// SOLO-BOOTSTRAP: create the shipped first-launch experience. Identical to
+    /// [`App::new`] except that a first run (no `vault.conf`) auto-creates the
+    /// default local vault - zero prompts, no config file, no compose. The
+    /// shipped `isolith` binary constructs through this; test harnesses use
+    /// [`App::new`] and keep today's "first run = no vault" seam.
+    /// `#[allow(dead_code)]`: this `#[path]`-compiled module reaches main.rs in
+    /// the shipped binary but is unused in the general test binaries.
+    #[allow(dead_code)]
+    pub fn solo(smoke: bool) -> Self {
+        Self::build(smoke, true)
+    }
+
+    fn build(smoke: bool, solo_bootstrap: bool) -> Self {
         let layout = config::ShellLayout::load_from(&config::layout_path()).unwrap_or_default();
         Self {
             smoke,
@@ -85,6 +106,7 @@ impl App {
             status: Default::default(),
             suppressed: 0,
             rolled: 0,
+            solo_bootstrap,
         }
     }
 

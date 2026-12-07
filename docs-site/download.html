@@ -92,6 +92,38 @@
     what this release offers.
   </p>
 
+  <h2>Two ways to run</h2>
+  <p>
+    Isolith is one product, and it runs two ways - both documented here, both
+    deliberately left unchanged from how each is deployed:
+  </p>
+  <ul>
+    <li>
+      <strong>Solo, on your own machine - the zero-setup door.</strong> Install
+      one of the desktop apps above and launch it. The first launch starts
+      Isolith's own local PDM server (<code>oep-pdm</code>) on
+      <code>127.0.0.1</code>, creates a local vault under your app-data folder,
+      and opens it as a client - no prompts, no config file, no Docker, no
+      admin. Draw a part, save it into the vault, close, reopen: your vault and
+      document stay. This is the single-user experience on a clean machine.
+    </li>
+    <li>
+      <strong>Team, on a shared server - the compose door.</strong> For an
+      office, run the Docker Compose stack (PDM, viewer, P2P lane) on one
+      machine and point every client at its address. The compose stack,
+      documented separately in the install and admin guides, is unchanged: one
+      <code>oep-pdm</code> serves the whole team, and locks, revisions and
+      shared component libraries are the collaboration surface. The same
+      desktop clients connect to it - the <em>only</em> difference from the
+      solo door is the address field.
+    </li>
+  </ul>
+  <p>
+    The solo door is the default first-run experience of the desktop app; the
+    team door is the documented deployment path. Both speak the same PDM
+    protocol to the same <code>oep-pdm</code> server.
+  </p>
+
   <h2>Current release: 2027.1.0</h2>
   <p>
     2027.1.0 is the product GA: the interop and PDM foundation release,

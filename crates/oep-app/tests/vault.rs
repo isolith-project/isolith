@@ -289,16 +289,34 @@ fn harness_with(holder: &str) -> Harness<'static, app::App> {
 }
 
 /// A scratch config dir (env-guarded ISOLITH_CONFIG_DIR).
+///
+/// Also holds the module `AUTOSAVE_ENV_LOCK` and `VAULT_ENV_LOCK`: the
+/// `#[path]`-included autosave module tests mutate `ISOLITH_CONFIG_DIR` and
+/// the vault `port_tests` mutate `ISOLITH_OEP_PDM_LOCAL_PORT` in this process.
+/// A sibling test restoring/removing either var while a local-vault app under
+/// test resolves its persist dir or port would make it spawn into the REAL
+/// `~/.config/isolith/vault` or a wrong port on the fixed default 8788, which
+/// a later local-vault test then ADOPTS (foreign items break "fresh vault is
+/// empty"). Holding all three locks keeps every env-mutating sibling module
+/// test excluded for the whole test.
 struct CfgDir {
     key: &'static str,
     previous: Option<std::ffi::OsString>,
     dir: PathBuf,
     _serial: std::sync::MutexGuard<'static, ()>,
+    _autosave: std::sync::MutexGuard<'static, ()>,
+    _vault: std::sync::MutexGuard<'static, ()>,
 }
 
 impl CfgDir {
     fn fresh(tag: &str) -> CfgDir {
         let serial = SERIAL.lock().unwrap();
+        let autosave = app::autosave::AUTOSAVE_ENV_LOCK
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        let vault = app::panels::vault::VAULT_ENV_LOCK
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         let dir = std::env::temp_dir().join(format!(
             "isolith-vault-{}-{tag}-{}",
             std::process::id(),
@@ -313,6 +331,8 @@ impl CfgDir {
             previous,
             dir,
             _serial: serial,
+            _autosave: autosave,
+            _vault: vault,
         }
     }
 }

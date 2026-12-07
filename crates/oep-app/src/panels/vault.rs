@@ -3,11 +3,14 @@
 //! A PDM vault panel over the existing `oep-pdm` service. The CONNECTION MODEL
 //! is the one the orchestrator fixed: the app is ALWAYS an HTTP client of a PDM
 //! service, never a second backend. "Local" means a service on loopback - the
-//! panel spawns the `oep-pdm` binary (`--addr 127.0.0.1:<free port>
-//! --persist-dir <app-data>/vault --no-auth`) as a child process, connects to
-//! it, and stops it on exit. Collaboration is the same address field with a
-//! remote value (`http://192.168.0.101:8787`): one `oep-pdm` on the file
-//! server, everyone points at it, and locks and revisions serve the whole team.
+//! panel ensures `oep-pdm` on `127.0.0.1:<port>` with a persist directory
+//! under the app data folder. SOLO-BOOTSTRAP (the shipped binary): a first run
+//! auto-creates the default local vault with zero prompts, and an
+//! already-running healthy server on the port is ADOPTED (never started twice,
+//! never killed on exit); otherwise a fresh server is spawned, owned, and
+//! stopped on exit. Collaboration is the same address field with a remote value
+//! (`http://192.168.0.101:8787`): one `oep-pdm` on the file server, everyone
+//! points at it, and locks and revisions serve the whole team.
 //!
 //! ONE CODE PATH: every vault action goes through `oep_pdm::adapter::PdmAdapter`
 //! or `oep_pdm::client::PdmClient` over a real HTTP/1.1 socket (the P8 REST API
@@ -62,12 +65,10 @@
 //! open way. Adding identity headers to the client is future auth-gate work,
 //! not this card's connection model.
 
-use std::net::TcpListener;
+use eframe::egui;
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
 use std::sync::Mutex;
-
-use eframe::egui;
 
 use crate::app::App;
 use crate::config;
@@ -169,8 +170,12 @@ struct VaultState {
     working: Option<WorkingDoc>,
     /// The panel overlay is currently open.
     open: bool,
-    /// First-frame init ran (config load + local-vault reconnect).
+    /// Whether the panel has not yet had its first-frame init run.
     initialized: bool,
+    /// Ownership of the current local-vault service (`None` = not a local
+    /// vault; `Some` records owned vs adopted so clean shutdown only ever
+    /// stops what this app started).
+    local_ownership: Option<LocalServiceOwnership>,
     /// Text in the address field.
     address_input: String,
     /// Text in the working-document part-name editor.
@@ -246,14 +251,20 @@ impl VaultState {
             VaultTarget::Local { .. } => "local",
             VaultTarget::Remote { .. } => "remote",
         };
+        let ownership = match self.local_ownership {
+            None => "none",
+            Some(LocalServiceOwnership::Owned) => "owned",
+            Some(LocalServiceOwnership::Adopted) => "adopted",
+        };
         let mut out = format!(
-            "panel_open={}\ntarget={}\naddress={}\nconnected={}\nholder={}\nitems={}\n",
+            "panel_open={}\ntarget={}\naddress={}\nconnected={}\nholder={}\nitems={}\nlocal_ownership={}\n",
             self.open,
             target,
             self.address,
             self.connected,
             self.holder,
             self.items.len(),
+            ownership,
         );
         for row in &self.items {
             out.push_str(&format!(
@@ -288,9 +299,39 @@ impl VaultState {
 // Local service management (the child `oep-pdm` behind a local vault).
 // ---------------------------------------------------------------------------
 
+/// The documented default loopback port for a single-user local vault
+/// (SOLO-BOOTSTRAP). Fixed so that "adopt an already-running server on the
+/// port" is a real, discoverable address: a second app instance (or a manually
+/// started `oep-pdm`, or a leftover from a crashed session) on
+/// `127.0.0.1:8788` is ADOPTED instead of started twice, and is never killed
+/// on exit. Distinct from the documented team-server port (8787) so a solo
+/// vault never collides with a compose-stack PDM on the same host.
+/// [`ISOLITH_OEP_PDM_LOCAL_PORT`] overrides for tests, capture and conflicts.
+pub const LOCAL_VAULT_DEFAULT_PORT: u16 = 8788;
+
+/// The ownership of the local vault service this app points at.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum LocalServiceOwnership {
+    /// This app spawned the server: it owns the child and stops it on exit.
+    Owned,
+    /// A healthy `oep-pdm` was already running on the port when we started:
+    /// used as-is, never started twice, never killed on exit.
+    Adopted,
+}
+
 /// The spawned local `oep-pdm` child, one at a time per process. Held here (not
-/// in the context store) because `std::process::Child` is not `Clone`.
+/// in the context store) because `std::process::Child` is not `Clone`. An
+/// ADOPTED server is deliberately never registered here, so exit teardown only
+/// ever stops servers this app started.
 static LOCAL_SERVICE: Mutex<Option<Child>> = Mutex::new(None);
+
+/// Process-wide lock serializing mutations of the vault env seams
+/// (`ISOLITH_OEP_PDM_LOCAL_PORT`). The module `port_tests` and the
+/// integration harnesses that pin a local port all mutate the same
+/// process-global env var from parallel test threads; sharing one lock keeps
+/// them race-free (the same idiom as `autosave::AUTOSAVE_ENV_LOCK`).
+#[allow(dead_code)]
+pub static VAULT_ENV_LOCK: Mutex<()> = Mutex::new(());
 
 /// Whether a local `oep-pdm` child is currently registered. Exposed for the
 /// tests to assert the spawn/stop lifecycle.
@@ -346,26 +387,11 @@ fn resolve_oep_pdm_bin() -> Option<PathBuf> {
     None
 }
 
-/// Pick a free loopback port by binding port 0 and releasing the listener.
-fn free_loopback_port() -> Result<u16, String> {
-    let listener =
-        TcpListener::bind("127.0.0.1:0").map_err(|e| format!("cannot reserve a port: {e}"))?;
-    let port = listener
-        .local_addr()
-        .map_err(|e| format!("cannot read reserved port: {e}"))?
-        .port();
-    drop(listener);
-    Ok(port)
-}
-
-/// The loopback port the local vault binds, defaulting to a free pick (the
-/// card's two-users-on-one-machine rule) unless `ISOLITH_OEP_PDM_LOCAL_PORT`
-/// overrides it. The override is the deterministic-capture seam (same pattern
-/// as `ISOLITH_GPU` / `ISOLITH_CONFIG_DIR`): the real-binary screenshots and
-/// the harness restarts must connect to the SAME address twice, and otherwise
-/// the spawned port number leaks into the address text and breaks
-/// byte-identical captures. It never widens the default surface: unset means
-/// the free-port pick from [`free_loopback_port`].
+/// The loopback port the local vault binds. Precedence: a valid non-zero
+/// `ISOLITH_OEP_PDM_LOCAL_PORT` pins it (tests, capture, conflicts); otherwise
+/// the documented default [`LOCAL_VAULT_DEFAULT_PORT`]. The fixed default is
+/// what makes solo-bootstrap adoption meaningful: a second app instance (or a
+/// leftover server) on `127.0.0.1:8788` is adopted rather than started twice.
 fn loopback_port_for_local_vault() -> Result<u16, String> {
     if let Ok(raw) = std::env::var("ISOLITH_OEP_PDM_LOCAL_PORT") {
         if let Ok(port) = raw.trim().parse::<u16>() {
@@ -374,7 +400,7 @@ fn loopback_port_for_local_vault() -> Result<u16, String> {
             }
         }
     }
-    free_loopback_port()
+    Ok(LOCAL_VAULT_DEFAULT_PORT)
 }
 
 #[cfg(test)]
@@ -382,14 +408,21 @@ mod port_tests {
     use super::*;
 
     /// The deterministic-capture seam: a set `ISOLITH_OEP_PDM_LOCAL_PORT`
-    /// pins the loopback port; an absent or junk value falls back to the free
-    /// pick (the two-users-on-one-machine rule stays the default).
+    /// pins the loopback port; unset or junk falls back to the documented
+    /// default local-vault port (the fixed default everyone can adopt).
     #[test]
     fn local_port_override_pins_or_falls_back() {
-        // Unset: a valid free port comes back.
+        // Take the shared env lock: this test mutates the SAME process-global
+        // port env var the integration harnesses pin, and every `#[path]`
+        // binary compiles this module test in (so parallel threads must not
+        // race it).
+        let _env = VAULT_ENV_LOCK
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        // Unset: the documented default port comes back.
         unsafe { std::env::remove_var("ISOLITH_OEP_PDM_LOCAL_PORT") };
-        let free = loopback_port_for_local_vault().expect("free pick");
-        assert_ne!(free, 0);
+        let default = loopback_port_for_local_vault().expect("default port");
+        assert_eq!(default, LOCAL_VAULT_DEFAULT_PORT);
 
         // Set: the exact port is returned.
         unsafe { std::env::set_var("ISOLITH_OEP_PDM_LOCAL_PORT", "29113") };
@@ -399,30 +432,78 @@ mod port_tests {
             "the pinned port is used verbatim"
         );
 
-        // Junk / zero: falls back to a free pick, never crashes.
+        // Junk / zero: falls back to the default, never crashes.
         unsafe { std::env::set_var("ISOLITH_OEP_PDM_LOCAL_PORT", "0") };
         let quiet = loopback_port_for_local_vault().expect("zero falls back");
-        assert_ne!(quiet, 0);
+        assert_eq!(quiet, LOCAL_VAULT_DEFAULT_PORT);
         unsafe { std::env::set_var("ISOLITH_OEP_PDM_LOCAL_PORT", "notaport") };
         let junk = loopback_port_for_local_vault().expect("junk falls back");
-        assert_ne!(junk, 0);
+        assert_eq!(junk, LOCAL_VAULT_DEFAULT_PORT);
     }
 }
 
-/// Spawn `oep-pdm` on loopback at a free port with a persist dir, wait for it
-/// to answer `GET /health`, and register it as the live local service. The
-/// address string returned is what the whole panel then talks to - the same
-/// HTTP client path a remote vault uses, never a second backend. Loopback
-/// only, and `--no-auth` is the documented controlled air-gap posture (this
-/// client speaks the open P8 contract; see the module docs).
-fn spawn_local_service(persist_dir: &Path) -> Result<String, String> {
+/// Does a TCP listener answer on `addr` (any program, PDM or not)? A short
+/// connect timeout bounds the probe so a silent foreign listener never blocks
+/// startup for the caller's patience.
+fn port_is_listening(addr: &str) -> bool {
+    use std::net::ToSocketAddrs;
+    let Ok(mut it) = addr.to_socket_addrs() else {
+        return false;
+    };
+    let Some(sa) = it.next() else {
+        return false;
+    };
+    std::net::TcpStream::connect_timeout(&sa, std::time::Duration::from_millis(300)).is_ok()
+}
+
+/// Ensure a local `oep-pdm` serves the local vault at the resolved loopback
+/// address. ADOPT an already-running healthy `oep-pdm` on the port (a second
+/// app instance or a leftover session: never started twice, never killed on
+/// exit); otherwise SPAWN it as an owned child (killed on clean exit). Returns
+/// the base URL plus the ownership.
+///
+/// A port held by something that is NOT an oep-pdm is a refusal with the port
+/// named and one obvious next action (the "refused connection" failure rule).
+fn ensure_local_service(persist_dir: &Path) -> Result<(String, LocalServiceOwnership), String> {
+    let port = loopback_port_for_local_vault()?;
+    let addr = format!("127.0.0.1:{port}");
+    let base = format!("http://{addr}/api/v1");
+
+    // ADOPT: a healthy oep-pdm already answering this address is used, never
+    // started twice. If it is a child we own (re-ensure in one session), keep
+    // ownership so clean shutdown still stops it.
+    let already_owned = local_service_running();
+    if let Ok(mut adapter) = PdmAdapter::new(&base) {
+        if let Ok(h) = adapter.health() {
+            if h.service == "oep-pdm" {
+                return Ok((
+                    base,
+                    if already_owned {
+                        LocalServiceOwnership::Owned
+                    } else {
+                        LocalServiceOwnership::Adopted
+                    },
+                ));
+            }
+        }
+    }
+
+    // A foreign process holds the port: refused, with the port and next action
+    // named (stable text guard).
+    if port_is_listening(&addr) {
+        return Err(format!(
+            "cannot start the local vault: {addr} is in use by another program that is not an \
+             Isolith PDM service. Stop that program, or set ISOLITH_OEP_PDM_LOCAL_PORT to a free \
+             port and try again."
+        ));
+    }
+
+    // Nothing there: spawn and own the child (stopped on clean exit).
     stop_local_service();
     let bin = resolve_oep_pdm_bin().ok_or_else(|| {
         "oep-pdm binary not found (build the workspace binaries, e.g. cargo build -p oep-pdm)"
             .to_string()
     })?;
-    let port = loopback_port_for_local_vault()?;
-    let addr = format!("127.0.0.1:{port}");
     std::fs::create_dir_all(persist_dir).map_err(|e| {
         format!(
             "cannot create local vault directory {}: {e}",
@@ -451,13 +532,12 @@ fn spawn_local_service(persist_dir: &Path) -> Result<String, String> {
         return Err("local service slot poisoned".to_string());
     }
 
-    let base = format!("http://{addr}/api/v1");
     // Wait for the service to answer health over the real socket (up to 2 s).
     let mut adapter =
         PdmAdapter::new(&base).map_err(|e| format!("cannot bind the PDM client to {base}: {e}"))?;
     for _ in 0..50 {
         if adapter.health().is_ok() {
-            return Ok(base);
+            return Ok((base, LocalServiceOwnership::Owned));
         }
         std::thread::sleep(std::time::Duration::from_millis(20));
     }
@@ -566,19 +646,22 @@ fn probe_and_set_remote(
     }
 }
 
-/// Spawn the local service on `persist_dir` and point the panel at it as a
-/// Local vault, then refresh the catalogue.
+/// Ensure the local service on `persist_dir` (adopt an already-running
+/// `oep-pdm`, or spawn and own a fresh one) and point the panel at it as a
+/// Local vault, then refresh the catalogue. The ownership is recorded so the
+/// clean-shutdown rule (stop only what we own) is observable and testable.
 fn spawn_local_and_set_local(
     st: &VaultState,
     persist_dir: &Path,
 ) -> Result<VaultState, Box<(VaultState, String)>> {
-    let base = match spawn_local_service(persist_dir) {
-        Ok(b) => b,
+    let (base, ownership) = match ensure_local_service(persist_dir) {
+        Ok(pair) => pair,
         Err(e) => return Err(Box::new((st.clone(), e))),
     };
     let mut next = st.clone();
     next.address = base.clone();
     next.connected = true;
+    next.local_ownership = Some(ownership);
     next.target = VaultTarget::Local {
         path: persist_dir.to_path_buf(),
     };
@@ -1233,11 +1316,13 @@ pub fn restore_working_doc(
 // ---------------------------------------------------------------------------
 
 /// First-frame init: load the persisted vault target and reconnect to it. A
-/// configured LOCAL vault is spawned again ("the next launch reopens the same
-/// vault"); a configured REMOTE vault is probed and its catalogue listed. A
-/// first run (no vault.conf) stays off until the user opens the panel - the
-/// status readout and the Vault toggle are the offered affordances.
-fn first_frame_init(ctx: &egui::Context, st: &mut VaultState) {
+/// configured LOCAL vault is ensured again (adopt an already-running server on
+/// the port, or spawn and own one; "the next launch reopens the same vault");
+/// a configured REMOTE vault is probed and its catalogue listed. On a FIRST
+/// run with `solo_bootstrap` set (the shipped binary), a vault with no
+/// `vault.conf` is auto-created as the default local vault - zero prompts, no
+/// config file, no compose.
+fn first_frame_init(ctx: &egui::Context, st: &mut VaultState, solo_bootstrap: bool) {
     st.initialized = true;
     if st.holder.is_empty() {
         let override_holder =
@@ -1248,20 +1333,38 @@ fn first_frame_init(ctx: &egui::Context, st: &mut VaultState) {
     let cfg = settings::load_vault_config(&VaultState::config_dir());
     match cfg.target.clone() {
         VaultTarget::None => {
-            st.target = VaultTarget::None;
+            // SOLO-BOOTSTRAP: a first run (no vault.conf) auto-creates the
+            // default local vault under the app-data path and connects. Zero
+            // prompts; the failure text, when the local service cannot start,
+            // names the next action (the "no vault configured" empty state).
+            if solo_bootstrap {
+                let path = VaultState::default_vault_dir();
+                match spawn_local_and_set_local(st, &path) {
+                    Ok(n) => *st = n,
+                    Err(boxed) => {
+                        let (n, msg) = *boxed;
+                        *st = n;
+                        st.error = Some(format!("cannot start the local vault: {msg}"));
+                        st.connected = false;
+                    }
+                }
+            } else {
+                st.target = VaultTarget::None;
+            }
         }
         VaultTarget::Local { path } => {
-            let base = match spawn_local_service(&path) {
-                Ok(b) => b,
+            let (base, ownership) = match ensure_local_service(&path) {
+                Ok(pair) => pair,
                 Err(e) => {
                     st.target = cfg.target.clone();
-                    st.error = Some(format!("cannot reopen the local vault: {e}"));
+                    st.error = Some(format!("cannot open the local vault: {e}"));
                     return;
                 }
             };
             st.target = VaultTarget::Local { path };
             st.address = base.clone();
             st.connected = true;
+            st.local_ownership = Some(ownership);
             if let Ok(mut adapter) = PdmAdapter::new(&base) {
                 if let Err(e) = refresh_with(st, &mut adapter) {
                     st.error = Some(e);
@@ -1299,11 +1402,11 @@ fn first_frame_init(ctx: &egui::Context, st: &mut VaultState) {
 /// Draw the vault panel layer on the shell: the overlay when open, plus the
 /// top-right toggle and the status-bar readout always.
 pub fn show(ctx: &egui::Context, app: &mut App) {
-    let _ = app;
+    let solo_bootstrap = app.solo_bootstrap;
     let mut state = read_state(ctx);
 
     if !state.initialized {
-        first_frame_init(ctx, &mut state);
+        first_frame_init(ctx, &mut state, solo_bootstrap);
     }
 
     // Ctrl+Shift+V (or Ctrl/Cmd+Shift+V) toggles the panel.
