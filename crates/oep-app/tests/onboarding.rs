@@ -202,13 +202,13 @@ fn guidance_appears_once_and_sample_part_opens_offline_and_restart_is_clean() {
         "no PDM service may run for the bundled sample part"
     );
     let doc = report(&h, DOC_REPORT_KEY);
-    assert!(doc.contains("file=sample part"), "doc names it: {doc}");
+    assert!(doc.contains("file=bracket"), "doc names it: {doc}");
     let body_count = doc.lines().find(|l| l.starts_with("bodies=")).unwrap();
     let feature_count = doc.lines().find(|l| l.starts_with("features=")).unwrap();
-    assert_eq!(body_count, "bodies=1", "sample part has one body: {doc}");
+    assert_eq!(body_count, "bodies=1", "bracket has one body: {doc}");
     assert_eq!(
-        feature_count, "features=1",
-        "sample part has one feature: {doc}"
+        feature_count, "features=5",
+        "bracket has sketch, varset, extrude, fillet, hole: {doc}"
     );
     print!(
         "SAMPLEPART offline: vault_report=\n{}\n",
@@ -241,12 +241,13 @@ fn guidance_appears_once_and_sample_part_opens_offline_and_restart_is_clean() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// The bundled sample part is REALLY bundled: the embedded bytes parse as a
-/// valid canonical oep-geo document (validating clean) with one part, one
-/// body and one feature, and the asset is committed at the documented path
-/// (the source the installer acceptance depends on). This proves the shipped
-/// binary carries a real, self-contained sample - not a path that only works
-/// on this machine.
+/// The bundled sample is REALLY bundled: the embedded bytes parse as a valid
+/// canonical oep-geo document (validating clean) with one part, one body and
+/// the bracket's five features (sketch, variable set, extrude, fillet, hole;
+/// plus one drawing sheet), and the source asset is committed at the
+/// documented path (the source the installer acceptance depends on). This
+/// proves the shipped binary carries a real, self-contained sample - not a
+/// path that only works on this machine.
 #[test]
 fn sample_part_is_really_bundled_and_valid() {
     let json = app::panels::onboarding::SAMPLE_PART_EMBEDDED_JSON;
@@ -260,12 +261,13 @@ fn sample_part_is_really_bundled_and_valid() {
     );
     assert_eq!(doc.parts.len(), 1);
     assert_eq!(doc.bodies.len(), 1);
-    assert_eq!(doc.features.len(), 1);
+    assert_eq!(doc.features.len(), 5);
+    assert_eq!(doc.drawings.len(), 1);
 
     // The committed source asset matches the embedded bytes (delivery: the
     // sample part lives in the binary, authored as a committed source file).
-    let asset = Path::new(env!("CARGO_MANIFEST_DIR")).join("assets/sample-part.oepdoc");
-    let on_disk = std::fs::read_to_string(&asset).expect("sample-part.oepdoc is committed");
+    let asset = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../examples/bracket/bracket.oepdoc");
+    let on_disk = std::fs::read_to_string(&asset).expect("bracket.oepdoc is committed");
     assert_eq!(
         on_disk.trim(),
         json.trim(),
@@ -273,7 +275,7 @@ fn sample_part_is_really_bundled_and_valid() {
         asset.display()
     );
     println!(
-        "SAMPLEBUNDLE path={} parts=1 bodies=1 features=1 validate=0",
+        "SAMPLEBUNDLE path={} parts=1 bodies=1 features=5 drawings=1 validate=0",
         asset.display()
     );
 }
@@ -325,7 +327,7 @@ fn no_document_open_empty_state_quotes_purpose_and_action() {
     settle(&mut h, 3);
     let doc = report(&h, DOC_REPORT_KEY);
     assert!(
-        doc.contains("file=sample part"),
+        doc.contains("file=bracket"),
         "action fills the surface: {doc}"
     );
 
@@ -497,7 +499,7 @@ fn dismiss_at_any_point_keeps_app_usable_and_persists_for_next_launch() {
     // (the editor remained fully usable, not wedged behind the guidance).
     app::panels::onboarding::open_sample_part(&h.ctx);
     settle(&mut h, 2);
-    assert!(report(&h, DOC_REPORT_KEY).contains("file=sample part"));
+    assert!(report(&h, DOC_REPORT_KEY).contains("file=bracket"));
     println!("DISMISS usable-after report:\n{}\n", onboarding_report(&h));
 
     // Next launch on the same dir: no guidance (persisted).
