@@ -1,0 +1,59 @@
+{
+  "schema": "oep-update-manifest/1",
+  "product": "oep",
+  "version": "2027.1.1",
+  "released": "2026-12-07",
+  "notes": null,
+  "payloads": [
+    {
+      "name": "RELEASE-MANIFEST.json",
+      "sha256": "0f37f48b4bd9a40789d6f7d9dd858e7221c9611be4b44f5d42e7367912f03894",
+      "size": 2102,
+      "url": null
+    },
+    {
+      "name": "2027.1.1.classification.toml",
+      "sha256": "c8082fe667c1b830ce72af44ce161e7ad8a6faf89ee7219efc7821a3fd0861f1",
+      "size": 1930,
+      "url": "https://github.com/isolith-project/isolith/releases/download/v2027.1.1/2027.1.1.classification.toml"
+    },
+    {
+      "name": "2027.1.1.json",
+      "sha256": "2c3b3a8bb6212fd7f67a4e37430ae2e1a649ff75728f2b9a7f8207557852c2af",
+      "size": 324,
+      "url": "https://github.com/isolith-project/isolith/releases/download/v2027.1.1/2027.1.1.json"
+    },
+    {
+      "name": "isolith-2027.1.1-aarch64.AppImage",
+      "sha256": "cc634698a60ad9cc21234e9c8ca99555c757903803e74820aaa7367187010ed6",
+      "size": 14762368,
+      "url": "https://github.com/isolith-project/isolith/releases/download/v2027.1.1/isolith-2027.1.1-aarch64.AppImage"
+    },
+    {
+      "name": "isolith-2027.1.1-x86_64.AppImage",
+      "sha256": "0fa849cf3bbce092d885e2d644df473de1b178209bad562341a924de9d7d141a",
+      "size": 15217856,
+      "url": "https://github.com/isolith-project/isolith/releases/download/v2027.1.1/isolith-2027.1.1-x86_64.AppImage"
+    },
+    {
+      "name": "isolith-2027.1.1-x86_64.msi",
+      "sha256": "49294bd19a03a5e4bde28145126c85186f705cb17a199eaa99c5d6f41d100c75",
+      "size": 30883840,
+      "url": "https://github.com/isolith-project/isolith/releases/download/v2027.1.1/isolith-2027.1.1-x86_64.msi"
+    },
+    {
+      "name": "isolith-oep-2027.1.1-amd64.deb",
+      "sha256": "20313747d65b4a36f6df15a099dbe789b8bbb31e748f1e150edd02d886f7ab5a",
+      "size": 11055824,
+      "url": "https://github.com/isolith-project/isolith/releases/download/v2027.1.1/isolith-oep-2027.1.1-amd64.deb"
+    },
+    {
+      "name": "isolith-oep-2027.1.1-arm64.deb",
+      "sha256": "757c17f3746f52458446c6ae416bfbdbf51e1ea5af713007d59cab5b2aa99acb",
+      "size": 10307782,
+      "url": "https://github.com/isolith-project/isolith/releases/download/v2027.1.1/isolith-oep-2027.1.1-arm64.deb"
+    }
+  ],
+  "payload_bytes_b64": "ewogICJhcnRpZmFjdHMiOiBbCiAgICB7CiAgICAgICJuYW1lIjogIjIwMjcuMS4xLmNsYXNzaWZpY2F0aW9uLnRvbWwiLAogICAgICAic2hhMjU2IjogImM4MDgyZmU2NjdjMWI4MzBjZTcyYWY0NGNlMTYxZTdhZDhhNmZhZjg5ZWU3MjE5ZWZjNzgyMWEzZmQwODYxZjEiLAogICAgICAic2l6ZSI6IDE5MzAsCiAgICAgICJ1cmwiOiAiaHR0cHM6Ly9naXRodWIuY29tL2lzb2xpdGgtcHJvamVjdC9pc29saXRoL3JlbGVhc2VzL2Rvd25sb2FkL3YyMDI3LjEuMS8yMDI3LjEuMS5jbGFzc2lmaWNhdGlvbi50b21sIgogICAgfSwKICAgIHsKICAgICAgIm5hbWUiOiAiMjAyNy4xLjEuanNvbiIsCiAgICAgICJzaGEyNTYiOiAiMmMzYjNhOGJiNjIxMmZkN2Y2N2E0ZTM3NDMwYWUyZTFhNjQ5ZmY3NTcyOGYyYjlhN2Y4MjA3NTU3ODUyYzJhZiIsCiAgICAgICJzaXplIjogMzI0LAogICAgICAidXJsIjogImh0dHBzOi8vZ2l0aHViLmNvbS9pc29saXRoLXByb2plY3QvaXNvbGl0aC9yZWxlYXNlcy9kb3dubG9hZC92MjAyNy4xLjEvMjAyNy4xLjEuanNvbiIKICAgIH0sCiAgICB7CiAgICAgICJuYW1lIjogImlzb2xpdGgtMjAyNy4xLjEtYWFyY2g2NC5BcHBJbWFnZSIsCiAgICAgICJzaGEyNTYiOiAiY2M2MzQ2OThhNjBhZDljYzIxMjM0ZTljOGNhOTk1NTVjNzU3OTAzODAzZTc0ODIwYWFhNzM2NzE4NzAxMGVkNiIsCiAgICAgICJzaXplIjogMTQ3NjIzNjgsCiAgICAgICJ1cmwiOiAiaHR0cHM6Ly9naXRodWIuY29tL2lzb2xpdGgtcHJvamVjdC9pc29saXRoL3JlbGVhc2VzL2Rvd25sb2FkL3YyMDI3LjEuMS9pc29saXRoLTIwMjcuMS4xLWFhcmNoNjQuQXBwSW1hZ2UiCiAgICB9LAogICAgewogICAgICAibmFtZSI6ICJpc29saXRoLTIwMjcuMS4xLXg4Nl82NC5BcHBJbWFnZSIsCiAgICAgICJzaGEyNTYiOiAiMGZhODQ5Y2YzYmJjZTA5MmQ4ODVlMmQ2NDRkZjQ3M2RlMWIxNzgyMDliYWQ1NjIzNDFhOTI0ZGU5ZDdkMTQxYSIsCiAgICAgICJzaXplIjogMTUyMTc4NTYsCiAgICAgICJ1cmwiOiAiaHR0cHM6Ly9naXRodWIuY29tL2lzb2xpdGgtcHJvamVjdC9pc29saXRoL3JlbGVhc2VzL2Rvd25sb2FkL3YyMDI3LjEuMS9pc29saXRoLTIwMjcuMS4xLXg4Nl82NC5BcHBJbWFnZSIKICAgIH0sCiAgICB7CiAgICAgICJuYW1lIjogImlzb2xpdGgtMjAyNy4xLjEteDg2XzY0Lm1zaSIsCiAgICAgICJzaGEyNTYiOiAiNDkyOTRiZDE5YTAzYTVlNGJkZTI4MTQ1MTI2Yzg1MTg2ZjcwNWNiMTdhMTk5ZWFhOTljNWQ2ZjQxZDEwMGM3NSIsCiAgICAgICJzaXplIjogMzA4ODM4NDAsCiAgICAgICJ1cmwiOiAiaHR0cHM6Ly9naXRodWIuY29tL2lzb2xpdGgtcHJvamVjdC9pc29saXRoL3JlbGVhc2VzL2Rvd25sb2FkL3YyMDI3LjEuMS9pc29saXRoLTIwMjcuMS4xLXg4Nl82NC5tc2kiCiAgICB9LAogICAgewogICAgICAibmFtZSI6ICJpc29saXRoLW9lcC0yMDI3LjEuMS1hbWQ2NC5kZWIiLAogICAgICAic2hhMjU2IjogIjIwMzEzNzQ3ZDY1YjRhMzZmNmRmMTVhMDk5ZGJlNzg5YjhiYmIzMWU3NDhmMWUxNTBlZGQwMmQ4ODZmN2FiNWEiLAogICAgICAic2l6ZSI6IDExMDU1ODI0LAogICAgICAidXJsIjogImh0dHBzOi8vZ2l0aHViLmNvbS9pc29saXRoLXByb2plY3QvaXNvbGl0aC9yZWxlYXNlcy9kb3dubG9hZC92MjAyNy4xLjEvaXNvbGl0aC1vZXAtMjAyNy4xLjEtYW1kNjQuZGViIgogICAgfSwKICAgIHsKICAgICAgIm5hbWUiOiAiaXNvbGl0aC1vZXAtMjAyNy4xLjEtYXJtNjQuZGViIiwKICAgICAgInNoYTI1NiI6ICI3NTdjMTdmMzc0NmY1MjQ1ODQ0NmM2YWU0MTZiZmJkYmY1MWUxZWE1YWY3MTMwMDdkNTljYWI1YjJhYTk5YWNiIiwKICAgICAgInNpemUiOiAxMDMwNzc4MiwKICAgICAgInVybCI6ICJodHRwczovL2dpdGh1Yi5jb20vaXNvbGl0aC1wcm9qZWN0L2lzb2xpdGgvcmVsZWFzZXMvZG93bmxvYWQvdjIwMjcuMS4xL2lzb2xpdGgtb2VwLTIwMjcuMS4xLWFybTY0LmRlYiIKICAgIH0KICBdLAogICJtYW5pZmVzdCI6ICJpc29saXRoLXJlbGVhc2UtdjEiLAogICJwcm9kdWN0IjogIm9lcCIsCiAgInJlbGVhc2UiOiAiMjAyNy4xLjEiLAogICJyZWxlYXNlZCI6ICIyMDI2LTEyLTA3VDE4OjIxOjE1WiIKfQo=",
+  "signature_b64": "aQ1AIM8xQRqAUwkcG00tSYcatwT5VT4teKe7i6S6i4I94S/Ybhs5EZN5DPlNFWZwsYUT/BFy4FAfNWPYvZutCg=="
+}

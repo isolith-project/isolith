@@ -6,7 +6,7 @@
   for a Rust binary; it is committed here as the recipe's single source of
   truth, with the two build-time defines the packager must pass:
 
-    candle -dProductVersion=<x.y.z> -dPackagingDir=<dir with the payload>
+    candle -dProductVersion=<x.y.z> -dDisplayVersion=<string> -dPackagingDir=<dir with the payload>
     light  -o <out.msi> <obj>
 
   $(var.PackagingDir) holds the cross-compiled isolith.exe (the editor GUI,
@@ -55,6 +55,23 @@
     <Directory Id="TARGETDIR" Name="SourceDir">
       <Directory Id="ProgramFiles64Folder">
         <Directory Id="INSTALLFOLDER" Name="Isolith">
+          <!-- ARP DisplayVersion override (PKG-PUBLISH version reconciliation).
+               Windows Installer bounds ProductVersion major < 256 (candle
+               CNDL0242), so the calendar string 2027.1.1 cannot be the literal
+               ProductVersion field. The numeric ProductVersion carries a valid
+               projection (major = 2-digit year), and this per-machine component
+               restores the literal calendar string in Add/Remove Programs so
+               every user-visible surface reads the same release string. Lives
+               in INSTALLFOLDER (per-machine) so its HKLM keypath is ICE38-legal
+               (per-user dirs require HKCU keypaths). -->
+          <Component Id="ArpDisplayVersion" Guid="BF8BE2C7-342F-44EC-93DB-E0603E06D479">
+            <RegistryValue Root="HKLM"
+                           Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\[ProductCode]"
+                           Name="DisplayVersion"
+                           Value="$(var.DisplayVersion)"
+                           Type="string"
+                           KeyPath="yes" />
+          </Component>
           <Component Id="IsolithExe" Guid="671229A9-2CD9-4017-B825-9CBBCFF06291">
             <File Id="IsolithExeFile" Name="isolith.exe"
                   Source="$(var.PackagingDir)\isolith.exe" KeyPath="yes" />
@@ -129,6 +146,7 @@
       <ComponentRef Id="SampleAssemblyDoc" />
       <ComponentRef Id="SampleAssemblyConstraints" />
       <ComponentRef Id="StartMenuShortcut" />
+      <ComponentRef Id="ArpDisplayVersion" />
     </Feature>
   </Product>
 </Wix>

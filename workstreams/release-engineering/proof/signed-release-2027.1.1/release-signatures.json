@@ -1,0 +1,30 @@
+{
+  "artifacts": 7,
+  "checksums": {
+    "2027.1.1.classification.toml": "c8082fe667c1b830ce72af44ce161e7ad8a6faf89ee7219efc7821a3fd0861f1",
+    "2027.1.1.json": "2c3b3a8bb6212fd7f67a4e37430ae2e1a649ff75728f2b9a7f8207557852c2af",
+    "isolith-2027.1.1-aarch64.AppImage": "cc634698a60ad9cc21234e9c8ca99555c757903803e74820aaa7367187010ed6",
+    "isolith-2027.1.1-x86_64.AppImage": "0fa849cf3bbce092d885e2d644df473de1b178209bad562341a924de9d7d141a",
+    "isolith-2027.1.1-x86_64.msi": "49294bd19a03a5e4bde28145126c85186f705cb17a199eaa99c5d6f41d100c75",
+    "isolith-oep-2027.1.1-amd64.deb": "20313747d65b4a36f6df15a099dbe789b8bbb31e748f1e150edd02d886f7ab5a",
+    "isolith-oep-2027.1.1-arm64.deb": "757c17f3746f52458446c6ae416bfbdbf51e1ea5af713007d59cab5b2aa99acb"
+  },
+  "detached_signatures": [
+    "2027.1.1.classification.toml.sig",
+    "2027.1.1.json.sig",
+    "SHA256SUMS.sig",
+    "isolith-2027.1.1-aarch64.AppImage.sig",
+    "isolith-2027.1.1-x86_64.AppImage.sig",
+    "isolith-2027.1.1-x86_64.msi.sig",
+    "isolith-oep-2027.1.1-amd64.deb.sig",
+    "isolith-oep-2027.1.1-arm64.deb.sig"
+  ],
+  "public_keys": {
+    "ed25519_update": "workstreams/security/keys/oep-update-signing.pub",
+    "gpg_artifact": "scripts/airgap/keys/oep-airgap-signing.pub.asc"
+  },
+  "schema": "isolith.release-signatures.v1",
+  "signed": "2026-12-07T18:21:15Z",
+  "update_bundle": "signed",
+  "version": "2027.1.1"
+}

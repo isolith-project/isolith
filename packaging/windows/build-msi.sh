@@ -51,6 +51,20 @@ CRATE_VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' "$ROOT/Cargo.toml")"
 VERSION="${OEP_VERSION:-$CRATE_VERSION}"
 [ -n "$VERSION" ] || { echo "cannot read workspace version" >&2; exit 1; }
 
+# Windows Installer bounds ProductVersion major < 256 (candle CNDL0242), so a
+# calendar major like 2027 cannot be the literal ProductVersion. We project the
+# calendar string onto a valid numeric tuple for the MSI's upgrade-key field
+# (major = 2-digit year, minor/patch unchanged) and override the ARP-displayed
+# version to the literal calendar string via a registry value in isolith.wxs,
+# so the MSI ProductVersion stays valid for Windows Installer while every
+# user-visible surface reads the same release string (PKG-PUBLISH).
+PROJECTED_VERSION="$(printf '%s' "$VERSION" | python3 -c 'import re,sys
+v=sys.stdin.read().strip()
+m=re.match(r"(\d+)\.(\d+)\.(\d+)", v)
+if not m: print(v); sys.exit()
+y,mn,p = int(m.group(1)), int(m.group(2)), int(m.group(3))
+print(f"{y-2000}.{mn}.{p}")')"
+
 MSI_NAME="isolith-$VERSION-x86_64.msi"
 REMOTE_WORK='C:\isolith-h6a'
 REMOTE_WORK_FWD="C:/isolith-h6a"
@@ -102,7 +116,7 @@ cat > "$STAGE/build.cmd" <<CMD
 setlocal
 cd /d ${REMOTE_WORK}
 echo BUILD_BEGUN
-"C:\\wix3\\candle.exe" -arch x64 -dProductVersion=$VERSION -dPackagingDir=${REMOTE_WORK} -o Isolith.wixobj Isolith.wxs > candle.log 2>&1
+"C:\\wix3\\candle.exe" -arch x64 -dProductVersion=$PROJECTED_VERSION -dDisplayVersion=$VERSION -dPackagingDir=${REMOTE_WORK} -o Isolith.wixobj Isolith.wxs > candle.log 2>&1
 if errorlevel 1 ( echo CANDLE_FAIL && type candle.log && exit /b 1 )
 "C:\\wix3\\light.exe" -o $MSI_NAME Isolith.wixobj > light.log 2>&1
 if errorlevel 1 ( echo LIGHT_FAIL && type light.log && exit /b 1 )
