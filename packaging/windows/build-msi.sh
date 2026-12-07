@@ -58,11 +58,24 @@ if [[ ! -x "$EXE" ]]; then
 fi
 test -x "$EXE" || { echo "no cross output: $EXE" >&2; exit 1; }
 
+# PKG-EDITOR-DESKTOP (issue #64): the interchange CLI ships alongside the
+# editor. oep-workbench is the `workbench` example of oep-shell, named
+# oep-workbench in the install payload (same example->bin naming the Linux
+# lane uses). Cross-compiled with the same mingw chain as the editor.
+EXE_CLI="$ROOT/target/$TRIPLE/release/oep-workbench.exe"
+if [[ ! -x "$EXE_CLI" ]]; then
+  (cd "$ROOT" && CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER=x86_64-w64-mingw32-gcc \
+    cargo build --release --target "$TRIPLE" -p oep-shell --example workbench) >&2
+  cp "$ROOT/target/$TRIPLE/release/examples/workbench.exe" "$EXE_CLI"
+fi
+test -x "$EXE_CLI" || { echo "no cross output: $EXE_CLI" >&2; exit 1; }
+
 echo "== 2. stage payload =="
 STAGE="$OUT_DIR/msi-stage"
 rm -rf "$STAGE"
 mkdir -p "$STAGE"
 cp "$EXE" "$STAGE/isolith.exe"
+cp "$EXE_CLI" "$STAGE/oep-workbench.exe"
 cp "$ROOT/LICENSE" "$STAGE/LICENSE.txt"
 cp "$ROOT/packaging/windows/isolith.wxs" "$STAGE/Isolith.wxs"
 

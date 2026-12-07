@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  UI-H6a WiX Toolset source for the Isolith MSI (per-machine, 64-bit).
+  UI-H6a/UI-H8C WiX Toolset source for the Isolith MSI (per-machine, 64-bit).
   Built with WiX 3 (candle.exe + light.exe) on the Windows builder (Garage
   VM, 192.168.0.43). This is the same WiX 3 source shape cargo-wix generates
   for a Rust binary; it is committed here as the recipe's single source of
@@ -9,10 +9,17 @@
     candle -dProductVersion=<x.y.z> -dPackagingDir=<dir with the payload>
     light  -o <out.msi> <obj>
 
-  $(var.PackagingDir) holds the cross-compiled isolith.exe and LICENSE.txt so
-  light resolves payload paths against the staging directory (wixl/candle
-  resolve payloads against the current directory, not the .wxs, so the dir
-  define is mandatory).
+  $(var.PackagingDir) holds the cross-compiled isolith.exe (the editor GUI,
+  crate oep-app), oep-workbench.exe (the interchange CLI, oep-shell example
+  workbench) and LICENSE.txt so light resolves payload paths against the
+  staging directory (wixl/candle resolve payloads against the current
+  directory, not the .wxs, so the dir define is mandatory).
+
+  PKG-EDITOR-DESKTOP (issue #64): the MSI ships BOTH binaries - the editor
+  GUI as the product (Start-menu shortcut, install-location registry key)
+  and the oep-workbench interchange CLI alongside it under bin\. A
+  first-time user double-clicks the shortcut and gets the editor window;
+  the CLI stays available for scripting.
 
   No shortcut Icon attribute is set: ICE50 blocks a .ico icon on a shortcut
   whose key file is an exe, and isolith.exe carries no embedded resource icon
@@ -48,6 +55,12 @@
                            Value="[INSTALLFOLDER]"
                            Type="string" />
           </Component>
+          <Directory Id="BINDIR" Name="bin">
+            <Component Id="WorkbenchCli" Guid="8E7A5C49-3B21-4D08-A64F-17C2B41E9D55">
+              <File Id="WorkbenchCliFile" Name="oep-workbench.exe"
+                    Source="$(var.PackagingDir)\oep-workbench.exe" KeyPath="yes" />
+            </Component>
+          </Directory>
           <Component Id="LicenseFile" Guid="5448152C-F360-4BEA-B5E2-98ABC871533C">
             <File Id="LicenseTxt" Name="LICENSE.txt"
                   Source="$(var.PackagingDir)\LICENSE.txt" KeyPath="yes" />
@@ -76,6 +89,7 @@
 
     <Feature Id="Complete" Title="Isolith" Level="1">
       <ComponentRef Id="IsolithExe" />
+      <ComponentRef Id="WorkbenchCli" />
       <ComponentRef Id="LicenseFile" />
       <ComponentRef Id="StartMenuShortcut" />
     </Feature>
