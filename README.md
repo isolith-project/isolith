@@ -43,7 +43,16 @@ behavior to change before general availability.
 The limits are written down rather than implied:
 [what it does not do](docs-site/what-it-does-not-do.html) and the
 [format capability matrix](docs-site/format-matrix.html) state what each reader opens and at
-what fidelity.
+what fidelity. The [CATIA and SolidWorks parity scoreboard](docs-site/parity-scoreboard.html)
+states the editor-parity baseline honestly, one capability at a time: every row carries the
+scope register's own status token, and no row claims more than a green accepted test proves.
+It is generated from `docs/scope-register.json` and is never hand-edited.
+
+One browser page ([local viewer](docs-site/viewer.html), WEB-VIEWER-SPIKE) drops an STL and
+renders it entirely on this device - a wasm32 build of the oep-viewer CPU renderer, no upload
+and no network - a single self-contained file that also works from `file://`. Build it with
+`scripts/build-web-viewer.sh`; the spike record and STEP/CGR price live in
+`workstreams/modeler/ui/proof/WEB-VIEWER-SPIKE/PROOF.md`.
 
 ## Quick start
 
@@ -165,6 +174,7 @@ repository:
 | Admin guide: online and air-gap paths, TLS, backup, recovery | [`docs-site/admin-guide.html`](docs-site/admin-guide.html) |
 | Format capability matrix | [`docs-site/format-matrix.html`](docs-site/format-matrix.html) |
 | What it does not do | [`docs-site/what-it-does-not-do.html`](docs-site/what-it-does-not-do.html) |
+| CATIA / SolidWorks parity scoreboard (generated from the scope register) | [`docs-site/parity-scoreboard.html`](docs-site/parity-scoreboard.html) |
 | License boundary | [`docs-site/license.html`](docs-site/license.html) |
 | Security posture | [`docs-site/security.html`](docs-site/security.html) |
 | Releases and changelog | [`docs-site/releases.html`](docs-site/releases.html) |

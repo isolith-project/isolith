@@ -15,6 +15,7 @@ members = [
     "crates/oep-geo",
     "crates/oep-engine-occ",
     "crates/oep-viewer",
+    "crates/oep-web-viewer",
     "crates/oep-render-worker",
     "crates/oep-web",
     "crates/oep-step",

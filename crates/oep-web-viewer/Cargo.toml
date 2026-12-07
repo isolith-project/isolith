@@ -1,0 +1,22 @@
+[package]
+name = "oep-web-viewer"
+license = "Apache-2.0"
+description = "WEB-VIEWER-SPIKE: wasm32 build of the oep-viewer CPU renderer - drop an STL, render locally, zero network. Spike, not the production page."
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+# cdylib for the wasm32 target; rlib so the STL reader + render path run as
+# hosted unit tests. The raw no_wasm-bindgen ABI keeps the wasm dependency-
+# free and the JS glue about forty lines.
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# The reference CPU rasterizer + camera/scene seam. default-features = false
+# drops wgpu (the gpu feature is what pulls it), making this build for
+# wasm32-unknown-unknown.
+oep-viewer = { path = "../oep-viewer", default-features = false }
+
+[dev-dependencies]

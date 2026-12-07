@@ -11,7 +11,18 @@ repository.workspace = true
 oep-geo = { path = "../oep-geo" }
 # UI-D1 UI-GPU-BACKEND (card-mandated dependency): the shared workspace wgpu
 # (same version egui 0.37 resolves), used only by the GPU viewport backend.
-wgpu = { workspace = true }
+# WEB-VIEWER-SPIKE: wgpu is optional behind the `gpu` feature (default on) so
+# the deterministic std-only CPU renderer (the wasm-viable path) builds for
+# wasm32-unknown-unknown with `--no-default-features` / a `cpu`-only feature
+# set. Desktop builds keep `default = ["gpu"]`, so nothing else changes.
+wgpu = { workspace = true, optional = true }
+
+[features]
+# Renderer backend selection (UI-D1 / UI-GPU-BACKEND). The CPU reference
+# rasterizer is always compiled; the `gpu` feature additionally builds the
+# wgpu viewport backend used by the desktop app.
+default = ["gpu"]
+gpu = ["dep:wgpu"]
 
 [dev-dependencies]
 serde_json = "1"

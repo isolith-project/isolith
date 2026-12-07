@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isolith local viewer - drop an STL, nothing leaves this device</title>
+<!-- inline favicon so the browser never auto-requests /favicon.ico (zero
+     requests of any kind after the initial document load) -->
+<link rel="icon" href="data:,">
+<meta name="description" content="Isolith WEB-VIEWER-SPIKE: a single self-contained page that renders a dropped STL entirely in your browser via a wasm build of the Isolith viewer. No upload, no telemetry, no CDN, no account - the work happens on this device.">
+<!--
+  WEB-VIEWER-SPIKE (self-contained): the compiled oep-web-viewer wasm is
+  embedded below as base64 by scripts/build-web-viewer.sh, so this ONE file
+  is the whole viewer. Open it from file:// or from the air-gap oep-docs
+  site with the network off: every pixel is computed inside wasm linear
+  memory from the dropped bytes. Nothing is uploaded, nothing is fetched.
+  The embedded wasm is produced from crates/oep-web-viewer (spike crate).
+-->
+<style>
+  :root {
+    --bg: #1c1e22; --panel: #23262b; --border: #33373d;
+    --fg: #e7eaee; --muted: #9aa2ab; --accent: #5c9ce8;
+    --good: #6fce96; --bad: #e86767;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg);
+    font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { display: flex; flex-direction: column; }
+  header { padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--panel); }
+  header h1 { margin: 0; font-size: 15px; font-weight: 600; }
+  header h1 small { color: var(--muted); font-weight: 400; margin-left: 8px; }
+  main { flex: 1; display: flex; min-height: 0; }
+  #dropzone { flex: 1; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 10px; padding: 24px; border: 2px dashed var(--border);
+    margin: 16px; border-radius: 10px; text-align: center; color: var(--muted);
+    transition: border-color .15s, color .15s; }
+  #dropzone.drag { border-color: var(--accent); color: var(--fg); }
+  #dropzone.hidden { display: none; }
+  #dropzone .big { font-size: 30px; }
+  #dropzone p { max-width: 480px; margin: 0; }
+  #dropzone button { background: var(--accent); color: #0d1117; border: 0;
+    padding: 8px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; }
+  #viewer { display: none; flex: 1; position: relative; min-height: 0; }
+  #viewer.show { display: block; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  #hud { position: absolute; top: 10px; left: 10px; background: rgba(28,30,34,.85);
+    border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px;
+    font-size: 12px; font-variant-numeric: tabular-nums; pointer-events: none; }
+  #hud b { color: var(--fg); }
+  #hud .row { display: flex; gap: 6px; margin: 2px 0; }
+  #hud .k { color: var(--muted); width: 100px; }
+  #hud .good { color: var(--good); }
+  #err { display: none; position: absolute; top: 50px; left: 50%; transform: translateX(-50%);
+    background: #4a2323; border: 1px solid var(--bad); color: #ffd7d7; border-radius: 8px;
+    padding: 8px 14px; font-size: 13px; z-index: 5; }
+  #toolbar { position: absolute; bottom: 10px; right: 10px; display: flex; gap: 8px; z-index: 4; }
+  #toolbar button { background: var(--panel); color: var(--fg); border: 1px solid var(--border);
+    border-radius: 6px; padding: 5px 10px; cursor: pointer; font-size: 12px; }
+  #toolbar button:hover { border-color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Isolith local viewer<small>WEB-VIEWER-SPIKE &middot; drop a file, it renders on this device only</small></h1>
+</header>
+
+<main>
+  <div id="dropzone">
+    <div class="big">⬇</div>
+    <p>Drop a <b>.stl</b> file (binary or ASCII). Nothing is uploaded and nothing is fetched:
+       a wasm build of the Isolith viewer reads the bytes and rasterizes them here,
+       in this tab. Works offline from <code>file://</code>.</p>
+    <button id="pick" type="button">Choose a file</button>
+  </div>
+
+  <div id="viewer">
+    <canvas id="canvas"></canvas>
+    <div id="hud"></div>
+    <div id="err"></div>
+    <div id="toolbar">
+      <button id="reset" type="button">Reset view</button>
+      <button id="back" type="button">Load another</button>
+    </div>
+    <input id="file" type="file" accept=".stl" hidden>
+  </div>
+</main>
+
+<script>
+"use strict";
+/* ------------------------------------------------------------------ *
+ * Embedded wasm (base64) injected by scripts/build-web-viewer.sh.
+ * Placeholder stays valid-for-an-empty-instance if opened before a
+ * build; the production build replaces it with the real bytes.
+ * ------------------------------------------------------------------ */
+const WASM_B64 = "__OEP_WASM_BASE64__";
+
+const $ = (id) => document.getElementById(id);
+const dropzone = $("dropzone"), viewer = $("viewer"), canvas = $("canvas"),
+      hud = $("hud"), errBox = $("err"), fileInput = $("file");
+const ctx = canvas.getContext("2d");
+const bg = [28, 30, 34];
+let wasm = null;                 // instance.exports
+let yaw = 0.6, pitch = 0.35, resetYaw = 0.6, resetPitch = 0.35;
+let dragging = false, lastX = 0, lastY = 0;
+let lastFrame = { w: 0, h: 0 };
+
+/* ---------------------------- wasm glue ------------------------- */
+function decodeBase64(b64) {
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+function errText() {
+  const cap = 256;
+  const p = wasm.oepw_alloc(cap);
+  const n = wasm.oepw_error_message(p, cap);
+  const t = new TextDecoder().decode(new Uint8Array(wasm.memory.buffer, p, n));
+  wasm.oepw_free(p, cap);
+  return t;
+}
+
+async function initWasm() {
+  if (WASM_B64.includes("OEP_WASM_BASE64") || WASM_B64.length < 1000) {
+    showErr("The viewer wasm is not embedded in this copy. Run scripts/build-web-viewer.sh and reopen.");
+    return null;
+  }
+  const bytes = decodeBase64(WASM_B64);
+  const { instance } = await WebAssembly.instantiate(bytes, {});
+  wasm = instance.exports;
+  return wasm;
+}
+
+/* --------------------------- dropping --------------------------- */
+function acceptFile(file) {
+  if (!file) return;
+  const startMs = performance.now();
+  file.arrayBuffer().then((buf) => {
+    const src = new Uint8Array(buf);
+    const parseStart = performance.now();
+    const ptr = wasm.oepw_alloc(src.length);
+    new Uint8Array(wasm.memory.buffer, ptr, src.length).set(src);
+    const rc = wasm.oepw_parse_stl(ptr, src.length);
+    wasm.oepw_free(ptr, src.length);
+    if (rc !== 0) {
+      showErr("Could not read this file as STL: " + errText());
+      return;
+    }
+    const parseMs = performance.now() - parseStart;
+    const tri = wasm.oepw_triangle_count();
+    const bptr = wasm.oepw_alloc(48);
+    wasm.oepw_bounds(bptr);
+    const mn = new Float64Array(wasm.memory.buffer, bptr, 3);
+    const mx = new Float64Array(wasm.memory.buffer, bptr + 24, 3);
+    const bmin = Array.from(mn), bmax = Array.from(mx);
+    wasm.oepw_free(bptr, 48);
+
+    dropzone.classList.add("hidden");
+    viewer.classList.add("show");
+    render();
+    const totalMs = performance.now() - startMs;
+    const mem = performance.memory ? performance.memory.usedJSHeapSize : 0;
+    updateHud({
+      file: file.name, size: src.length, tri,
+      parseMs, totalMs, mem, bmin, bmax,
+    });
+    errBox.style.display = "none";
+  }).catch(() => showErr("Could not read the dropped file."));
+}
+
+/* --------------------------- rendering -------------------------- */
+function canvasSize() {
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(16, Math.floor(dpr * Math.min(1024, canvas.clientWidth || 640)));
+  const h = Math.max(16, Math.floor(dpr * Math.min(768, canvas.clientHeight || 480)));
+  return { w, h };
+}
+
+function render() {
+  const { w, h } = canvasSize();
+  const t0 = performance.now();
+  const rc = wasm.oepw_render(w, h, yaw, pitch);
+  if (rc !== 0) { showErr("render failed: " + errText()); return; }
+  const ms = performance.now() - t0;
+  const len = wasm.oepw_frame_len();
+  const fptr = wasm.oepw_frame_ptr();
+  const px = new Uint8ClampedArray(wasm.memory.buffer, fptr, len);
+  const img = new ImageData(new Uint8ClampedArray(px), w, h);
+  canvas.width = w; canvas.height = h;
+  ctx.putImageData(img, 0, 0);
+  lastFrame = { w, h };
+  const cell = document.getElementById("hud_render");
+  if (cell) cell.textContent = ms.toFixed(1) + " ms";
+}
+
+function updateHud({ file, size, tri, parseMs, totalMs, mem, bmin, bmax }) {
+  const box = (v) => "[" + v.map((x) => x.toFixed(2)).join(", ") + "]";
+  hud.innerHTML =
+    '<div class="row"><span class="k">file</span><b>' + escapeHtml(file) + "</b></div>" +
+    '<div class="row"><span class="k">size</span>' + (size / 1048576).toFixed(2) + " MB (" + size + " B)</div>" +
+    '<div class="row"><span class="k">triangles</span>' + tri.toLocaleString() + "</div>" +
+    '<div class="row"><span class="k">parse</span>' + parseMs.toFixed(1) + " ms</div>" +
+    '<div class="row"><span class="k">render</span><span id="hud_render">-</span></div>' +
+    '<div class="row"><span class="k">first frame</span><b class="good">' + totalMs.toFixed(1) + " ms</b></div>" +
+    '<div class="row"><span class="k">bounds</span>' + escapeHtml(box(bmin) + " - " + box(bmax)) + "</div>" +
+    '<div class="row"><span class="k">js heap</span>' + (mem ? (mem / 1048576).toFixed(1) + " MB" : "n/a") + "</div>";
+
+}
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function showErr(msg) { errBox.textContent = msg; errBox.style.display = "block"; }
+function clearErr() { errBox.style.display = "none"; }
+
+/* --------------------------- interaction ------------------------ */
+dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("drag"); });
+dropzone.addEventListener("dragleave", () => dropzone.classList.remove("drag"));
+dropzone.addEventListener("drop", (e) => {
+  e.preventDefault(); dropzone.classList.remove("drag");
+  const file = e.dataTransfer.files && e.dataTransfer.files[0];
+  if (file) acceptFile(file);
+});
+$("pick").addEventListener("click", () => fileInput.click());
+fileInput.addEventListener("change", () => { if (fileInput.files[0]) acceptFile(fileInput.files[0]); fileInput.value = ""; });
+
+canvas.addEventListener("mousedown", (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; clearErr(); });
+window.addEventListener("mousemove", (e) => {
+  if (!dragging) return;
+  const dx = e.clientX - lastX, dy = e.clientY - lastY;
+  lastX = e.clientX; lastY = e.clientY;
+  yaw += dx * 0.01;
+  pitch = Math.max(-1.55, Math.min(1.55, pitch + dy * 0.01));
+  render();
+});
+window.addEventListener("mouseup", () => { dragging = false; });
+canvas.addEventListener("touchstart", (e) => {
+  const t = e.touches[0]; dragging = true; lastX = t.clientX; lastY = t.clientY;
+}, { passive: true });
+window.addEventListener("touchmove", (e) => {
+  if (!dragging) return;
+  const t = e.touches[0];
+  const dx = t.clientX - lastX, dy = t.clientY - lastY;
+  lastX = t.clientX; lastY = t.clientY;
+  yaw += dx * 0.01;
+  pitch = Math.max(-1.55, Math.min(1.55, pitch + dy * 0.01));
+  render();
+}, { passive: true });
+window.addEventListener("touchend", () => { dragging = false; });
+$("reset").addEventListener("click", () => { yaw = resetYaw; pitch = resetPitch; render(); });
+$("back").addEventListener("click", () => {
+  viewer.classList.remove("show");
+  dropzone.classList.remove("hidden");
+  clearErr();
+});
+window.addEventListener("resize", () => { if (viewer.classList.contains("show")) render(); });
+
+initWasm().then((w) => { if (w) document.title = "Isolith local viewer (wasm " + (WASM_B64.length / 1024).toFixed(0) + " KB)"; });
+</script>
+</body>
+</html>

@@ -88,12 +88,18 @@ pub trait ViewportBackend: Send + Sync {
 /// The GPU path renders on the same [`wgpu`] the egui renderer uses (one
 /// `wgpu` version in the lock), sharing egui's own device when the app
 /// registered it; see [`crate::gpu::device`]. The CPU path stays forever as
-/// the determinism oracle for CI and GPU-less hosts.
+/// the determinism oracle for CI and GPU-less hosts. On feature sets without
+/// the `gpu` feature (e.g. the wasm32 web-viewer spike) this always returns
+/// the CPU backend.
+#[allow(unused_variables)]
 pub fn select_backend(scene: Scene) -> Box<dyn ViewportBackend> {
-    if crate::gpu::device::gpu_enabled() {
-        if let Some(ctx) = crate::gpu::device::acquire() {
-            if let Some(gpu) = crate::gpu::GpuBackend::new(scene.clone(), ctx) {
-                return Box::new(gpu);
+    #[cfg(feature = "gpu")]
+    {
+        if crate::gpu::device::gpu_enabled() {
+            if let Some(ctx) = crate::gpu::device::acquire() {
+                if let Some(gpu) = crate::gpu::GpuBackend::new(scene.clone(), ctx) {
+                    return Box::new(gpu);
+                }
             }
         }
     }
