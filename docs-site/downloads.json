@@ -1,61 +1,61 @@
 {
   "schema": "isolith.downloads-manifest.v1",
-  "release": "2027.1.0",
+  "release": "2027.1.1",
   "train": "2027.1",
-  "generated_utc": "2026-12-07T05:00:00Z",
-  "gate": "public surface open on GitHub Releases (2026-10-27 gate); GA v2027.1.0 promoted 2026-11-20T08:02Z after canary soak; linux x86_64 AppImage + amd64 .deb folded in by DIST-LINUX-X86_64 (2026-12-07)",
-  "base_url": "https://github.com/isolith-project/isolith/releases/download/v2027.1.0",
+  "generated_utc": "2026-12-07T10:30:00Z",
+  "gate": "public surface open on GitHub Releases (2026-10-27 gate); GA v2027.1.0 promoted 2026-11-20T08:02Z; PKG-PUBLISH 2026-12-07 promotes the editor-bearing installers as v2027.1.1 (same interop + PDM foundation, editor GUI now in every installer)",
+  "base_url": "https://github.com/isolith-project/isolith/releases/download/v2027.1.1",
   "signature_id": "e84406ed95b05cbe7003296a7296cd782bb4c45087323fc165f7230017a6a811",
-  "unsigned_note": "binaries are NOT code-signed in 2027.1.0; Windows SmartScreen will warn on install",
-  "macos_note": "no Apple desktop artifact ships in 2027.1.0; a source build is documented only (macos-cli.md)",
+  "unsigned_note": "binaries are NOT code-signed in 2027.1.1; Windows SmartScreen will warn on install",
+  "macos_note": "no Apple desktop artifact ships in 2027.1.1; a source build is documented only (macos-cli.md)",
   "downloads": [
     {
       "platform": "linux-aarch64",
-      "artifact": "oep-workbench-isolith-oep-aarch64.AppImage",
+      "artifact": "isolith-2027.1.1-aarch64.AppImage",
       "kind": "desktop-editor",
-      "version": "2027.1.0",
-      "sha256": "66a0e75b079ba02af665ef2c4e9977eccb8a4a634416cb2a3dedc2d94eb60b3b",
+      "version": "2027.1.1",
+      "sha256": "cc634698a60ad9cc21234e9c8ca99555c757903803e74820aaa7367187010ed6",
       "signature_id": "e84406ed95b05cbe7003296a7296cd782bb4c45087323fc165f7230017a6a811"
     },
     {
       "platform": "linux-arm64",
-      "artifact": "isolith-oep-2027.1.0-arm64.deb",
+      "artifact": "isolith-oep-2027.1.1-arm64.deb",
       "kind": "desktop-bundle",
-      "version": "2027.1.0",
-      "sha256": "2745e08fd6294ff25727f3b560f3722a4254d4a2c1d5d537f054741f31118ae8",
+      "version": "2027.1.1",
+      "sha256": "757c17f3746f52458446c6ae416bfbdbf51e1ea5af713007d59cab5b2aa99acb",
       "signature_id": "e84406ed95b05cbe7003296a7296cd782bb4c45087323fc165f7230017a6a811"
     },
     {
       "platform": "windows-x86_64",
-      "artifact": "isolith-oep-workbench-x86_64-pc-windows-gnu-2027.1.0.msi",
+      "artifact": "isolith-2027.1.1-x86_64.msi",
       "kind": "desktop-editor",
-      "version": "2027.1.0",
-      "sha256": "45ea439ee01a52a338c990c5fd2df68c6b16ac440d969be308f47f3a58bd5057",
+      "version": "2027.1.1",
+      "sha256": "49294bd19a03a5e4bde28145126c85186f705cb17a199eaa99c5d6f41d100c75",
       "signature_id": "e84406ed95b05cbe7003296a7296cd782bb4c45087323fc165f7230017a6a811"
     },
     {
       "platform": "linux-x86_64",
-      "artifact": "oep-workbench-isolith-oep-x86_64.AppImage",
+      "artifact": "isolith-2027.1.1-x86_64.AppImage",
       "kind": "desktop-editor",
-      "version": "2027.1.0",
-      "sha256": "451c873fadb329a9bddfd8dfbada666e0fc5020273b797f881bb049e9af97ac8",
+      "version": "2027.1.1",
+      "sha256": "0fa849cf3bbce092d885e2d644df473de1b178209bad562341a924de9d7d141a",
       "signature_id": "e84406ed95b05cbe7003296a7296cd782bb4c45087323fc165f7230017a6a811"
     },
     {
       "platform": "linux-amd64",
-      "artifact": "isolith-oep-2027.1.0-amd64.deb",
+      "artifact": "isolith-oep-2027.1.1-amd64.deb",
       "kind": "desktop-bundle",
-      "version": "2027.1.0",
-      "sha256": "97873d46f7a9d9786a16a620ff75f6f81bd29553c3c5a4e09ec2726e540aea08",
+      "version": "2027.1.1",
+      "sha256": "20313747d65b4a36f6df15a099dbe789b8bbb31e748f1e150edd02d886f7ab5a",
       "signature_id": "e84406ed95b05cbe7003296a7296cd782bb4c45087323fc165f7230017a6a811"
     },
     {
       "platform": "update-feed",
       "artifact": "update.bundle.json",
       "kind": "update-feed",
-      "version": "2027.1.0",
-      "sha256": "6f2166b4a2ab27e88c131f91e60a50ae37caaea636c1f30b668e7ce001dceda6",
-      "note": "UPDATE-CHANNEL (decision #20): the signed update manifest a release cut publishes to its artifact store is the SAME file listed here, so the site and the in-program check read the same signed bytes. GA release v2027.1.0 carries the identical bundle.",
+      "version": "2027.1.1",
+      "sha256": "424d30394f22a6c106614357ad6375f39095568911c75cf2760c56b52d71a6de",
+      "note": "UPDATE-CHANNEL (decision #20): the signed update manifest a release cut publishes to its artifact store is the SAME file listed here, so the site and the in-program check read the same signed bytes. Release v2027.1.1 carries the identical bundle.",
       "signature_id": "e84406ed95b05cbe7003296a7296cd782bb4c45087323fc165f7230017a6a811"
     }
   ]
