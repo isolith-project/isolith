@@ -11,15 +11,25 @@
 
   $(var.PackagingDir) holds the cross-compiled isolith.exe (the editor GUI,
   crate oep-app), oep-workbench.exe (the interchange CLI, oep-shell example
-  workbench) and LICENSE.txt so light resolves payload paths against the
-  staging directory (wixl/candle resolve payloads against the current
-  directory, not the .wxs, so the dir define is mandatory).
+  workbench), LICENSE.txt and the bundled sample documents under examples/
+  so light resolves payload paths against the staging directory (wixl/candle
+  resolve payloads against the current directory, not the .wxs, so the dir
+  define is mandatory).
 
   PKG-EDITOR-DESKTOP (issue #64): the MSI ships BOTH binaries - the editor
   GUI as the product (Start-menu shortcut, install-location registry key)
   and the oep-workbench interchange CLI alongside it under bin\. A
   first-time user double-clicks the shortcut and gets the editor window;
   the CLI stays available for scripting.
+
+  FIRST-RUN-SAMPLES: the MSI also ships the three bundled sample documents
+  so a fresh install shows them on disk. The staging layout mirrors the
+  repo's examples/ directory:
+    examples/bracket/bracket.oepdoc
+    examples/bracket/bracket-drawing.svg
+    examples/bracket/bracket-drawing.pdf
+    examples/assembly/assembly.oepdoc
+    examples/assembly/assembly.constraints.json
 
   No shortcut Icon attribute is set: ICE50 blocks a .ico icon on a shortcut
   whose key file is an exe, and isolith.exe carries no embedded resource icon
@@ -65,6 +75,28 @@
             <File Id="LicenseTxt" Name="LICENSE.txt"
                   Source="$(var.PackagingDir)\LICENSE.txt" KeyPath="yes" />
           </Component>
+          <Directory Id="ExamplesDir" Name="examples">
+            <Component Id="SampleBracketDoc" Guid="3E9A4F01-4B42-4A9E-8C7C-2E5D0A1B6C01">
+              <File Id="SampleBracketDocFile" Name="bracket.oepdoc"
+                    Source="$(var.PackagingDir)\examples\bracket\bracket.oepdoc" KeyPath="yes" />
+            </Component>
+            <Component Id="SampleBracketSvg" Guid="3E9A4F02-4B42-4A9E-8C7C-2E5D0A1B6C02">
+              <File Id="SampleBracketSvgFile" Name="bracket-drawing.svg"
+                    Source="$(var.PackagingDir)\examples\bracket\bracket-drawing.svg" KeyPath="yes" />
+            </Component>
+            <Component Id="SampleBracketPdf" Guid="3E9A4F03-4B42-4A9E-8C7C-2E5D0A1B6C03">
+              <File Id="SampleBracketPdfFile" Name="bracket-drawing.pdf"
+                    Source="$(var.PackagingDir)\examples\bracket\bracket-drawing.pdf" KeyPath="yes" />
+            </Component>
+            <Component Id="SampleAssemblyDoc" Guid="3E9A4F04-4B42-4A9E-8C7C-2E5D0A1B6C04">
+              <File Id="SampleAssemblyDocFile" Name="assembly.oepdoc"
+                    Source="$(var.PackagingDir)\examples\assembly\assembly.oepdoc" KeyPath="yes" />
+            </Component>
+            <Component Id="SampleAssemblyConstraints" Guid="3E9A4F05-4B42-4A9E-8C7C-2E5D0A1B6C05">
+              <File Id="SampleAssemblyConstraintsFile" Name="assembly.constraints.json"
+                    Source="$(var.PackagingDir)\examples\assembly\assembly.constraints.json" KeyPath="yes" />
+            </Component>
+          </Directory>
         </Directory>
       </Directory>
       <Directory Id="ProgramMenuFolder">
@@ -91,6 +123,11 @@
       <ComponentRef Id="IsolithExe" />
       <ComponentRef Id="WorkbenchCli" />
       <ComponentRef Id="LicenseFile" />
+      <ComponentRef Id="SampleBracketDoc" />
+      <ComponentRef Id="SampleBracketSvg" />
+      <ComponentRef Id="SampleBracketPdf" />
+      <ComponentRef Id="SampleAssemblyDoc" />
+      <ComponentRef Id="SampleAssemblyConstraints" />
       <ComponentRef Id="StartMenuShortcut" />
     </Feature>
   </Product>
