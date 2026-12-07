@@ -42,7 +42,7 @@ components stay Apache-2.0.
 
 ## The per-crate map
 
-34 workspace crates. Licence column is the SPDX identifier every crate must
+35 workspace crates. Licence column is the SPDX identifier every crate must
 declare in its `Cargo.toml`.
 
 | Crate | Licence | Workstream | Why |
@@ -53,6 +53,7 @@ declare in its `Cargo.toml`.
 | oep-geo | Apache-2.0 | P6 | geometry core and model representation (library) |
 | oep-engine-occ | Apache-2.0 | P6 | OCCT geometry-kernel binding behind the oep-geo seam (library) |
 | oep-viewer | Apache-2.0 | P6 | preview viewer, desktop app shell (application) |
+| oep-web-viewer | Apache-2.0 | P6 | WEB-VIEWER-SPIKE: wasm32 build of the oep-viewer CPU renderer for the local browser viewer, STL reader + raw wasm ABI (library/cdylib; spike to be folded into the production web viewer) |
 | oep-step | Apache-2.0 | P4 | STEP AP242/QIF/JT interop (library) |
 | oep-step-pmi | Apache-2.0 | P4 | STEP AP242 semantic PMI import (library) |
 | oep-pmi | Apache-2.0 | P6 | PMI model schema (library) |
