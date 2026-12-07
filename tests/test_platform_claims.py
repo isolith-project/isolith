@@ -140,7 +140,7 @@ def test_no_page_claims_a_platform_without_an_asset():
 
 def test_download_pages_are_platform_specific():
     """The download and getting-started pages state exactly what exists, per
-    platform and architecture, including the ARM-only Linux packages."""
+    platform and architecture, including the Linux x86_64/amd64 packages."""
     dl = read(os.path.join(SITE, "download.html"))
     gs = read(os.path.join(SITE, "getting-started.html"))
     # exact artifact names appear on the download page
@@ -149,9 +149,10 @@ def test_download_pages_are_platform_specific():
         if r.get("kind") == "update-feed":
             continue
         assert r["artifact"] in dl, f"download.html missing artifact {r['artifact']}"
-    # Windows x86_64 and Linux ARM-specific claims present
+    # Windows x86_64 and Linux ARM + x86_64-specific claims present
     assert "x86_64" in dl
     assert "aarch64" in dl and "arm64" in dl
+    assert "amd64" in dl
     assert "Windows" in dl and "Linux" in dl
 
 

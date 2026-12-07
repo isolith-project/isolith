@@ -56,11 +56,19 @@ PUBLIC_FEATURES=""
 if [ "${ISOLITH_PUBLIC_BUILD:-0}" = "1" ]; then
   PUBLIC_FEATURES="--features oep-update/public-default-source"
 fi
+# DIST-LINUX-X86_64: bake the release version banner so `oep-workbench --version`
+# reports the same release the .deb names (OEP_VERSION).
+RELEASE_ENV=""
+if [ -n "${OEP_RELEASE_VERSION:-}" ]; then
+  RELEASE_ENV="OEP_RELEASE_VERSION=$OEP_RELEASE_VERSION"
+elif [ -n "${OEP_VERSION:-}" ]; then
+  RELEASE_ENV="OEP_RELEASE_VERSION=$OEP_VERSION"
+fi
 for BIN in "$@"; do
   SRC="$REPO/target/release/$BIN"
   if [ ! -x "$SRC" ]; then
     echo "building $BIN (release) ..." >&2
-    (cd "$REPO" && cargo build --release --offline --bin "$BIN" $PUBLIC_FEATURES) >&2
+    (cd "$REPO" && env $RELEASE_ENV cargo build --release --offline --bin "$BIN" $PUBLIC_FEATURES) >&2
   fi
   test -x "$SRC" || { echo "no release binary: $SRC" >&2; exit 1; }
   cp "$SRC" "$STAGE/usr/bin/$BIN"
