@@ -67,6 +67,8 @@ crates/oep-engine-occ/.* @don
 /crates/oep-engine-occ/ @don
 crates/oep-viewer/.* @don
 /crates/oep-viewer/ @don
+crates/oep-web-viewer/.* @don
+/crates/oep-web-viewer/ @don
 crates/oep-render-worker/.* @don
 /crates/oep-render-worker/ @don
 crates/oep-web/.* @don
