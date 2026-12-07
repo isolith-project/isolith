@@ -1,0 +1,25 @@
+{
+  "viewer_html": "/home/r1a/isolith-main/.worktrees/dist-web-viewer-spike/docs-site/viewer.html",
+  "model_stl": "/home/r1a/.hermes/cache/scratch/web-viewer/10mb-sphere.stl",
+  "page_load_ms": 24996,
+  "session_requests": [
+    {
+      "after_page_load": false,
+      "method": "GET",
+      "url": "http://127.0.0.1:9441/viewer.html",
+      "timestamp": 5414405.271216
+    }
+  ],
+  "network_domain_events": [
+    "Network.requestWillBeSent",
+    "Network.requestWillBeSentExtraInfo",
+    "Network.responseReceivedExtraInfo",
+    "Network.responseReceived",
+    "Network.policyUpdated",
+    "Network.dataReceived",
+    "Network.loadingFinished"
+  ],
+  "requests_after_page_load": 0,
+  "render_done_ms_approx": 25596.010901,
+  "hud": "file10mb-sphere.stlsize9.55 MB (10010084 B)triangles200,200parse20.1 msrender-first frame101.4 msbounds[-50.00, -50.00, -50.00] - [50.00, 50.00, 50.00]js heap37.1 MB"
+}

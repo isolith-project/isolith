@@ -28,6 +28,10 @@
 pub mod backend;
 pub mod camera;
 pub mod clip;
+/// GPU viewport backend (wave D, UI-D1): built only when the `gpu` feature is
+/// enabled (the default for desktop). WEB-VIEWER-SPIKE gates the wasm32 build
+/// of the crate to the std-only CPU renderer, which needs no wgpu.
+#[cfg(feature = "gpu")]
 pub mod gpu;
 pub mod overlay;
 pub mod pick;
@@ -45,6 +49,7 @@ pub const WORKSTREAM: &str = "P6-VIEWER";
 pub use backend::{select_backend, CpuBackend, ViewportBackend};
 pub use camera::Camera;
 pub use clip::{ClipPlane, Side};
+#[cfg(feature = "gpu")]
 pub use gpu::GpuBackend;
 pub use oep_geo::math::{Vec3, Vec4};
 pub use overlay::{
