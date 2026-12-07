@@ -2,7 +2,7 @@
   "schema": "isolith.downloads-manifest.v1",
   "release": "2027.1.0",
   "train": "2027.1",
-  "generated_from": "CROSS-PLATFORM-INSTALLERS card (2027-10-27)",
+  "generated_from": "CROSS-PLATFORM-INSTALLERS card (2027-10-27); linux x86_64 AppImage + amd64 .deb added by DIST-LINUX-X86_64 (2026-12-07)",
   "gate": "artifacts are canary/prerelease channel only until Don opens the public surface",
   "signature": {
     "id": "e84406ed95b05cbe7003296a7296cd782bb4c45087323fc165f7230017a6a811",
@@ -27,6 +27,22 @@
         "version": "2027.1.0",
         "sha256": null,
         "installed": "dpkg -i PASS on clean Ubuntu 24.04; editor workflow PASS"
+      },
+      {
+        "platform": "linux-x86_64",
+        "artifact": "oep-workbench-isolith-oep-x86_64.AppImage",
+        "kind": "desktop-editor",
+        "version": "2027.1.0",
+        "sha256": "451c873fadb329a9bddfd8dfbada666e0fc5020273b797f881bb049e9af97ac8",
+        "run_proof": "editor workflow PASS on Garage x86_64 Linux VM (192.168.0.43): --version reports 2027.1.0, FUSE-less --appimage-extract-and-run path, open model, change parameter, export STEP"
+      },
+      {
+        "platform": "linux-amd64",
+        "artifact": "isolith-oep-2027.1.0-amd64.deb",
+        "kind": "desktop-bundle",
+        "version": "2027.1.0",
+        "sha256": "97873d46f7a9d9786a16a620ff75f6f81bd29553c3c5a4e09ec2726e540aea08",
+        "installed": "dpkg -i PASS on Garage x86_64 Linux VM (Ubuntu 24.04); /usr/bin/oep-workbench --version reports 2027.1.0; editor workflow PASS"
       }
     ],
     "windows": [

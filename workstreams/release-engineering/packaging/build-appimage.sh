@@ -28,9 +28,19 @@ PUBLIC_FEATURES=""
 if [ "${ISOLITH_PUBLIC_BUILD:-0}" = "1" ]; then
   PUBLIC_FEATURES="--features oep-update/public-default-source"
 fi
+# DIST-LINUX-X86_64: the release version banner (`--version`, OEP_RELEASE_VERSION)
+# must match the packaged release. OEP_VERSION is the same value the .deb
+# carries; bake it in when building so `oep-workbench --version` and
+# `oep --version` report the actual release.
+RELEASE_ENV=""
+if [ -n "${OEP_RELEASE_VERSION:-}" ]; then
+  RELEASE_ENV="OEP_RELEASE_VERSION=$OEP_RELEASE_VERSION"
+elif [ -n "${OEP_VERSION:-}" ]; then
+  RELEASE_ENV="OEP_RELEASE_VERSION=$OEP_VERSION"
+fi
 if [[ ! -x "$SRC_BIN" ]]; then
   echo "building $BIN (release) ..." >&2
-  (cd "$REPO" && cargo build --release --offline --bin "$BIN" $PUBLIC_FEATURES) >&2
+  (cd "$REPO" && env $RELEASE_ENV cargo build --release --offline --bin "$BIN" $PUBLIC_FEATURES) >&2
 fi
 
 # --- appimagetool ------------------------------------------------------------

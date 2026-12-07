@@ -808,6 +808,22 @@ fn print_solve(report: &oep_assem::SolveReport) {
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
+
+    // DIST-LINUX-X86_64 (card-mandated acceptance): `--version` / `-V` prints
+    // the release banner and exits headless, so packaged builds (AppImage,
+    // .deb) can state their release version without opening a window. The
+    // release version is baked at build time via OEP_RELEASE_VERSION when the
+    // packaging scripts set it (the .deb carries the same OEP_VERSION), and
+    // falls back to the crate version for developer builds. No dependency
+    // added; plain std::env scan, same shape as the UI-H6A --version handler.
+    let release = option_env!("OEP_RELEASE_VERSION").unwrap_or(env!("CARGO_PKG_VERSION"));
+    if let Some(arg) = args.first() {
+        if arg == "--version" || arg == "-V" {
+            println!("oep-workbench {release}");
+            return;
+        }
+    }
+
     if args.is_empty() {
         print!("{}", commands::render_index());
         std::process::exit(1);

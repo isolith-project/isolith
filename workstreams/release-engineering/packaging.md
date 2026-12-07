@@ -102,6 +102,10 @@ cross-target `target/<triple>/release` for Windows).
 Linux desktop package host verification (this card): aarch64 U1-class host
 (promaxgb10-83f1, Ubuntu 24.04, FUSE-less so AppImage runs with
 `--appimage-extract-and-run`), see `workstreams/release-engineering/proof/`.
+The x86_64 AppImage + amd64 .deb are built and verified on the Garage
+x86_64 Linux VM (isolith-x64, Ubuntu 24.04, `op@192.168.0.43:2222`) by
+DIST-LINUX-X86_64; the VM doubles as the acceptance host for
+`oep --version` and the packaged editor workflow.
 
 ## Proof recorded in workstreams/release-engineering/proof/
 

@@ -32,12 +32,12 @@ SHA-256 before installing.</p>
 <tbody id="rows"><tr><td colspan="5">loading downloads.json...</td></tr></tbody>
 </table>
 <p>The desktop platform rows above are every artifact v2027.1.0 carries for a
-desktop OS: the Windows x86_64 MSI and the two Linux ARM packages (aarch64
-AppImage and arm64 .deb). No Apple desktop prebuilt ships in 2027.1.0, and no
-x86_64 Linux prebuilt ships either; a source build is documented in the
-packaging docs. The update-feed row is the signed update manifest, not a
-platform. The PDM server, web UI and workers are the Docker distribution, not
-part of this download.</p>
+desktop OS: the Windows x86_64 MSI and the four Linux packages (x86_64
+AppImage + amd64 .deb, and aarch64 AppImage + arm64 .deb). No Apple desktop
+prebuilt ships in 2027.1.0; a source build is documented in the packaging
+docs. The update-feed row is the signed update manifest, not a platform. The
+PDM server, web UI and workers are the Docker distribution, not part of this
+download.</p>
 <script>
 fetch('downloads.json').then(function (r) { return r.json(); }).then(function (m) {
   var rows = document.getElementById('rows');

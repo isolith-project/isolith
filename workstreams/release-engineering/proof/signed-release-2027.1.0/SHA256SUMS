@@ -1,5 +1,7 @@
 7be31261af792807fe558c142f356f5c4a99bc8b99a6fd75e2bf9f4a199dde93  2027.1.0.classification.toml
 219f77088b7070a78e7f590b14f700ea3c71748d5cf00597dbee3cc0325a882a  2027.1.0.json
+97873d46f7a9d9786a16a620ff75f6f81bd29553c3c5a4e09ec2726e540aea08  isolith-oep-2027.1.0-amd64.deb
 2745e08fd6294ff25727f3b560f3722a4254d4a2c1d5d537f054741f31118ae8  isolith-oep-2027.1.0-arm64.deb
 45ea439ee01a52a338c990c5fd2df68c6b16ac440d969be308f47f3a58bd5057  isolith-oep-workbench-x86_64-pc-windows-gnu-2027.1.0.msi
 66a0e75b079ba02af665ef2c4e9977eccb8a4a634416cb2a3dedc2d94eb60b3b  oep-workbench-isolith-oep-aarch64.AppImage
+451c873fadb329a9bddfd8dfbada666e0fc5020273b797f881bb049e9af97ac8  oep-workbench-isolith-oep-x86_64.AppImage

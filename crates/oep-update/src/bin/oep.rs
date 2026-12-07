@@ -42,6 +42,16 @@ fn main() {
 
 fn run(args: &[String]) -> i32 {
     match args.split_first() {
+        Some((first, _)) if first.as_str() == "--version" || first.as_str() == "-V" => {
+            // DIST-LINUX-X86_64 (card-mandated acceptance): `oep --version`
+            // reports the release. Release version baked at build time via
+            // OEP_RELEASE_VERSION (the packaging scripts set it to the same
+            // OEP_VERSION the .deb carries); developer builds fall back to
+            // the crate version. No dependency added.
+            let release = option_env!("OEP_RELEASE_VERSION").unwrap_or(env!("CARGO_PKG_VERSION"));
+            println!("oep {release}");
+            0
+        }
         Some((first, rest)) if first.as_str() == "update" => run_update(rest),
         Some((first, _))
             if first.as_str() == "--help" || first.as_str() == "-h" || first.as_str() == "help" =>
