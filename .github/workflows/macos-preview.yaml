@@ -73,10 +73,18 @@ jobs:
           cargo build --release -p oep-app
           cargo build --release -p oep-shell --example workbench
 
-      - name: Run the unit tests (same scope as the CI unit leg)
+      - name: Run the unit tests (the shipped editor crate only)
+        # Scoped to -p oep-app --lib on purpose (measured 2026-12-07 on hosted
+        # Apple silicon): a full `cargo test --workspace --lib` cannot run on
+        # macOS because oep-sandbox's seccomp tests reference Linux-only
+        # libc::SYS_* constants (seccomp is a Linux kernel feature; there is no
+        # seccomp on macOS). The full-workspace unit leg stays on the existing
+        # ubuntu CI lane. The unit tests for the crate the macOS artifact ships
+        # (oep-app) are what this job runs, matching what the preview build
+        # actually contains.
         run: |
           set -o pipefail
-          cargo test --workspace --lib 2>&1 | tail -25
+          cargo test -p oep-app --lib 2>&1 | tail -25
 
       - name: Package the macOS preview bundle (build-macos.sh runs its own --smoke)
         run: |
