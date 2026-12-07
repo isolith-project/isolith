@@ -43,7 +43,12 @@ mkdir -p "$OUT_DIR"
 OUT_DIR="$(cd "$OUT_DIR" && pwd)"
 
 TRIPLE=x86_64-pc-windows-gnu
-VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' "$ROOT/Cargo.toml")"
+CRATE_VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' "$ROOT/Cargo.toml")"
+# OEP_VERSION is the calendar release-train string (e.g. 2027.1.1) that a
+# release names its files with. It defaults to the crate version for developer
+# builds, and IS the value baked into the MSI ProductVersion + the editor/CLI
+# --version banners at release time (PKG-PUBLISH version reconciliation).
+VERSION="${OEP_VERSION:-$CRATE_VERSION}"
 [ -n "$VERSION" ] || { echo "cannot read workspace version" >&2; exit 1; }
 
 MSI_NAME="isolith-$VERSION-x86_64.msi"
@@ -51,6 +56,10 @@ REMOTE_WORK='C:\isolith-h6a'
 REMOTE_WORK_FWD="C:/isolith-h6a"
 
 echo "== 1. cross-compile (if needed) =="
+# Bake the release version into the editor + CLI --version / title banners
+# (PKG-PUBLISH reconciliation: the shipped binary reports the calendar release
+# string the tag and manifest carry, not the crate version).
+export OEP_RELEASE_VERSION="${OEP_RELEASE_VERSION:-$VERSION}"
 EXE="$ROOT/target/$TRIPLE/release/isolith.exe"
 if [[ ! -x "$EXE" ]]; then
   (cd "$ROOT" && CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER=x86_64-w64-mingw32-gcc \

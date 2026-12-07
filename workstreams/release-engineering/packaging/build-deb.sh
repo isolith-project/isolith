@@ -80,6 +80,11 @@ for BIN in "$@"; do
       (cd "$REPO" && env $RELEASE_ENV cargo build --release --offline -p oep-shell --example workbench) >&2
       mkdir -p "$REPO/target/release"
       cp "$REPO/target/release/examples/workbench" "$SRC"
+    elif [ "$BIN" = "isolith" ]; then
+      # PKG-PUBLISH: the packaged editor must report the same calendar
+      # release string the .deb names, so bake OEP_RELEASE_VERSION here too
+      # (mirrors the workbench/`oep` banner mechanism).
+      (cd "$REPO" && env $RELEASE_ENV cargo build --release --offline --bin "isolith" $PUBLIC_FEATURES) >&2
     else
       (cd "$REPO" && env $RELEASE_ENV cargo build --release --offline --bin "$BIN" $PUBLIC_FEATURES) >&2
     fi
@@ -107,6 +112,9 @@ if [ "$HAS_EDITOR" = "1" ]; then
   # Reuse the committed editor .desktop (Name/Icon/Exec already correct).
   if [ -f "$REPO/packaging/appimage/isolith.desktop" ]; then
     cp "$REPO/packaging/appimage/isolith.desktop" "$STAGE/usr/share/applications/isolith.desktop"
+    # PKG-PUBLISH: substitute the calendar release string so the shipped
+    # .desktop WM class agrees with the tag/ProductVersion/--version.
+    sed -i "s/@VERSION@/$VERSION/g" "$STAGE/usr/share/applications/isolith.desktop"
   else
 cat > "$STAGE/usr/share/applications/isolith.desktop" <<EOF
 [Desktop Entry]

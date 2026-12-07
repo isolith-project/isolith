@@ -51,6 +51,12 @@ CLI_BIN=oep-workbench
 SRC_CLI="$ROOT/target/release/$CLI_BIN"
 PKG_VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' "$ROOT/Cargo.toml")"
 [ -n "$PKG_VERSION" ] || { echo "cannot read workspace version" >&2; exit 1; }
+# OEP_VERSION is the calendar release-train string (e.g. 2027.1.1) that a
+# release names its files with. It defaults to the crate version for developer
+# builds, and IS the value baked into the AppImage file name + the editor/CLI
+# --version banners at release time (PKG-PUBLISH reconciliation).
+VERSION="${OEP_VERSION:-$PKG_VERSION}"
+export OEP_RELEASE_VERSION="${OEP_RELEASE_VERSION:-$VERSION}"
 
 # --- resolve the release binary -------------------------------------------
 if [[ ! -x "$SRC_BIN" ]]; then
@@ -101,6 +107,9 @@ cp "$ROOT/packaging/appimage/isolith.desktop" "$APP/usr/share/applications/isoli
 # two-part assembly with mates, and the drawing exports.
 mkdir -p "$APP/usr/share/isolith/examples"
 cp -r "$ROOT/examples/." "$APP/usr/share/isolith/examples/"
+# Substitute the calendar release string into the shipped .desktop so its WM
+# class carries the same version as the tag/manifest (PKG-PUBLISH).
+sed -i "s/@VERSION@/$VERSION/g" "$APP/$BIN.desktop" "$APP/usr/share/applications/isolith.desktop"
 for LIC in LICENSE LICENSE-APACHE LICENSE-AGPL NOTICE; do
   cp "$ROOT/$LIC" "$APP/usr/share/licenses/isolith/$LIC"
 done
@@ -115,7 +124,7 @@ cp "$APP/isolith.png" "$APP/.DirIcon"
 
 # --- package ----------------------------------------------------------------
 mkdir -p "$OUT_DIR"
-ARTIFACT="isolith-$PKG_VERSION-$HOST_ARCH.AppImage"
+ARTIFACT="isolith-$VERSION-$HOST_ARCH.AppImage"
 rm -f "$OUT_DIR/$ARTIFACT"
 echo "building $ARTIFACT ..." >&2
 "$AIT" --appimage-extract-and-run "$APP" "$OUT_DIR/$ARTIFACT" >&2
