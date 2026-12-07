@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Download - Isolith</title>
-<meta name="description" content="Download Isolith. The 2027.1.0 release ships desktop installers for Windows (x86_64) and Linux (x86_64 AppImage + amd64 .deb, plus ARM aarch64 AppImage and arm64 .deb) from GitHub Releases together with SHA-256 checksums. This site hosts documentation only; it never hosts binaries or source downloads.">
+<meta name="description" content="Download Isolith. The 2027.1.1 release ships desktop installers that include the editor GUI for Windows (x86_64) and Linux (x86_64 AppImage + amd64 .deb, plus ARM aarch64 AppImage and arm64 .deb) from GitHub Releases together with SHA-256 checksums and signatures. This site hosts documentation only; it never hosts binaries or source downloads.">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -34,19 +34,21 @@
     Every desktop installer here is listed under the exact platform and
     architecture it was built for, and the exact release asset you will
     download. Nothing on this page names a platform the current release does
-    not carry an artifact for. The 2027.1.0 release ships installers for
-    Windows (x86_64) and Linux on both x86_64 (AppImage + amd64 .deb) and ARM
-    (aarch64 AppImage and arm64 .deb); there is no Apple desktop artifact in
-    this release.
-    Every file has a SHA-256 checksum sidecar, and this documentation site
-    hosts no binaries and no source downloads: the artifacts live on GitHub,
-    and you verify them by checksum before you run anything.
+    not carry an artifact for. The 2027.1.1 release ships <strong>the editor
+    GUI</strong> plus the interchange workbench CLI for Windows (x86_64) and
+    Linux on both x86_64 (AppImage + amd64 .deb) and ARM (aarch64 AppImage
+    and arm64 .deb); there is no Apple desktop artifact in this release.
+    Every file has a SHA-256 checksum sidecar and a detached signature, and
+    this documentation site hosts no binaries and no source downloads: the
+    artifacts live on GitHub, and you verify them by checksum before you run
+    anything.
   </p>
 
-  <h2>Platforms and architectures in 2027.1.0</h2>
+  <h2>Platforms and architectures in 2027.1.1</h2>
   <p>
     These are the platforms, architectures and artifacts the current release
-    ships, exactly:
+    ships, exactly. Each installer carries both the editor (<code>isolith</code>)
+    and the interchange CLI (<code>oep-workbench</code>):
   </p>
   <table>
     <thead>
@@ -60,36 +62,56 @@
       <tr>
         <td>Windows</td>
         <td>x86_64</td>
-        <td><code>isolith-oep-workbench-x86_64-pc-windows-gnu-2027.1.0.msi</code></td>
+        <td><code>isolith-2027.1.1-x86_64.msi</code></td>
       </tr>
       <tr>
         <td>Linux</td>
         <td>aarch64 (ARM)</td>
-        <td><code>oep-workbench-isolith-oep-aarch64.AppImage</code></td>
+        <td><code>isolith-2027.1.1-aarch64.AppImage</code></td>
       </tr>
       <tr>
         <td>Linux</td>
         <td>arm64 (ARM)</td>
-        <td><code>isolith-oep-2027.1.0-arm64.deb</code></td>
+        <td><code>isolith-oep-2027.1.1-arm64.deb</code></td>
       </tr>
       <tr>
         <td>Linux</td>
         <td>x86_64</td>
-        <td><code>oep-workbench-isolith-oep-x86_64.AppImage</code></td>
+        <td><code>isolith-2027.1.1-x86_64.AppImage</code></td>
       </tr>
       <tr>
         <td>Linux</td>
         <td>amd64</td>
-        <td><code>isolith-oep-2027.1.0-amd64.deb</code></td>
+        <td><code>isolith-oep-2027.1.1-amd64.deb</code></td>
       </tr>
     </tbody>
   </table>
   <p>
     The Linux AppImage and the Linux .deb ship for both ARM (aarch64/arm64)
     and x86_64 (x86_64 AppImage / amd64 .deb). There is no Windows on ARM
-    build and no Apple desktop build in 2027.1.0; those gaps are tracked work,
+    build and no Apple desktop build in 2027.1.1; those gaps are tracked work,
     not hidden. The Windows x86_64 MSI and the four Linux packages above are
     what this release offers.
+  </p>
+
+  <h2>What a fresh install gives you</h2>
+  <p>
+    Every installer in 2027.1.1 ships the editor GUI: launch it from the
+    Start-menu "Isolith" shortcut (Windows) or the desktop entry (Linux) and
+    a window opens. The editor is a <strong>view / orbit / annotate / save
+    workbench driving a local PDM</strong>: on first launch it starts Isolith's
+    own local <code>oep-pdm</code> server on <code>127.0.0.1:8788</code>,
+    creates a local vault, and opens it as a client - draw and save a part, close,
+    reopen, and the document stays. It loads the bundled sample part on first
+    run so a fresh install always has something on screen.
+  </p>
+  <p>
+    One honest limitation, stated plainly: the packaged editor runs with the
+    geometry kernel switched <strong>off</strong>. It links no Open CASCADE and
+    performs no solid-modelling operations - it does not build or modify solid
+    topology the way a kernel-driven modeller does. Sketch-driven solid modelling
+    and the OCCT-backed kernel are tracked work on a later train; neither this
+    page nor the release notes imply they work in 2027.1.1.
   </p>
 
   <h2>Two ways to run</h2>
@@ -124,13 +146,18 @@
     protocol to the same <code>oep-pdm</code> server.
   </p>
 
-  <h2>Current release: 2027.1.0</h2>
+  <h2>Current release: 2027.1.1</h2>
   <p>
-    2027.1.0 is the product GA: the interop and PDM foundation release,
-    shipped 2026-11-20, with the format readers, the geometry core, the
-    self-hosted PDM, and the delivery stack. It does not claim to be the
-    editor. The changelog and release notes are on the
-    <a href="SITE-REPO-URL/releases/tag/v2027.1.0">v2027.1.0 release notes</a>.
+    v2027.1.0 (2026-11-20) was the GA of the interop and PDM foundation train
+    and shipped only the workbench CLI - installing it opened no window.
+    2027.1.1 keeps that foundation byte-for-byte reproducible and adds the
+    thing the adoption wave exists to deliver: <strong>every installer now
+    carries the editor GUI</strong>, verified from the published bytes (the
+    MSI's Start-menu shortcut opens the editor, loads the sample part and
+    closes cleanly; the Linux packages do the same). It does not claim to do
+    kernel-driven solid modelling (above). The release notes are on the
+    <a href="SITE-REPO-URL/releases/tag/v2027.1.1">v2027.1.1 release notes</a>;
+    the v2027.1.0 assets remain published for reproducibility.
   </p>
   <p>
     Installers are published at the project's GitHub Releases page, and the
@@ -141,7 +168,10 @@
   <h2>Checksums, and why you check them</h2>
   <p>
     Every release publishes a <code>SHA256SUMS</code> file alongside the
-    artifacts, listing the SHA-256 of each file. Verify before install:
+    artifacts, listing the SHA-256 of each file, plus a detached signature
+    per artifact (key <code>oep-airgap-signing</code>, fingerprint
+    <code>9898A66D42D6FFD3EC5EA78278110F3ADAC1EE92</code>). Verify before
+    install:
   </p>
   <pre><code>sha256sum -c SHA256SUMS</code></pre>
   <p>
@@ -151,11 +181,11 @@
     tampered index is detectable on its own.
   </p>
   <p>
-    The checksums for the current release, 2027.1.0, as published by the
+    The checksums for the current release, 2027.1.1, as published by the
     release gate:
   </p>
-  <pre><code>12d5882004c71d0aa40f4506559114ebf89cb26b6fd57184d3ff92b52ac5bdf8  RELEASE-MANIFEST.json
-4d38e5a895ee7f6f51d53c73b874d5176b971e763f8b62d76da9f7a8cb00ddd8  SHA256SUMS</code></pre>
+  <pre><code>0f37f48b4bd9a40789d6f7d9dd858e7221c9611be4b44f5d42e7367912f03894  RELEASE-MANIFEST.json
+daeab5cd46eb94a4f24b847e39942069905186cd3bbc15a06baf412c786d70c8  SHA256SUMS</code></pre>
   <p>
     The full per-artifact list is inside <code>SHA256SUMS</code> itself; the
     hash of that file is listed above so the list can be checked for
@@ -165,12 +195,12 @@
   <h2>Linux AppImage: run without FUSE</h2>
   <p>
     The Linux AppImage runs directly when the host has FUSE available
-    (<code>chmod +x</code>, then <code>./oep-workbench-....AppImage</code>).
+    (<code>chmod +x</code>, then <code>./isolith-2027.1.1-....AppImage</code>).
     On minimal or containerized systems where FUSE is not installed (for
     example stock Ubuntu 24.04, which no longer ships <code>libfuse2</code>
     by default), run the AppImage in extract-and-run mode instead:
   </p>
-  <pre><code>./oep-workbench-isolith-oep-x86_64.AppImage --appimage-extract-and-run</code></pre>
+  <pre><code>./isolith-2027.1.1-x86_64.AppImage --appimage-extract-and-run</code></pre>
   <p>
     The same flag is used for the aarch64 AppImage. This path is verified on
     the Garage x86_64 Linux VM; no FUSE install is required.

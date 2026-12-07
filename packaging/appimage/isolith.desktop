@@ -5,5 +5,10 @@ Comment=Parametric CAD modeler and 3D drawing editor
 Exec=isolith
 Icon=isolith
 Categories=Graphics;Engineering;
-StartupWMClass=Isolith 0.1.0
+# The packaging scripts substitute @VERSION@ with the calendar release string
+# (OEP_VERSION, e.g. 2027.1.1) so the shipped .desktop agrees with the tag,
+# MSI ProductVersion, `--version` output and the release manifest
+# (PKG-PUBLISH reconciliation). The startup WM class mirrors the window title
+# which carries the same release string.
+StartupWMClass=Isolith @VERSION@
 Terminal=false

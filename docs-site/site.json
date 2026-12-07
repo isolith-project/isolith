@@ -6,37 +6,37 @@
   "site_origin": "",
   "version": "0.3.0",
   "release_train": "2027.1",
-  "current_release": "2027.1.0",
+  "current_release": "2027.1.1",
   "repo_url": "https://github.com/isolith-project/isolith",
   "repo_url_display": "the public repository at https://github.com/isolith-project/isolith",
   "distribution_claims": {
-    "release": "2027.1.0",
+    "release": "2027.1.1",
     "note": "the download pages may name ONLY these platform/architecture/artifact triples; enforced by scripts/check-platform-claims.py against docs-site/downloads.json (DIST-PLATFORM-TRUTH)",
     "platforms": [
      {
       "platform": "windows",
       "arch": "x86_64",
-      "artifact": "isolith-oep-workbench-x86_64-pc-windows-gnu-2027.1.0.msi"
+      "artifact": "isolith-2027.1.1-x86_64.msi"
      },
      {
       "platform": "linux",
       "arch": "aarch64",
-      "artifact": "oep-workbench-isolith-oep-aarch64.AppImage"
+      "artifact": "isolith-2027.1.1-aarch64.AppImage"
      },
      {
       "platform": "linux",
       "arch": "arm64",
-      "artifact": "isolith-oep-2027.1.0-arm64.deb"
+      "artifact": "isolith-oep-2027.1.1-arm64.deb"
      },
      {
       "platform": "linux",
       "arch": "x86_64",
-      "artifact": "oep-workbench-isolith-oep-x86_64.AppImage"
+      "artifact": "isolith-2027.1.1-x86_64.AppImage"
      },
      {
       "platform": "linux",
       "arch": "amd64",
-      "artifact": "isolith-oep-2027.1.0-amd64.deb"
+      "artifact": "isolith-oep-2027.1.1-amd64.deb"
      }
     ]
   },
@@ -44,8 +44,8 @@
   "security_email": "security@isolith.dev",
   "conduct_email": "conduct@isolith.dev",
   "checksums": {
-    "release_manifest": "12d5882004c71d0aa40f4506559114ebf89cb26b6fd57184d3ff92b52ac5bdf8",
-    "sha256sums": "4d38e5a895ee7f6f51d53c73b874d5176b971e763f8b62d76da9f7a8cb00ddd8"
+    "release_manifest": "0f37f48b4bd9a40789d6f7d9dd858e7221c9611be4b44f5d42e7367912f03894",
+    "sha256sums": "daeab5cd46eb94a4f24b847e39942069905186cd3bbc15a06baf412c786d70c8"
   },
   "pages": [
     "index.html",
