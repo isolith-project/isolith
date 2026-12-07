@@ -1,0 +1,10 @@
+STEP: re-verify MSI line from SHA256SUMS
+sums_msi_line=45ea439ee01a52a338c990c5fd2df68c6b16ac440d969be308f47f3a58bd5057 isolith-oep-workbench-x86_64-pc-windows-gnu-2027.1.0.msi
+sha256_actual=45ea439ee01a52a338c990c5fd2df68c6b16ac440d969be308f47f3a58bd5057
+expect_from_sums=45ea439ee01a52a338c990c5fd2df68c6b16ac440d969be308f47f3a58bd5057
+SHA256_matches_release_manifest=True
+SHA256_matches_issue59_pin=True
+size_bytes=8718848  issue_calls_for=8718848
+authenticode=
+NotSigned
+motw_zoneid=

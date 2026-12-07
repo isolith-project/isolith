@@ -1,0 +1,17 @@
+== TIMING NARRATIVE ==
+install_start=[2026-12-06T23:00:20.4344824-08:00]
+user_dblclick_start=[2026-12-06T23:22:38.8438430-08:00]
+smartscreen_run_anyway=[2026-12-06T23:24:43.0974264-08:00]
+
+
+== MSI INSTALLER EVENTS (MsiInstaller, last 20 min) ==
+[2026-12-06T23:24:50] id=1033 Windows Installer installed the product. Product Name: Isolith OEP oep-workbench. Product Version: 2027.1.0. Product Language: 1033. Manufacturer: Isolith. Installation success or error status: 0.
+[2026-12-06T23:24:50] id=11707 Product: Isolith OEP oep-workbench -- Installation completed successfully.
+[2026-12-06T23:24:50] id=1042 Ending a Windows Installer transaction: C:\Users\allen\Downloads\Isolith-GA.msi. Client Process Id: 18132.
+[2026-12-06T23:24:44] id=1040 Beginning a Windows Installer transaction: C:\Users\allen\Downloads\Isolith-GA.msi. Client Process Id: 18132.
+
+== WINDOWS INSTALLER SECURITY/OTHER EVENTS (install-related) ==
+[2026-12-06T23:24:50] MsiInstaller id=1033 Windows Installer installed the product. Product Name: Isolith OEP oep-workbench. Product Version: 2027.1.0. Product Language: 1033. Manufacturer: Isolith. Installation success or error status: 0. -f @{TimeCreated=12/06/2026 23:24:50; Id=1033; ProviderName=MsiInstaller; Message=Windows Installer installed the product. Product Name: Isolith OEP oep-workbench. Product Version: 2027.1.0. Product Language: 1033. Manufacturer: Isolith. Installation success or error status: 0.}.LevelDisplayName
+[2026-12-06T23:24:50] MsiInstaller id=11707 Product: Isolith OEP oep-workbench -- Installation completed successfully. -f @{TimeCreated=12/06/2026 23:24:50; Id=11707; ProviderName=MsiInstaller; Message=Product: Isolith OEP oep-workbench -- Installation completed successfully.}.LevelDisplayName
+[2026-12-06T23:24:50] MsiInstaller id=1042 Ending a Windows Installer transaction: C:\Users\allen\Downloads\Isolith-GA.msi. Client Process Id: 18132. -f @{TimeCreated=12/06/2026 23:24:50; Id=1042; ProviderName=MsiInstaller; Message=Ending a Windows Installer transaction: C:\Users\allen\Downloads\Isolith-GA.msi. Client Process Id: 18132.}.LevelDisplayName
+[2026-12-06T23:24:44] MsiInstaller id=1040 Beginning a Windows Installer transaction: C:\Users\allen\Downloads\Isolith-GA.msi. Client Process Id: 18132. -f @{TimeCreated=12/06/2026 23:24:44; Id=1040; ProviderName=MsiInstaller; Message=Beginning a Windows Installer transaction: C:\Users\allen\Downloads\Isolith-GA.msi. Client Process Id: 18132.}.LevelDisplayName

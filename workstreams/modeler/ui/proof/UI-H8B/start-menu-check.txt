@@ -1,0 +1,158 @@
+=== any .lnk mentioning isol anywhere in start menus ===
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Adobe Acrobat Distiller.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Adobe Acrobat.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Firefox Private Browsing.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Firefox.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Google Chrome.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\MarkText.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Microsoft Edge.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Obsidian.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Outlook (classic).lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Tailscale.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Thunderbird.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Transmission Qt Client.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Visual Studio Installer.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\WSL Settings.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\WSL.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\7-Zip\7-Zip File Manager.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\7-Zip\7-Zip Help.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Accessibility\Speech Recognition.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Accessories\Quick Assist.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Accessories\Remote Desktop Connection.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Accessories\Steps Recorder.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Accessories\Windows Fax and Scan.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Accessories\Windows Media Player.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Accessories\Wordpad.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Accessories\System Tools\Character Map.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Administrative Tools\Component Services.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Administrative Tools\Computer Management.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Administrative Tools\dfrgui.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Administrative Tools\Disk Cleanup.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Administrative Tools\Event Viewer.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Administrative Tools\Hyper-V Manager.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Administrative Tools\iSCSI Initiator.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Administrative Tools\Memory Diagnostics Tool.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Administrative Tools\ODBC Data Sources (32-bit).lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Administrative Tools\ODBC Data Sources (64-bit).lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Administrative Tools\Performance Monitor.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Administrative Tools\Print Management.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Administrative Tools\RecoveryDrive.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Administrative Tools\Registry Editor.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Administrative Tools\Resource Monitor.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Administrative Tools\Security Configuration Management.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Administrative Tools\services.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Administrative Tools\System Configuration.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Administrative Tools\System Information.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Administrative Tools\Task Scheduler.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Administrative Tools\VMCreate.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Administrative Tools\Windows Defender Firewall with Advanced Security.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\AeroTask\AeroTask Uninstall.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\AeroTask\AeroTask.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\calibre 64bit - E-book Management\calibre 64bit - E-book management.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\calibre 64bit - E-book Management\E-book viewer 64bit.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\calibre 64bit - E-book Management\Edit E-book 64bit.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\calibre 64bit - E-book Management\LRF viewer 64bit.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Git\Git Bash.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Git\Git CMD.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Git\Git GUI.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Git\Git Release Notes.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Go Programming Language\Uninstall Go.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\LibreOffice\LibreOffice (Safe Mode).lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\LibreOffice\LibreOffice Base.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\LibreOffice\LibreOffice Calc.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\LibreOffice\LibreOffice Draw.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\LibreOffice\LibreOffice Impress.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\LibreOffice\LibreOffice Math.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\LibreOffice\LibreOffice Writer.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\LibreOffice\LibreOffice.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\LLVM\Uninstall.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Microsoft Office Tools\Office Language Preferences.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\NVIDIA Corporation\NVIDIA App.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\RustDesk\RustDesk.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\RustDesk\Uninstall RustDesk.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Startup\RustDesk Tray.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Startup\Tailscale.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Steam\Steam.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\System Tools\Task Manager.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Tesseract-OCR\Console.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Tesseract-OCR\Dokumentation.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Tesseract-OCR\FAQ.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Tesseract-OCR\Homepage.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Tesseract-OCR\ReadMe.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Tesseract-OCR\Uninstall.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Visual Studio 2022\Visual Studio Tools\Debuggable Package Manager.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Visual Studio 2022\Visual Studio Tools\Developer Command Prompt for VS 2022.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Visual Studio 2022\Visual Studio Tools\Developer PowerShell for VS 2022.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Visual Studio 2022\Visual Studio Tools\VC\x64 Native Tools Command Prompt for VS 2022.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Visual Studio 2022\Visual Studio Tools\VC\x64_x86 Cross Tools Command Prompt for VS 2022.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Visual Studio 2022\Visual Studio Tools\VC\x86 Native Tools Command Prompt for VS 2022.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Visual Studio 2022\Visual Studio Tools\VC\x86_x64 Cross Tools Command Prompt for VS 2022.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Windows Kits\Application Verifier (X64)\Application Verifier (X64).lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Windows Kits\Application Verifier (X86)\Application Verifier (WOW).lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Windows Kits\Windows App Certification Kit\Windows App Cert Kit.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Windows Kits\Windows Software Development Kit\Documentation for Desktop Apps.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Windows Kits\Windows Software Development Kit\Documentation for UWP Apps.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Windows Kits\Windows Software Development Kit\Sample Desktop Apps.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Windows Kits\Windows Software Development Kit\Sample UWP Apps.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Windows Kits\Windows Software Development Kit\Tools for Desktop Apps.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Windows Kits\Windows Software Development Kit\Tools for UWP Apps.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Windows Kits\Windows Software Development Kit\Windows Software Development Kit.lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Windows PowerShell\Windows PowerShell ISE (x86).lnk
+LNK: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Windows PowerShell\Windows PowerShell ISE.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Administrative Tools.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Docker Desktop.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\File Explorer.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Firefox.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Hermes.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Joplin.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\LocalSend.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Accessibility\Magnify.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Accessibility\Narrator.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Accessibility\On-Screen Keyboard.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Blender\Blender 5.2.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\DoD-PKE\InstallRoot 5.6\InstallRoot 5.6.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Inno Setup 6\Inno Setup Compiler.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Inno Setup 6\Inno Setup Documentation (Dark).lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Inno Setup 6\Inno Setup Documentation.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Inno Setup 6\Inno Setup Example Scripts.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Inno Setup 6\Inno Setup FAQ.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Inno Setup 6\Inno Setup Revision History.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Inno Setup 7\Inno Setup Compiler.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Inno Setup 7\Inno Setup Documentation (Dark).lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Inno Setup 7\Inno Setup Documentation.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Inno Setup 7\Inno Setup Example Scripts.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Inno Setup 7\Inno Setup FAQ.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Inno Setup 7\Inno Setup Revision History.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\LOGOS\LOGOS.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\LOGOS\Uninstall LOGOS.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\MiKTeX\MiKTeX Console.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\MiKTeX\TeXworks.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Pandoc\Pandoc User?s Guide.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Paradox Interactive\Paradox Launcher v2.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Python 3.12\IDLE (Python 3.12 64-bit).lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Python 3.12\Python 3.12 (64-bit).lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Python 3.12\Python 3.12 Manuals (64-bit).lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Python 3.12\Python 3.12 Module Docs (64-bit).lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\Obsidian.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\Super Productivity.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Steam\Steam.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\System Tools\Command Prompt.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\System Tools\Control Panel.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\System Tools\Run.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Telegram Desktop\Telegram.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Telegram Desktop\Uninstall Telegram.lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Ubuntu\Chromium Web Browser (Ubuntu).lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Ubuntu\Google Chrome (Ubuntu).lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Ubuntu\KiCad (Ubuntu).lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Ubuntu\KiCad Gerber Viewer (Ubuntu).lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Ubuntu\KiCad Image Converter (Ubuntu).lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Ubuntu\KiCad PCB Calculator (Ubuntu).lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Ubuntu\KiCad PCB Editor (Standalone) (Ubuntu).lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Ubuntu\KiCad Schematic Editor (Standalone) (Ubuntu).lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Ubuntu\LibreOffice (Ubuntu).lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Ubuntu\LibreOffice Math (Ubuntu).lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Ubuntu\LibreOffice Writer (Ubuntu).lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Ubuntu\Zutty (Ubuntu).lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Windows PowerShell\Windows PowerShell (x86).lnk
+LNK: C:\Users\allen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Windows PowerShell\Windows PowerShell.lnk
+=== Get-StartApps matching isol ===

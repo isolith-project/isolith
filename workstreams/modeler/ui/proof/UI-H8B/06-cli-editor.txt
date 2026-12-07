@@ -1,0 +1,14 @@
+== EDITOR CLI DRIVE (correct token syntax) ==
+exitcode=1 seq=[editor:open sk:point:0:0 sk:point:80:50 sk:line:p0:p1 sk:constrain:length:l0:80 sk:solve feat:extrude:10 props]
+editor open: part=part-1 body=body-1 sketch=sketch-1
+sketch point p0 at (0, 0)
+sketch point p1 at (80, 50)
+sketch line l0 (p0) to (p1)
+constraint added
+solved dof=3 residual=1.805e-12 dims=0 points=2 lines=1
+failed: not a closed loop: point p0 has degree 1 (expected 2 for a closed loop)
+props volume=n/a bbox=None features=2 dof=3 points=2 lines=1 constraints=1
+
+---stderr---
+oep-workbench: update check: OFF (no source configured; non-phoning default)
+
