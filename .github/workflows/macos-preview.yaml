@@ -80,8 +80,16 @@ jobs:
 
       - name: Package the macOS preview bundle (build-macos.sh runs its own --smoke)
         run: |
+          # Version resolution: explicit dispatch input wins; on a release tag
+          # push the tag IS the version string (v2027.1.1 -> 2027.1.1); else the
+          # crate version (developer builds). This keeps the artifact name on
+          # the release train (isolith-2027.1.1-arm64-macos-preview.tar.gz),
+          # never the crate's 0.1.0.
           if [ -n "${{ github.event.inputs.version }}" ]; then
             OEP_VERSION="${{ github.event.inputs.version }}"
+          elif [ "${{ github.event_name }}" = "push" ] && \
+               [ -n "$GITHUB_REF_NAME" ] && [[ "$GITHUB_REF_NAME" == v20* ]]; then
+            OEP_VERSION="${GITHUB_REF_NAME#v}"
           else
             OEP_VERSION="$(sed -n 's/^version = \"\\(.*\\)\"/\\1/p' Cargo.toml)"
           fi
