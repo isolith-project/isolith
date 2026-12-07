@@ -1,7 +1,7 @@
 ---
 title: "Isolith Decision Record Index"
-version: 1.0.3
-date: 2026-10-27
+version: 1.0.4
+date: 2026-12-07
 status: Ratified
 owner: Isolith program governance
 applies_to: every decision record, ADR, and numbered decision referenced in the tree
@@ -55,6 +55,7 @@ in the program vault, not in this repository.
 | [PMI import](workstreams/step-interop/pmi/pmi-import-adr.md) | 2026-10-16 | 1.0.0 | Semantic PMI import approach on the P4-M2 lane. |
 | [JT import](workstreams/step-interop/qif/jt-import-decision-adr.md) | 2026-10-16 | 1.0.0 | JT is imported visualization-first (mesh / modern-era geometry for viewing); B-Rep and PMI are not claimed. |
 | [Render-seam performance](workstreams/modeler/ui/decisions/render-seam-performance.md) | 2026-11-25 | 1.0.1, Proposed | Wave-D interactive seam measured per stage (assemble 75.6 percent of the frame; the 120 MB per-frame re-upload about 191 ms); recommends GPU-resident geometry with CPU-side retention, defers the depth-buffer route to its own card, and records that no CPU-side option reaches 16.6 ms p95 at 1M visible triangles. |
+| [macOS desktop build decision](workstreams/release-engineering/packaging/macos-build-decision.md) | 2026-12-07 | 1.0.0, Proposed | Product decision on whether Isolith ships a macOS desktop build: the packaged editor is kernel-OFF with zero platform-specific code so the port is cheap, but no macOS build/verify host is reachable (no Mac on the LAN, no macOS CI runner) and cross-check stops at aws-lc-sys's Apple-only ARM assembly; recommends a one-time Apple-silicon build host, rejects cross-compiling an unverified artifact, deferred ship stands; pending the program owner's decision. |
 
 ## How to use this index
 
@@ -70,6 +71,7 @@ in the program vault, not in this repository.
 
 ## Version history
 
+- 1.0.4 (2026-12-07): add the macOS desktop build decision row.
 - 1.0.2 (2026-10-27): add the public repository hardening decision row.
 - 1.0.0 (2026-10-27): first index of the in-tree decision records with
   one-line summaries and the numbered-decisions note.

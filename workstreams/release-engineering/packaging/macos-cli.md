@@ -80,3 +80,9 @@ If a Mac becomes an accepted run target, the same `build-deb` / AppImage
 payload set applies to a `build-macos.sh` producing a plain CLI tarball
 (`oep-<bin>-darwin-<arch>.tar.gz`) built natively on the Mac; this card
 deliberately does not claim that path.
+
+The product decision on whether a Mac becomes an accepted run target, with
+the measured options and the recommendation, is recorded separately in
+`workstreams/release-engineering/packaging/macos-build-decision.md` (DIST-
+MACOS, 2026-12-07). This page stays the historical 2027.1.0 source-build
+record; the decision page supersedes its stance.
