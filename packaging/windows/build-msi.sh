@@ -78,6 +78,15 @@ cp "$EXE" "$STAGE/isolith.exe"
 cp "$EXE_CLI" "$STAGE/oep-workbench.exe"
 cp "$ROOT/LICENSE" "$STAGE/LICENSE.txt"
 cp "$ROOT/packaging/windows/isolith.wxs" "$STAGE/Isolith.wxs"
+# The three bundled sample documents ship with the MSI (mirrors the repo's
+# examples/ tree; the .wxs refer to these exact payload paths).
+mkdir -p "$STAGE/examples/bracket" "$STAGE/examples/assembly"
+cp "$ROOT/examples/bracket/bracket.oepdoc" "$STAGE/examples/bracket/"
+cp "$ROOT/examples/bracket/bracket-drawing.svg" "$STAGE/examples/bracket/"
+cp "$ROOT/examples/bracket/bracket-drawing.pdf" "$STAGE/examples/bracket/"
+cp "$ROOT/examples/assembly/assembly.oepdoc" "$STAGE/examples/assembly/"
+cp "$ROOT/examples/assembly/assembly.constraints.json" "$STAGE/examples/assembly/"
+ls -la "$STAGE/examples/bracket" "$STAGE/examples/assembly"
 
 cat > "$STAGE/build.cmd" <<CMD
 @echo off

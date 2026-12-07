@@ -12,8 +12,9 @@
 //! 2. Opening the BUNDLED SAMPLE PART through the production one-click entry
 //!    (`onboarding::open_sample_part`, the same seam the first-run guidance
 //!    button and the empty-state button drive) re-binds the tree: the rows now
-//!    name the sample part's OWN part, body and feature (ISO-SPART-001, body
-//!    `base`, feature `base extrusion`) - never edpart or step-shell-1.
+//!    name the sample part's OWN part, body and features (the bracket:
+//!    part `bracket`, body `bracket solid`, features sketch / variable set /
+//!    extrude / fillet / hole) - never edpart or step-shell-1.
 //! 3. Opening a DIFFERENT document (Ctrl+O re-imports the committed demo STEP
 //!    through the doc panel) re-binds AGAIN: the rows change back to the demo
 //!    document's contents, proving the tree re-reads each change instead of
@@ -176,11 +177,12 @@ fn has_label(harness: &Harness<'_, app::App>, label: &str) -> bool {
     harness.query_all_by_label(label).next().is_some()
 }
 
-/// The sample part's own live rows (asset `crates/oep-app/assets/sample-part.oepdoc`,
-/// part ISO-SPART-001, one body `base`, one feature `base extrusion`).
-const SAMPLE_PART: &str = "Sample Part (Part)";
-const SAMPLE_BODY: &str = "base (Body)";
-const SAMPLE_FEATURE: &str = "base extrusion (Extrude)";
+/// The sample part's own live rows (asset `examples/bracket/bracket.oepdoc`,
+/// part `bracket` (ISO-BKT-001), one body `bracket solid`, and features
+/// sketch / variable set / extrude / fillet / hole).
+const SAMPLE_PART: &str = "bracket (Part)";
+const SAMPLE_BODY: &str = "bracket solid (Body)";
+const SAMPLE_FEATURE: &str = "extrude-bracket (Extrude)";
 /// The committed demo STEP's three live rows (as feature_tree.rs locks them).
 const DEMO_PART: &str = "edpart (Part)";
 const DEMO_BODY: &str = "step-shell-1 (Body)";
@@ -226,7 +228,7 @@ fn tree_rebinds_from_demo_to_sample_part_and_back() {
     settle(&mut h, 4);
     let sample_doc = doc_report(&h);
     assert!(
-        sample_doc.contains("file=sample part"),
+        sample_doc.contains("file=bracket"),
         "doc oracle names the sample part, got:\n{sample_doc}"
     );
 
@@ -247,7 +249,7 @@ fn tree_rebinds_from_demo_to_sample_part_and_back() {
     assert_eq!(field(&r, "open"), Some("1"), "{r}");
     assert_eq!(field(&r, "parts"), Some("1"), "{r}");
     assert_eq!(field(&r, "bodies"), Some("1"), "{r}");
-    assert_eq!(field(&r, "features"), Some("1"), "{r}");
+    assert_eq!(field(&r, "features"), Some("5"), "{r}");
     let text1 = tree_text(&h).join("\n");
     assert!(
         !text1.contains(WAVE_C_NOTE),
@@ -397,13 +399,13 @@ fn selection_after_rebind_targets_the_live_documents_row() {
         .data(|d| d.get_temp::<String>(egui::Id::unique(TREE_SELECTION_KEY)))
         .unwrap_or_default();
     assert_eq!(
-        selection, "sample-extrude",
-        "the shared selection after a re-bind is the sample part's feature id"
+        selection, "oep-feature-oep-part-bracket-extrude",
+        "the shared selection after a re-bind is the sample part's extrude feature id"
     );
     let tr = tree_report(&h);
     assert_eq!(
         field(&tr, "sel"),
-        Some("sample-extrude"),
+        Some("oep-feature-oep-part-bracket-extrude"),
         "the tree report reflects the live row's selection"
     );
     let _ = std::fs::remove_dir_all(&dir);

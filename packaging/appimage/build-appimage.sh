@@ -96,6 +96,11 @@ cp "$ROOT/packaging/appimage/AppRun" "$APP/AppRun"
 chmod +x "$APP/AppRun"
 cp "$ROOT/packaging/appimage/isolith.desktop" "$APP/$BIN.desktop"
 cp "$ROOT/packaging/appimage/isolith.desktop" "$APP/usr/share/applications/isolith.desktop"
+# The three bundled sample documents (see examples/README.md) ship with the
+# AppImage so a fresh install shows them on disk: the bracket part, the
+# two-part assembly with mates, and the drawing exports.
+mkdir -p "$APP/usr/share/isolith/examples"
+cp -r "$ROOT/examples/." "$APP/usr/share/isolith/examples/"
 for LIC in LICENSE LICENSE-APACHE LICENSE-AGPL NOTICE; do
   cp "$ROOT/$LIC" "$APP/usr/share/licenses/isolith/$LIC"
 done
