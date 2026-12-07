@@ -1,11 +1,11 @@
 ---
 title: Isolith macOS Desktop Build Decision (arm64-first)
 decision: ship-macos-desktop-build-or-not
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-07
-status: Proposed
+status: Ratified
 owner: Isolith release lane (P12 release train)
-applies_to: every future Isolith desktop release matrix decision; the download page (docs-site) platform claims; packaging lanes (packaging/appimage, packaging/windows, and any future packaging/macos)
+applies_to: every future Isolith desktop release matrix decision; the download page (docs-site) platform claims; packaging lanes (packaging/appimage, packaging/windows, and packaging/macos)
 supersedes: the 2027.1.0 stance in workstreams/release-engineering/packaging/macos-cli.md, which documented a source build and shipped no Apple artifact (kept as the historical record)
 ---
 
@@ -99,17 +99,23 @@ the Garage Windows box and Linux VM are used for the other two platforms.
 
 Add a `macos-latest` (arm64) job to the release workflow.
 
-- Cost: recurring. Hosted macOS minutes are excluded from free public-repo
-  minutes and bill at the platform weight (≈10x Linux); estimate tens of
-  dollars per full release build cycle, every cycle. It is a subscription
-  model against the program's no-subscription posture.
+- Cost: **$0 recurring.** This repository is public (GitHub API `private:
+  false`), and GitHub Actions is free on standard runners for public
+  repositories, macOS included, with no minute multiplier. The 10x multiplier
+  applies only to private repositories drawing down the 2,000-minute monthly
+  quota. Hosted macOS is therefore not a subscription and does not conflict
+  with the no-subscription posture.
 - Verification: can build natively, run `--smoke`, and unit-test on Apple
   silicon with zero local hardware. A real interactive first-run window plus
   screenshot from a headless runner is weaker (no interactive display by
   default), which undermines the first-run proof standard the other two
-  platforms meet with a live desktop session.
-- Risk: recurring cost; weaker (or significantly more work to achieve)
-  window-level verification.
+  platforms meet with a live desktop session. That is the surviving objection
+  to B: not money, but **proof quality on first run** - so the owner chose B
+  with the **preview label** (section 6/7) instead of claiming full parity it
+  cannot yet prove.
+- Risk: no recurring cost; the first-run window proof is weaker, which the
+  preview qualifier states until tracking issue #75 records a confirmed run on
+  a real Mac.
 
 ### C. Cross-compile from Linux (osxcross + Apple SDK)
 
@@ -142,40 +148,62 @@ no macOS artifact, download page refuses the claim.
   artifacts are publishable when the override is documented, exactly as
   unsigned Windows artifacts already are.
 
-## 6. Recommendation
+## 6. Decision and recommendation
 
-If macOS is a 2027 product priority, take **Option A**: one Apple-silicon Mac
-as a build/verify host, arm64 first, universal only if a cheap x86_64 build
-tracks it (it is the same toolchain, just an added target after A exists).
-This is the only option that meets the program's verified-first-run proof
-standard without a recurring subscription, and it mirrors exactly how the
-Windows and Linux artifacts are built and proven today.
+**Decided 2026-12-07 by the program owner: Option B with the preview label.**
+Do not buy hardware (A), do not cross-compile (C, remains rejected), do not
+defer (D). The repo is public, so hosted macOS runners cost nothing; the
+surviving trade is proof quality, and the preview label states it rather than
+hiding it.
 
-If hardware procurement is out for the cycle, the honest alternative is
-**Option D** (ship nothing, keep the claim refused and the source build
-documented) rather than B/C — B adds recurring cost with a weaker proof, C
-ships an unverified artifact, and both contradict the program's doctrines.
-
-The decision needed from the program owner: ship a macOS desktop build
-(Option A/B) or deliberately defer (Option D)? If shipped, the follow-on is a
-`packaging/macos` lane (build + install notes + first-run screenshot), a new
-branch off main, a merged PR, and finally removal of "macOS" from the
-checker's forbidden-token list so the download page can state the truth again.
+- A `macos-latest` (arm64) build lane is added to the release workflow
+  (`.github/workflows/macos-preview.yaml` + `packaging/macos/build-macos.sh`).
+  The job builds, runs the unit tests, and runs `--smoke` on Apple silicon. It
+  does NOT claim a window opened on a real Mac desktop.
+- The artifact ships as a **preview**: the artifact name, the release notes,
+  `downloads.json` and `download.html` all carry the same "preview" qualifier,
+  and `scripts/check-platform-claims.py` FAILS if a macOS row loses it (so the
+  qualifier cannot be removed by an unproven code change - only by the
+  evidence in section 7). The macOS preview is one first-run confirmation away
+  from the same verify-before-claim standard the Windows and Linux installers
+  already meet.
+- Option A (one Apple-silicon Mac as a permanent build/verify host) remains
+  the recommended upgrade path if macOS ever becomes a first-class supported
+  platform: it is the only option that meets the verified-first-run proof
+  standard directly, at one-time hardware cost, and it mirrors how the other
+  installers are built and proven. Today the hosted lane plus the preview
+  label is the honest minimum that lets the download page tell the truth again.
 
 ## 7. What changes when this is decided
 
-- **Ship (A/B):** add `packaging/macos` (build-macos.sh producing an arm64
-  dmg/tar + install notes with the Gatekeeper override + first-run screenshot
-  evidence), build on the verified host, add the artifact to downloads.json,
-  and delete "macOS" from FORBIDDEN_PAGE_TOKENS in scripts/check-platform-
-  claims.py (per its own comment: the moment a macOS artifact ships, "macOS"
-  is legally mentionable again).
-- **Defer (D):** no new files; this record stands as the written decision and
-  macos-cli.md remains the documented source-build story; macos-cli.md gains a
-  pointer to this decision so the "follow-up" is not silently re-opened.
+- **Ship (A/B) — this record, 1.0.1:** `packaging/macos/build-macos.sh`
+  (arm64 kernel-OFF editor + workbench CLI, bundled samples, ad-hoc
+  codesigned) and `.github/workflows/macos-preview.yaml` (macos-latest arm64
+  job: build + unit tests + `--smoke`; attaches the preview bundle to the
+  release on tag push / dispatch). The artifact name, release notes,
+  `downloads.json` and `download.html` all carry the "preview" qualifier, and
+  the checker now FAILS if a macOS row loses it.
+- **Earned removal of the preview qualifier (how "macOS" fully graduates).**
+  The preview label is removed ONLY when tracking issue #75
+  (https://github.com/isolith-project/isolith/issues/75, "macOS preview:
+  confirm first run") carries a confirmed run on a real Mac: a screenshot of
+  the bracket sample open in the editor on Apple silicon, plus the macOS
+  version, the chip, and a clean close. At that point the maintainer
+  (evidence-backed): renames the artifact without "-preview", updates the
+  release notes / `downloads.json` / `download.html`, updates this record, and
+  drops `MACOS_PREVIEW_QUALIFIER` rules. A code change alone never removes the
+  qualifier, because the checker enforces it.
+- **Defer (D):** not taken 2026-12-07. Would have meant no new files and
+  macos-cli.md remaining the documented source-build story.
 
 ## Version history
 
+- 1.0.1 (2026-12-07): Ratified - Option B with the preview label. Corrects
+  the Option B cost line (hosted macOS on standard runners is free for public
+  repos; the 10x multiplier is private-repo only; the surviving objection is
+  proof quality on first run, not money), records the decision in section 6,
+  and adds the earned-removal path (real-Mac first run in issue #75) in
+  section 7. The macOS artifact ships as a preview until then.
 - 1.0.0 (2026-12-07): first record. Measures the code-side port (kernel-OFF,
   zero platform-specific code, cross-check stops at aws-lc-sys), the absence
   of any reachable macOS build/verify host, prices four options, recommends
