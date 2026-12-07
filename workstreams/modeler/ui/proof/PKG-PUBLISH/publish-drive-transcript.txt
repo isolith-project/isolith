@@ -1,0 +1,8 @@
+=== drive3 start 11:41:32 ===
+launched: C:\Program Files\Isolith\isolith.exe
+window_found=True title=Isolith - Untitled *
+client_origin=(34,57) client_size=1296x839 click=(514,238)
+title_after_click=Isolith - bracket
+isolith_running_after_close=False
+=== drive3 end ===
+DONE 
