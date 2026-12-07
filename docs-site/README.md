@@ -18,6 +18,12 @@ browser with no external assets.
     format-matrix.json    machine-checkable copy of the table + truth anchors
     editor.html           what the editor is, the eight waves that built it, and
                           the honest parity table (same words as the scope register)
+    parity-scoreboard.html  GENERATED from docs/scope-register.json by
+                          scripts/generate-parity-scoreboard.py (PARITY-SCOREBOARD):
+                          the CATIA / SolidWorks editor-parity board with the
+                          register's own status tokens, the measurement date, and
+                          the evidence per row; regenerate after the register
+                          changes (drift-guarded by tests/test_parity_scoreboard.py)
     viewer.html           GENERATED from docs-site/viewer.template.html by
                           scripts/build-web-viewer.sh (WEB-VIEWER-SPIKE): ONE
                           self-contained local STL viewer (wasm embedded,

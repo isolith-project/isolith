@@ -51,6 +51,7 @@ PUBLIC_PAGES = [
     "admin-guide.html",
     "format-matrix.html",
     "editor.html",
+    "parity-scoreboard.html",
     "what-it-does-not-do.html",
     "download.html",
     "downloads.html",
