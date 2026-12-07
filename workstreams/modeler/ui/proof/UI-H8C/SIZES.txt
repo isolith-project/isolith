@@ -1,0 +1,6 @@
+14741888 dist/isolith-0.1.0-aarch64.AppImage
+30879744 dist/isolith-0.1.0-x86_64.msi
+10295164 dist/isolith-oep-0.1.0-arm64.deb
+145 dist/msi-candle.log
+130 dist/msi-light.log
+94 dist/msi-result.txt

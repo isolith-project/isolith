@@ -1,0 +1,17 @@
+04:03:22 === first-run drive (mouse-only) start ===
+04:03:22 dpi_aware_set
+04:03:23 shortcut=C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Isolith\Isolith.lnk exists=True
+04:03:23 shortcut_target=C:\Program Files\Isolith\isolith.exe shortcut_arguments=
+04:03:23 shell_launch_issued
+04:03:25 stray_explorer_closed
+04:03:25 window_found=True window_title=Isolith - Untitled *
+04:03:25 isolith_procs=1
+04:03:25   pid=26484 title=Isolith - Untitled *
+04:03:28 shot name=01-launched sha256=370181deded48fc0dd76f311c862c03d8e2f9f652f169777178c29a150d11a3b size=1275063
+04:03:28 client_origin=(138,161) client_size=(1280,800)
+04:03:28 click_sample_at=(618,342)
+04:03:33 shot name=02-sample-clicked sha256=325078db6c91ea844bf06b415411f027564a0098e9669a6cddcf6cf0c979d0a1 size=1276407
+04:03:33 title_after_click=Isolith - sample part
+04:03:33 shot name=03-after-sample sha256=325078db6c91ea844bf06b415411f027564a0098e9669a6cddcf6cf0c979d0a1 size=1276407
+04:03:37 isolith_running_after_close=False close_clean=True
+04:03:37 === first-run drive end ===
