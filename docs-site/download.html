@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Download - Isolith</title>
-<meta name="description" content="Download Isolith. The 2027.1.1 release ships desktop installers that include the editor GUI for Windows (x86_64) and Linux (x86_64 AppImage + amd64 .deb, plus ARM aarch64 AppImage and arm64 .deb) from GitHub Releases together with SHA-256 checksums and signatures. This site hosts documentation only; it never hosts binaries or source downloads.">
+<meta name="description" content="Download Isolith. The 2027.1.1 release ships desktop installers that include the editor GUI for Windows (x86_64) and Linux (x86_64 AppImage + amd64 .deb, plus ARM aarch64 AppImage and arm64 .deb), and a macOS arm64 preview build, from GitHub Releases together with SHA-256 checksums and signatures. This site hosts documentation only; it never hosts binaries or source downloads.">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -35,9 +35,12 @@
     architecture it was built for, and the exact release asset you will
     download. Nothing on this page names a platform the current release does
     not carry an artifact for. The 2027.1.1 release ships <strong>the editor
-    GUI</strong> plus the interchange workbench CLI for Windows (x86_64) and
+    GUI</strong> plus the interchange workbench CLI for Windows (x86_64),
     Linux on both x86_64 (AppImage + amd64 .deb) and ARM (aarch64 AppImage
-    and arm64 .deb); there is no Apple desktop artifact in this release.
+    and arm64 .deb), and a macOS arm64 build that is a <strong>preview</strong>
+    (built and unit-tested on Apple-silicon CI, not yet verified on a real
+    Mac desktop - tracked at
+    <a href="https://github.com/isolith-project/isolith/issues/75">issue #75</a>).
     Every file has a SHA-256 checksum sidecar and a detached signature, and
     this documentation site hosts no binaries and no source downloads: the
     artifacts live on GitHub, and you verify them by checksum before you run
@@ -84,14 +87,50 @@
         <td>amd64</td>
         <td><code>isolith-oep-2027.1.1-amd64.deb</code></td>
       </tr>
+      <tr>
+        <td>macOS</td>
+        <td>arm64 (Apple silicon) - preview</td>
+        <td><code>isolith-2027.1.1-arm64-macos-preview.tar.gz</code></td>
+      </tr>
     </tbody>
   </table>
   <p>
     The Linux AppImage and the Linux .deb ship for both ARM (aarch64/arm64)
     and x86_64 (x86_64 AppImage / amd64 .deb). There is no Windows on ARM
-    build and no Apple desktop build in 2027.1.1; those gaps are tracked work,
-    not hidden. The Windows x86_64 MSI and the four Linux packages above are
-    what this release offers.
+    build in 2027.1.1; that gap is tracked work, not hidden. The macOS arm64
+    build is a preview (see below), not a verified-shipped claim.
+  </p>
+
+  <h2>macOS (Apple silicon): preview build, honestly labeled</h2>
+  <div class="note warn">
+    <strong>The macOS build is a preview, not a verified desktop claim yet.</strong>
+    The <code>isolith-2027.1.1-arm64-macos-preview.tar.gz</code> artifact was
+    built and unit-tested on a GitHub-hosted Apple-silicon (arm64) runner; the
+    job builds, runs the editor crate tests, and runs <code>--smoke</code>. It
+    has NOT yet been verified that a window opens on a real Mac desktop. That
+    is the gap the preview label exists to state. Confirm first run at
+    <a href="https://github.com/isolith-project/isolith/issues/75">issue #75
+    (macOS preview: confirm first run)</a>: download, verify the checksum,
+    <code>xattr -dr com.apple.quarantine Isolith.app</code> (or right-click
+    Open), launch, open <code>examples/bracket</code>, screenshot, and report
+    the macOS version and chip. The checker
+    (<code>scripts/check-platform-claims.py</code>) fails if the macOS row
+    loses its <code>preview</code> qualifier, so removing the qualifier
+    requires that real-Mac evidence, not a code change (see
+    <code>workstreams/release-engineering/packaging/macos-build-decision.md</code>
+    section 7).
+  </div>
+  <p>
+    The archive is an <code>Isolith.app</code> bundle (editor + workbench CLI,
+    bundled bracket/assembly/drawing samples, install notes and
+    <code>SHA256SUMS</code> inside). It is <strong>ad-hoc code-signed only</strong>,
+    not signed by Apple (no Developer ID, no notarization - paid Apple
+    Developer Program signing is out of scope), so Gatekeeper will warn on
+    first launch. That warning is expected; do not weaken Gatekeeper globally,
+    allow this one app (right-click Open, or the one-line
+    <code>xattr -dr com.apple.quarantine /Applications/Isolith.app</code>),
+    after verifying the checksum above - the same honest voice the Windows
+    SmartScreen box uses below.
   </p>
 
   <h2>What a fresh install gives you</h2>

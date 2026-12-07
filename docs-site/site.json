@@ -37,6 +37,12 @@
       "platform": "linux",
       "arch": "amd64",
       "artifact": "isolith-oep-2027.1.1-amd64.deb"
+     },
+     {
+      "platform": "macos",
+      "arch": "arm64",
+      "artifact": "isolith-2027.1.1-arm64-macos-preview.tar.gz",
+      "note": "DIST-MACOS preview (owner decision 2026-12-07, Option B + preview label): arm64 build on hosted Apple silicon CI, not yet verified on a real Mac desktop (issue #75). The preview qualifier is mechanically enforced."
      }
     ]
   },
