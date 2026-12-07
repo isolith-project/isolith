@@ -43,6 +43,12 @@ OUT_DIR="$(cd "$OUT_DIR" 2>/dev/null && pwd || { mkdir -p "$OUT_DIR" && cd "$OUT
 
 BIN=isolith
 SRC_BIN="$ROOT/target/release/$BIN"
+# PKG-EDITOR-DESKTOP (issue #64): the interchange CLI ships alongside the
+# editor in the same AppDir (usr/bin/oep-workbench), so the AppImage's
+# installer manifest carries both binaries. AppRun and the .desktop entry
+# exec the editor; the CLI stays callable from the mounted AppDir.
+CLI_BIN=oep-workbench
+SRC_CLI="$ROOT/target/release/$CLI_BIN"
 PKG_VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' "$ROOT/Cargo.toml")"
 [ -n "$PKG_VERSION" ] || { echo "cannot read workspace version" >&2; exit 1; }
 
@@ -51,6 +57,13 @@ if [[ ! -x "$SRC_BIN" ]]; then
   echo "building $BIN (release, offline) ..." >&2
   (cd "$ROOT" && cargo build --release --offline -p oep-app) >&2
 fi
+if [[ ! -x "$SRC_CLI" ]]; then
+  echo "building $CLI_BIN (release, offline) ..." >&2
+  (cd "$ROOT" && cargo build --release --offline -p oep-shell --example workbench) >&2
+  cp "$ROOT/target/release/examples/workbench" "$SRC_CLI"
+fi
+test -x "$SRC_BIN" || { echo "no release binary: $SRC_BIN" >&2; exit 1; }
+test -x "$SRC_CLI" || { echo "no release binary: $SRC_CLI" >&2; exit 1; }
 
 HOST_ARCH="$(uname -m)"
 case "$HOST_ARCH" in
@@ -78,6 +91,7 @@ mkdir -p "$APP/usr/bin" \
 
 # --- payload ----------------------------------------------------------------
 cp "$SRC_BIN" "$APP/usr/bin/$BIN"
+cp "$SRC_CLI" "$APP/usr/bin/$CLI_BIN"
 cp "$ROOT/packaging/appimage/AppRun" "$APP/AppRun"
 chmod +x "$APP/AppRun"
 cp "$ROOT/packaging/appimage/isolith.desktop" "$APP/$BIN.desktop"
