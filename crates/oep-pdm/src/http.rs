@@ -99,6 +99,13 @@ pub fn read_request(stream: &mut TcpStream) -> io::Result<RequestHead> {
         }
     };
 
+    if buf.is_empty() {
+        return Err(io::Error::new(
+            io::ErrorKind::UnexpectedEof,
+            "connection closed before any request bytes",
+        ));
+    }
+
     let head = &buf[..head_end];
     let mut lines = head.split(|&b| b == b'\n');
     let request_line = lines
@@ -138,7 +145,8 @@ pub fn read_request(stream: &mut TcpStream) -> io::Result<RequestHead> {
         .and_then(|(_, v)| v.parse::<usize>().ok())
         .unwrap_or(0);
 
-    let body_start = head_end + 4;
+    // A connection that closed before the head terminator has no body offset.
+    let body_start = (head_end + 4).min(buf.len());
     let mut body = buf[body_start..].to_vec();
     while body.len() < content_length {
         let n = stream.read(&mut chunk)?;
@@ -201,6 +209,13 @@ pub fn read_response(stream: &mut TcpStream) -> io::Result<Response> {
         }
     };
 
+    if buf.is_empty() {
+        return Err(io::Error::new(
+            io::ErrorKind::UnexpectedEof,
+            "connection closed before any response bytes",
+        ));
+    }
+
     let head = &buf[..head_end];
     let mut lines = head.split(|&b| b == b'\n');
     let status_line = lines
@@ -234,7 +249,8 @@ pub fn read_response(stream: &mut TcpStream) -> io::Result<Response> {
         .find(|(k, _)| k == "content-length")
         .and_then(|(_, v)| v.parse::<usize>().ok());
 
-    let body_start = head_end + 4;
+    // A connection that closed before the head terminator has no body offset.
+    let body_start = (head_end + 4).min(buf.len());
     let mut body = buf[body_start..].to_vec();
     match content_length {
         Some(len) => {
@@ -287,4 +303,34 @@ pub fn encode_segment(seg: &str) -> String {
         }
     }
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::net::{TcpListener, TcpStream};
+
+    fn pair() -> (TcpStream, TcpStream) {
+        let listener = TcpListener::bind(("127.0.0.1", 0)).expect("bind");
+        let addr = listener.local_addr().expect("addr");
+        let client = TcpStream::connect(addr).expect("connect");
+        let (server, _) = listener.accept().expect("accept");
+        (client, server)
+    }
+
+    #[test]
+    fn read_response_on_a_silent_connection_is_an_error_not_a_panic() {
+        let (mut client, server) = pair();
+        drop(server);
+        let err = read_response(&mut client).expect_err("silent peer must error");
+        assert_eq!(err.kind(), io::ErrorKind::UnexpectedEof);
+    }
+
+    #[test]
+    fn read_request_on_a_silent_connection_is_an_error_not_a_panic() {
+        let (mut client, server) = pair();
+        drop(server);
+        let err = read_request(&mut client).expect_err("silent peer must error");
+        assert_eq!(err.kind(), io::ErrorKind::UnexpectedEof);
+    }
 }
