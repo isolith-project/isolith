@@ -18,6 +18,11 @@ browser with no external assets.
     format-matrix.json    machine-checkable copy of the table + truth anchors
     editor.html           what the editor is, the eight waves that built it, and
                           the honest parity table (same words as the scope register)
+    viewer.html           GENERATED from docs-site/viewer.template.html by
+                          scripts/build-web-viewer.sh (WEB-VIEWER-SPIKE): ONE
+                          self-contained local STL viewer (wasm embedded,
+                          zero network, works from file://); regenerate after
+                          crates/oep-web-viewer changes
     downloads.html        desktop downloads page (rows rendered from downloads.json)
     downloads.json        machine-readable downloads manifest (schema isolith.
                           downloads-manifest.v1: platform, artifact, version,

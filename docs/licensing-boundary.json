@@ -25,6 +25,7 @@
     {"crate": "oep-geo", "license": "Apache-2.0", "workstream": "P6", "reason": "geometry core and model representation (library)"},
     {"crate": "oep-engine-occ", "license": "Apache-2.0", "workstream": "P6", "reason": "OCCT geometry-kernel binding behind the oep-geo seam (library)"},
     {"crate": "oep-viewer", "license": "Apache-2.0", "workstream": "P6", "reason": "preview viewer, desktop app shell (application)"},
+    {"crate": "oep-web-viewer", "license": "Apache-2.0", "workstream": "P6", "reason": "WEB-VIEWER-SPIKE: wasm32 build of the oep-viewer CPU renderer for the local browser viewer, STL reader + raw wasm ABI (library/cdylib; spike to be folded into the production web viewer)"},
     {"crate": "oep-step", "license": "Apache-2.0", "workstream": "P4", "reason": "STEP AP242/QIF/JT interop (library)"},
     {"crate": "oep-step-pmi", "license": "Apache-2.0", "workstream": "P4", "reason": "STEP AP242 semantic PMI import (library)"},
     {"crate": "oep-pmi", "license": "Apache-2.0", "workstream": "P6", "reason": "PMI model schema (library)"},
@@ -54,6 +55,6 @@
     {"crate": "oep-farm", "license": "AGPL-3.0", "workstream": "P9", "reason": "P2P checkpoint/resume for long jobs (P2P orchestration runtime)"},
     {"crate": "oep-opsdash", "license": "AGPL-3.0", "workstream": "P9", "reason": "P2P ops dashboard, served over HTTP (P2P orchestration surface)"}
   ],
-  "count": 34,
-  "license_map_total": {"Apache-2.0": 22, "AGPL-3.0": 12}
+  "count": 35,
+  "license_map_total": {"Apache-2.0": 23, "AGPL-3.0": 12}
 }

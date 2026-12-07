@@ -45,6 +45,12 @@ The limits are written down rather than implied:
 [format capability matrix](docs-site/format-matrix.html) state what each reader opens and at
 what fidelity.
 
+One browser page ([local viewer](docs-site/viewer.html), WEB-VIEWER-SPIKE) drops an STL and
+renders it entirely on this device - a wasm32 build of the oep-viewer CPU renderer, no upload
+and no network - a single self-contained file that also works from `file://`. Build it with
+`scripts/build-web-viewer.sh`; the spike record and STEP/CGR price live in
+`workstreams/modeler/ui/proof/WEB-VIEWER-SPIKE/PROOF.md`.
+
 ## Quick start
 
 Two ways to run the whole stack (PDM, viewer, compute dashboard, docs site): as containers,
