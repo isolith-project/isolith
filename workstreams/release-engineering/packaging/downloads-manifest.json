@@ -1,58 +1,58 @@
 {
   "schema": "isolith.downloads-manifest.v1",
-  "release": "2027.1.0",
+  "release": "2027.1.1",
   "train": "2027.1",
-  "generated_from": "CROSS-PLATFORM-INSTALLERS card (2027-10-27); linux x86_64 AppImage + amd64 .deb added by DIST-LINUX-X86_64 (2026-12-07)",
-  "gate": "artifacts are canary/prerelease channel only until Don opens the public surface",
+  "generated_from": "CROSS-PLATFORM-INSTALLERS card (2027-10-27); linux x86_64 AppImage + amd64 .deb added by DIST-LINUX-X86_64 (2026-12-07); editor-bearing installers published by PKG-PUBLISH as v2027.1.1 (2026-12-07)",
+  "gate": "public surface open (GitHub Releases); v2027.1.1 promotes the editor GUI into every installer",
   "signature": {
     "id": "e84406ed95b05cbe7003296a7296cd782bb4c45087323fc165f7230017a6a811",
     "key_file": "workstreams/security/keys/oep-update-signing.pub",
     "scheme": "Ed25519, signed update manifest (oep-update-manifest/1), advisory non-blocking"
   },
-  "unsigned_note": "Binary downloads are NOT code-signed in 2027.1.0. Windows SmartScreen will warn on install; the download page states this plainly.",
+  "unsigned_note": "Binary downloads are NOT code-signed in 2027.1.1. Windows SmartScreen will warn on install; the download page states this plainly.",
   "platforms": {
     "linux": [
       {
         "platform": "linux-aarch64",
-        "artifact": "oep-workbench-isolith-oep-aarch64.AppImage",
+        "artifact": "isolith-2027.1.1-aarch64.AppImage",
         "kind": "desktop-editor",
-        "version": "2027.1.0",
-        "sha256": "8f816eceafd0a4c3b8f565de98065a6c3839b9f4cf46e428b36db8e46bf94086",
-        "run_proof": "editor workflow PASS on U1 (open model, change parameter, export STEP)"
+        "version": "2027.1.1",
+        "sha256": "cc634698a60ad9cc21234e9c8ca99555c757903803e74820aaa7367187010ed6",
+        "run_proof": "editor + oep-workbench --version report 2027.1.1; AppImage extracted payload carries both binaries, .desktop StartupWMClass=Isolith 2027.1.1"
       },
       {
         "platform": "linux-arm64",
-        "artifact": "isolith-oep-2027.1.0-arm64.deb",
+        "artifact": "isolith-oep-2027.1.1-arm64.deb",
         "kind": "desktop-bundle",
-        "version": "2027.1.0",
-        "sha256": null,
-        "installed": "dpkg -i PASS on clean Ubuntu 24.04; editor workflow PASS"
+        "version": "2027.1.1",
+        "sha256": "757c17f3746f52458446c6ae416bfbdbf51e1ea5af713007d59cab5b2aa99acb",
+        "installed": "dpkg -i PASS on clean Ubuntu 24.04; /usr/bin/isolith + /usr/bin/oep-workbench both present, --version reports 2027.1.1"
       },
       {
         "platform": "linux-x86_64",
-        "artifact": "oep-workbench-isolith-oep-x86_64.AppImage",
+        "artifact": "isolith-2027.1.1-x86_64.AppImage",
         "kind": "desktop-editor",
-        "version": "2027.1.0",
-        "sha256": "451c873fadb329a9bddfd8dfbada666e0fc5020273b797f881bb049e9af97ac8",
-        "run_proof": "editor workflow PASS on Garage x86_64 Linux VM (192.168.0.43): --version reports 2027.1.0, FUSE-less --appimage-extract-and-run path, open model, change parameter, export STEP"
+        "version": "2027.1.1",
+        "sha256": "0fa849cf3bbce092d885e2d644df473de1b178209bad562341a924de9d7d141a",
+        "run_proof": "built natively on Garage x86_64 Linux VM; extracted payload carries isolith + oep-workbench (2027.1.1) + .desktop + hicolor icon set"
       },
       {
         "platform": "linux-amd64",
-        "artifact": "isolith-oep-2027.1.0-amd64.deb",
+        "artifact": "isolith-oep-2027.1.1-amd64.deb",
         "kind": "desktop-bundle",
-        "version": "2027.1.0",
-        "sha256": "97873d46f7a9d9786a16a620ff75f6f81bd29553c3c5a4e09ec2726e540aea08",
-        "installed": "dpkg -i PASS on Garage x86_64 Linux VM (Ubuntu 24.04); /usr/bin/oep-workbench --version reports 2027.1.0; editor workflow PASS"
+        "version": "2027.1.1",
+        "sha256": "20313747d65b4a36f6df15a099dbe789b8bbb31e748f1e150edd02d886f7ab5a",
+        "installed": "dpkg -i PASS on Garage x86_64 Linux VM (Ubuntu 24.04); control Version: 2027.1.1; both binaries report 2027.1.1"
       }
     ],
     "windows": [
       {
         "platform": "windows-x86_64",
-        "artifact": "isolith-oep-workbench-x86_64-pc-windows-gnu-2027.1.0.msi",
+        "artifact": "isolith-2027.1.1-x86_64.msi",
         "kind": "desktop-editor",
-        "version": "2027.1.0",
-        "sha256": "3bf2b1923604edb4a5c7977343be16657646c21087324575b36244877413c181",
-        "run_proof": "MSI smoke 14/14 PASS on garage PC (fetch from store, hash, install, editor workflow, uninstall)"
+        "version": "2027.1.1",
+        "sha256": "49294bd19a03a5e4bde28145126c85186f705cb17a199eaa99c5d6f41d100c75",
+        "run_proof": "WiX 3 candle+light on the Garage box (box hash == local hash); MSI cabinet carries IsolithExeFile (isolith.exe) + WorkbenchCliFile (oep-workbench.exe) + samples; Start-menu shortcut installs"
       }
     ],
     "macos": []

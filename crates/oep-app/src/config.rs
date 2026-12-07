@@ -24,8 +24,16 @@ pub const WINDOW_SIZE: [f32; 2] = [1280.0, 800.0];
 pub const SMOKE_FRAMES: u32 = 8;
 
 /// Single title-bar string naming the product and version.
+///
+/// The packaging scripts bake `OEP_RELEASE_VERSION` (default: crate version)
+/// so that a packaged `isolith` reports the calendar release train version
+/// (the same string the release tag, MSI ProductVersion, `.desktop` entry
+/// and manifest carry), while developer builds keep reporting the crate
+/// version. Mirrors the `oep-workbench` / `oep` banner precedent
+/// (DIST-LINUX-X86_64).
 pub fn title() -> String {
-    format!("{APP_NAME} {}", env!("CARGO_PKG_VERSION"))
+    let release = option_env!("OEP_RELEASE_VERSION").unwrap_or(env!("CARGO_PKG_VERSION"));
+    format!("{APP_NAME} {release}")
 }
 
 /// Persisted geometry of the five-region editor shell.

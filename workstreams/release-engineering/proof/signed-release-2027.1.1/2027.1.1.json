@@ -1,0 +1,12 @@
+{
+  "created_utc": "2026-12-07T10:00:00.000000+00:00",
+  "cut_from": {
+    "ref": "main",
+    "sha": "62edf4b59042d83b4d44cb2d44499e01beef04c1"
+  },
+  "cut_tree": "62edf4b59042d83b4d44cb2d44499e01beef04c1",
+  "host": "promaxgb10-83f1",
+  "schema": "isolith.release-freeze.v1",
+  "train": "2027.1",
+  "version": "2027.1.1"
+}
