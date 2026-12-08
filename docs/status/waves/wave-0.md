@@ -178,11 +178,14 @@ first run opens a window on a clean Windows box and a clean x86_64 Linux VM.
 
 ## Landing
 
-This record landed to main as two docs-only PRs (no code, no gate rerun
-needed):
+This record landed to main as docs-only PRs (no code, no gate rerun needed):
 - PR #96 (squash `ac9feaa`): the wave-0 close record itself.
 - PR #97 (squash `15edf7e`): corrected the release-asset breakdown wording in
   the record after a review pass caught it.
+- PR #98 (squash `81813ef`): recorded the landing PRs and replaced the stale
+  mid-close head with the one that held after the first two merges.
 
-Final head `main` == `github/main` == `gitea/main` at `15edf7e`, read back
-after both merges with the gitea mirror re-synced.
+`main` and the `gitea` mirror are re-synced to `github/main` at every one of
+these merges; the head sha is not repeated here because it moves again the
+moment this sentence is merged, and it is the equality, not any one sha, that
+stays true.
