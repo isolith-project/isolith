@@ -46,13 +46,13 @@ confirmed green via the GitHub API in this close:
 | I18N-PILOT | shell string extraction, German pilot, no-Rust translation guide | #95 | `309e83b` | green |
 
 On `main` at close: 15 check runs, 13 success + 2 skipped
-(`reproducible-build`, `export-control-release-required` — skipped by design
+(`reproducible-build`, `export-control-release-required` skipped by design
 on ordinary commits); all 11 required contexts green.
 
 ## Local equals remote
 
 At close, the local bare `main`, the `gitea` mirror and `github/main` all sat
-at `699e6b8` — read back from `git rev-parse` on all three refs after a fetch.
+at `699e6b8`, read back from `git rev-parse` on all three refs after a fetch.
 Every wave-1 merge commit (`75027b2`, `477de4c`, `2db844b`, `918302c`,
 `bc242d3`, `309e83b`) was confirmed an ancestor of `main` with
 `git merge-base --is-ancestor`.
@@ -61,8 +61,8 @@ Every wave-1 merge commit (`75027b2`, `477de4c`, `2db844b`, `918302c`,
 
 **Viewer demo** (`docs-site/viewer.html`, WEB-VIEWER-SPIKE). Fresh headless
 Chrome CDP session against the merged page served over 127.0.0.1 (same bytes
-as `file://`): the whole Network session recorded exactly 1 request — the
-initial document — and **0 requests after page load**; no CDN, no analytics,
+as `file://`): the whole Network session recorded exactly 1 request, the
+initial document, and **0 requests after page load**; no CDN, no analytics,
 no asset host. A 10 MB / 200,200-triangle STL fixture was dropped through a
 real `DataTransfer` drop event: parse 20.4 ms, first frame 100.5 ms, js heap
 37.1 MB, screenshot shows the shaded mesh with the HUD overlay and no error
@@ -96,7 +96,7 @@ from the README and site.
 `github.com/isolith-project/isolith/discussions`: the welcome post
 "Welcome to Isolith: what this project is, where it stands, and how to get
 involved" (#80) sits in Pinned Discussions; categories are Docs and recipes,
-Feature requests, Show your work, Announcements, Q&A (Polls kept empty — the
+Feature requests, Show your work, Announcements, Q&A (Polls kept empty, the
 delete dialog was ambiguous in the DOM, so the empty category was left rather
 than risk deleting Announcements). Every content link in the pinned post was
 fetched in this close and returned HTTP 200: the three docs-site pages
@@ -136,7 +136,7 @@ definition stated up front and the per-PR values behind each median:
   PR93=18 dco, PR94=57 licensing-boundary);
 - **first CODE-lane result:** 47 s before -> 33/96/158 s after;
 - **time to ALL 11 required checks green:** **1519 s** before
-  (PR83=1519, PR84=1596, PR85=1425 — the full-workspace quality-gate ran
+  (PR83=1519, PR84=1596, PR85=1425, the full-workspace quality-gate ran
   1425-1596 s and integration 791-817 s on every PR) -> **139 s** after
   (PR92=138, PR93=139, PR94=212). That is **10.9x** on the identical trivial
   docs change.
@@ -150,7 +150,7 @@ the recorded fast lane. The numbers are measurements, not claims.
 Required checks on `main` unchanged: branch protection still
 `strict=true` with the identical 11 contexts (`lint`, `unit`, `integration`,
 `gateway`, `quality-gate`, `dco-sign-off`, `lockpin`, `licensing-boundary`,
-`crypto-integrity`, `p11t02-sbom-cve`, `export-control-selfcheck`) — read
+`crypto-integrity`, `p11t02-sbom-cve`, `export-control-selfcheck`). read
 back via the GitHub API this close and identical to the pre-and-post list the
 CONTRIB-FAST-LANE card recorded. The full workspace matrix and full quality
 gate still run on merge and nightly; the fast lane only shortens the per-PR
@@ -191,5 +191,5 @@ true.
 
 - PR #100 (this close record): `docs/status/waves/wave-1.md`.
 - README and docs-site already link every wave-1 surface (verified live
-  above); no further surface wiring was needed — any gap would have been
+  above); no further surface wiring was needed: any gap would have been
   blocked as a wave failure rather than papered over.
