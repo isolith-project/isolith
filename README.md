@@ -201,3 +201,8 @@ Contributions are welcome under the DCO, and the check enforces the sign-off. St
 [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md). Report vulnerabilities through GitHub private
 vulnerability reporting, described in [`SECURITY.md`](SECURITY.md). The program charter is
 [`charter.md`](charter.md).
+
+For questions, feature requests, and showing what you built, the community home is
+[GitHub Discussions](https://github.com/isolith-project/isolith/discussions): pinned
+announcements, Q&A, the welcome post with the honest current status, and the "what
+shipped" series opened by the 2027.1.0 GA post.
