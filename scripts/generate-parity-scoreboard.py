@@ -202,6 +202,7 @@ _PAGE_TEMPLATE = """<!DOCTYPE html>
     <code>docs/scope-register.json</code> by
     <code>scripts/generate-parity-scoreboard.py</code>; edit the register,
     not the page.
+    <p><a href="SITE-REPO-URL/discussions">Discussions</a>.</p>
   </div>
 </footer>
 </body>

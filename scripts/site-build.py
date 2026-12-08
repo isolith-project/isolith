@@ -189,6 +189,7 @@ _WHAT_NOT_BODY = r"""<!DOCTYPE html>
     Isolith documentation - version 0.3.0. This page is generated from
     <code>format-matrix.json</code> by scripts/site-build.py; edit the matrix,
     not the page.
+    <p><a href="SITE-REPO-URL/discussions">Discussions</a>.</p>
   </div>
 </footer>
 </body>
