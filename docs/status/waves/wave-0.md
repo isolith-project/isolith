@@ -67,11 +67,12 @@ the gitea mirror with the tag. Read-back at close: `main`,
   verified the pinned hashes is unaffected. Tag `a9d1c0c5` is an ancestor of
   `main`.
 - `v2027.1.1` (2026-12-07): cut from `main` at `62edf4b` + reconciliation;
-  tag `6eebadb` is an ancestor of `main`. 20 release assets = the 7 edible
-  binaries (MSI, x86_64 + aarch64 AppImage, amd64 + arm64 .deb, arm64 macOS
-  preview tar.gz, plus update feed JSON) + detached sigs + `SHA256SUMS` +
-  `SHA256SUMS.sig` + `RELEASE-MANIFEST.json` + `release-signatures.json` +
-  classification files + `update.bundle.json`.
+  tag `6eebadb` is an ancestor of `main`. 20 release assets: the 6 installable
+  binaries (x86_64 MSI, x86_64 + aarch64 AppImage, amd64 + arm64 .deb,
+  arm64 macOS preview tar.gz) + the update-feed JSON, each with its detached
+  GPG sig where applicable, plus `SHA256SUMS` + `SHA256SUMS.sig` +
+  `RELEASE-MANIFEST.json` + `release-signatures.json` + classification files
+  + `update.bundle.json`.
 - The download pages and `docs-site/site.json` claim exactly six platform/arch
   triples (windows/x86_64, linux/aarch64, linux/arm64, linux/x86_64,
   linux/amd64, macos/arm64-preview); the claims checker enforces that the
