@@ -8,7 +8,7 @@ Corpus: `/home/r1a/.hermes/cache/scratch/isolith/ref/nist/NIST-PMI-STEP-Files` (
 
 ## Verdict semantics (closed set)
 
-- **PASS** — the reference app preserved and classified >=1 instance of the GD&T type on EVERY corpus file that carries it (independent lexical scan).
+- **PASS**: the reference app preserved and classified >=1 instance of the GD&T type on EVERY corpus file that carries it (independent lexical scan).
 - **FAIL** — the corpus carries the type (independent lexical scan) but the app surfaced 0 instances on at least one carrying file. Never relabeled as PASS.
 - **SKIP** — not testable in this run (app unavailable / not licensed / no probe adapter / type not carried by corpus), with the reason as evidence.
 

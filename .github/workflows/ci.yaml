@@ -1,9 +1,24 @@
-# GitHub port of .gitea/workflows/ci.yaml. Owns a branch-protection required check; runs on every push and pull request.
+# GitHub port of .gitea/workflows/ci.yaml. Owns branch-protection required
+# checks (lint, unit, integration, gateway); runs on pull requests, on merge
+# (push to main) and on the nightly schedule.
+#
+# CONTRIB-FAST-LANE: the required checks on main are UNCHANGED, only their
+# depth is event-scoped. On pull_request the lane is the contributor fast path:
+# fmt over the whole tree (no build), then clippy and unit/integration tests
+# scoped to the crates the PR actually touches (scripts/ci/touched-crates.sh).
+# When the PR changes no crate (the common docs-only first contribution) the
+# cargo legs report a clear no-op in seconds instead of compiling the full
+# workspace. The FULL workspace matrix still runs on merge (push to main) and
+# on the nightly schedule, so main never sees a shallower gate than before.
 name: CI (lint + unit + integration)
 on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    # Full matrix every night (CONTRIB-FAST-LANE): merge + nightly own the
+    # complete workspace run that used to run on every pull request.
+    - cron: "0 2 * * *"
   workflow_dispatch:
 # Every run step executes under bash so `set -o pipefail` is legal: the slim
 # Debian job images ship /bin/sh as dash, which rejects the option and made
@@ -38,12 +53,34 @@ jobs:
           git config --global --add safe.directory "$PWD"
           git rev-parse --is-inside-work-tree
           git ls-files --error-unmatch Cargo.toml >/dev/null && echo "index readable"
+      - name: Resolve touched crates (CONTRIB-FAST-LANE)
+        id: scope
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            echo "touched=ALL" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if ! git fetch -q --depth=1 origin "${{ github.event.pull_request.base.sha }}"; then
+            git fetch -q --depth=1 origin "${{ github.event.pull_request.base.ref }}"
+          fi
+          TOUCHED="$(bash scripts/ci/touched-crates.sh "${{ github.event.pull_request.base.sha }}")"
+          echo "touched=${TOUCHED:-}" >> "$GITHUB_OUTPUT"
       - name: rustfmt check
         run: cargo fmt --all -- --check
       - name: clippy (deny warnings)
+        shell: bash
         run: |
           set -o pipefail
-          cargo clippy --workspace --all-targets -- -D warnings 2>&1 | tail -25
+          TOUCHED="${{ steps.scope.outputs.touched }}"
+          if [ -z "$TOUCHED" ]; then
+            echo "no crates touched by this PR; clippy has no PR scope (formatted tree already checked)"
+            exit 0
+          fi
+          if [ "$TOUCHED" = "ALL" ]; then
+            cargo clippy --workspace --all-targets -- -D warnings 2>&1 | tail -25
+          else
+            cargo clippy $TOUCHED --all-targets -- -D warnings 2>&1 | tail -25
+          fi
 
   unit:
     name: unit
@@ -66,10 +103,32 @@ jobs:
           git config --global --add safe.directory "$PWD"
           git rev-parse --is-inside-work-tree
           git ls-files --error-unmatch Cargo.toml >/dev/null && echo "index readable"
+      - name: Resolve touched crates (CONTRIB-FAST-LANE)
+        id: scope
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            echo "touched=ALL" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if ! git fetch -q --depth=1 origin "${{ github.event.pull_request.base.sha }}"; then
+            git fetch -q --depth=1 origin "${{ github.event.pull_request.base.ref }}"
+          fi
+          TOUCHED="$(bash scripts/ci/touched-crates.sh "${{ github.event.pull_request.base.sha }}")"
+          echo "touched=${TOUCHED:-}" >> "$GITHUB_OUTPUT"
       - name: Unit tests
+        shell: bash
         run: |
           set -o pipefail
-          cargo test --workspace --lib 2>&1 | tail -25
+          TOUCHED="${{ steps.scope.outputs.touched }}"
+          if [ -z "$TOUCHED" ]; then
+            echo "no crates touched by this PR; no unit tests in PR scope"
+            exit 0
+          fi
+          if [ "$TOUCHED" = "ALL" ]; then
+            cargo test --workspace --lib 2>&1 | tail -25
+          else
+            cargo test $TOUCHED --lib 2>&1 | tail -25
+          fi
 
   integration:
     name: integration
@@ -88,20 +147,6 @@ jobs:
         # implementation, which the Vulkan loader picks up like a physical
         # driver (bookworm installs its ICD as lvp_icd.x86_64.json).
         run: apt-get update -qq && apt-get install -y -qq git ca-certificates libvulkan1 mesa-vulkan-drivers vulkan-tools
-      - name: Assert a software Vulkan adapter is present
-        # Fail loudly here instead of letting the GPU suites fail with a
-        # poisoned lock, so a silent ICD absence shows up in the log directly.
-        run: |
-          ls -1 /usr/share/vulkan/icd.d/
-          vulkaninfo --summary > /tmp/vulkaninfo-summary.txt 2>&1
-          sed -n '1,40p' /tmp/vulkaninfo-summary.txt
-          echo "adapter line(s) in the full summary:"
-          grep -Ei 'deviceName|driverName|llvmpipe|lavapipe' /tmp/vulkaninfo-summary.txt | head -5 || true
-          if ! grep -Eiq 'llvmpipe|lavapipe' /tmp/vulkaninfo-summary.txt; then
-            echo "ERROR: no llvmpipe or lavapipe software Vulkan adapter found; the GPU suites cannot run"
-            exit 1
-          fi
-          echo "OK: software Vulkan adapter present in this container"
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -113,10 +158,47 @@ jobs:
           git config --global --add safe.directory "$PWD"
           git rev-parse --is-inside-work-tree
           git ls-files --error-unmatch Cargo.toml >/dev/null && echo "index readable"
+      - name: Resolve touched crates (CONTRIB-FAST-LANE)
+        id: scope
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            echo "touched=ALL" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if ! git fetch -q --depth=1 origin "${{ github.event.pull_request.base.sha }}"; then
+            git fetch -q --depth=1 origin "${{ github.event.pull_request.base.ref }}"
+          fi
+          TOUCHED="$(bash scripts/ci/touched-crates.sh "${{ github.event.pull_request.base.sha }}")"
+          echo "touched=${TOUCHED:-}" >> "$GITHUB_OUTPUT"
+      - name: Assert a software Vulkan adapter is present
+        # Fail loudly here instead of letting the GPU suites fail with a
+        # poisoned lock, so a silent ICD absence shows up in the log directly.
+        shell: bash
+        run: |
+          ls -1 /usr/share/vulkan/icd.d/
+          vulkaninfo --summary > /tmp/vulkaninfo-summary.txt 2>&1
+          sed -n '1,40p' /tmp/vulkaninfo-summary.txt
+          echo "adapter line(s) in the full summary:"
+          grep -Ei 'deviceName|driverName|llvmpipe|lavapipe' /tmp/vulkaninfo-summary.txt | head -5 || true
+          if ! grep -Eiq 'llvmpipe|lavapipe' /tmp/vulkaninfo-summary.txt; then
+            echo "ERROR: no llvmpipe or lavapipe software Vulkan adapter found; the GPU suites cannot run"
+            exit 1
+          fi
+          echo "OK: software Vulkan adapter present in this container"
       - name: Integration tests
+        shell: bash
         run: |
           set -o pipefail
-          cargo test --workspace --tests 2>&1 | tail -25
+          TOUCHED="${{ steps.scope.outputs.touched }}"
+          if [ -z "$TOUCHED" ]; then
+            echo "no crates touched by this PR; no integration tests in PR scope"
+            exit 0
+          fi
+          if [ "$TOUCHED" = "ALL" ]; then
+            cargo test --workspace --tests 2>&1 | tail -25
+          else
+            cargo test $TOUCHED --tests 2>&1 | tail -25
+          fi
 
   # P2-M6-T03: the P2 GA gate -- every corpus mesh classified (OPEN or SKIP,
   # zero panics) AND 100% of golden files PASS within epsilon. Restored here by

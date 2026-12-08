@@ -8,7 +8,7 @@ A single, dependency-free exporter module for the P6 geometry core
 (`crates/oep-geo/src/export/`). All six exporters consume the canonical
 internal tessellation as plain slices (`positions: &[[f32; 3]]`,
 `triangles: &[[u32; 3]]`), which is the vertices/indices/triangles
-representation named by P2-M2-T01 — so they are independent of any concrete
+representation named by P2-M2-T01; so they are independent of any concrete
 `Mesh` type and trivially callable once the geometry kernel lands
 (`mesh.vertices()` / `mesh.triangles()`).
 
