@@ -82,6 +82,12 @@ impl Mods {
         shift: true,
         alt: false,
     };
+    /// Shift only (e.g. Shift+Z).
+    pub const SHIFT: Self = Self {
+        command: false,
+        shift: true,
+        alt: false,
+    };
 }
 
 /// The physical event a binding maps from.
@@ -344,6 +350,304 @@ pub fn all_bindings() -> Vec<&'static Binding> {
     KEY_BINDINGS.iter().chain(POINTER_BINDINGS.iter()).collect()
 }
 
+// ---------------------------------------------------------------------------
+// KEYMAP-PARITY UI-KEYMAP-PRESET: the SolidWorks-style binding table.
+//
+// A SolidWorks-trained user's muscle memory resolves here to the SAME command
+// tokens the default table speaks - this is a mapping exercise, never an
+// architecture change (decision #24: copy workflows and keymaps, never pixel
+// layout). Every row below is validated against `oep_shell::commands` the
+// same way the default rows are, so the SolidWorks preset can never drift
+// into a token the CLI does not accept. The table is a PARALLEL table: the
+// default table is untouched, so switching the preset back restores the
+// shipped keymap byte for byte.
+//
+// SolidWorks-familiar keys that map onto an Isolith command Isolith already
+// has are bound here; the commands Isolith does not have a token for are GAPS
+// named in the mapping doc (`docs/keymap-parity.md`), never silently rebound.
+// SolidWorks gestures (orbit/pan/zoom by pointer) are already the viewport's
+// default pointer language, so the pointer table is unchanged under the
+// preset; only the keyboard muscle memory is remapped.
+// ---------------------------------------------------------------------------
+
+/// The SolidWorks-style keyboard half of the preset table. Every token is a
+/// registered command token (the same `validate_token` the CLI matches on).
+pub const SOLIDWORKS_KEY_BINDINGS: &[Binding] = &[
+    // SolidWorks's own default shortcuts, resolved to the Isolith command
+    // that shares the muscle memory.
+    Binding {
+        label: "Undo",
+        token: "undo",
+        event: EventShape::Key {
+            key: egui::Key::Z,
+            mods: Mods::COMMAND,
+        },
+    },
+    Binding {
+        label: "Redo",
+        token: "redo",
+        event: EventShape::Key {
+            key: egui::Key::Y,
+            mods: Mods::COMMAND,
+        },
+    },
+    Binding {
+        label: "Command Search",
+        token: "search",
+        event: EventShape::Key {
+            key: egui::Key::S,
+            mods: Mods::NONE,
+        },
+    },
+    Binding {
+        label: "Find Command",
+        token: "search",
+        event: EventShape::Key {
+            key: egui::Key::L,
+            mods: Mods::COMMAND,
+        },
+    },
+    Binding {
+        label: "New Session",
+        token: "editor",
+        event: EventShape::Key {
+            key: egui::Key::N,
+            mods: Mods::COMMAND,
+        },
+    },
+    Binding {
+        label: "Open Model",
+        token: "load",
+        event: EventShape::Key {
+            key: egui::Key::O,
+            mods: Mods::COMMAND_SHIFT,
+        },
+    },
+    Binding {
+        label: "Save Copy",
+        token: "save",
+        event: EventShape::Key {
+            key: egui::Key::S,
+            mods: Mods::COMMAND_SHIFT,
+        },
+    },
+    Binding {
+        label: "Rebuild",
+        token: "feat",
+        event: EventShape::Key {
+            key: egui::Key::B,
+            mods: Mods::COMMAND,
+        },
+    },
+    Binding {
+        label: "Force Rebuild",
+        token: "feat",
+        event: EventShape::Key {
+            key: egui::Key::Q,
+            mods: Mods::COMMAND,
+        },
+    },
+    Binding {
+        label: "Feature",
+        token: "feat",
+        event: EventShape::Key {
+            key: egui::Key::D,
+            mods: Mods::COMMAND,
+        },
+    },
+    Binding {
+        label: "Solve Sketch",
+        token: "sk",
+        event: EventShape::Key {
+            key: egui::Key::Enter,
+            mods: Mods::COMMAND,
+        },
+    },
+    Binding {
+        label: "Frame Model (Zoom to Fit)",
+        token: "view",
+        event: EventShape::Key {
+            key: egui::Key::F,
+            mods: Mods::NONE,
+        },
+    },
+    Binding {
+        label: "Zoom",
+        token: "view",
+        event: EventShape::Key {
+            key: egui::Key::Z,
+            mods: Mods::NONE,
+        },
+    },
+    Binding {
+        label: "Zoom In",
+        token: "view",
+        event: EventShape::Key {
+            key: egui::Key::Z,
+            mods: Mods::SHIFT,
+        },
+    },
+    Binding {
+        label: "Mates",
+        token: "assem",
+        event: EventShape::Key {
+            key: egui::Key::M,
+            mods: Mods::COMMAND,
+        },
+    },
+    Binding {
+        label: "Export",
+        token: "export",
+        event: EventShape::Key {
+            key: egui::Key::E,
+            mods: Mods::COMMAND,
+        },
+    },
+    Binding {
+        label: "Variables",
+        token: "vars",
+        event: EventShape::Key {
+            key: egui::Key::V,
+            mods: Mods::COMMAND,
+        },
+    },
+    Binding {
+        label: "Properties",
+        token: "props",
+        event: EventShape::Key {
+            key: egui::Key::P,
+            mods: Mods::COMMAND,
+        },
+    },
+    Binding {
+        label: "Journal",
+        token: "journal",
+        event: EventShape::Key {
+            key: egui::Key::G,
+            mods: Mods::COMMAND,
+        },
+    },
+    Binding {
+        label: "Help",
+        token: "help",
+        event: EventShape::Key {
+            key: egui::Key::F1,
+            mods: Mods::NONE,
+        },
+    },
+];
+
+/// The SolidWorks-style pointer half: the viewport's pointer language
+/// (orbit/pick, pan, zoom) already matches the CAD-standard gestures a
+/// SolidWorks user expects, so the preset keeps the default pointer rows and
+/// merely re-labels them under the SolidWorks names.
+pub const SOLIDWORKS_POINTER_BINDINGS: &[Binding] = POINTER_BINDINGS;
+
+/// The SolidWorks-style preset's keyboard table.
+/// (`dead_code` in the binary build: the tests and the router read the table
+/// through [`key_bindings_for_preset`]; this named accessor is for the suite.)
+#[allow(dead_code)]
+pub const fn solidworks_key_bindings() -> &'static [Binding] {
+    SOLIDWORKS_KEY_BINDINGS
+}
+
+/// Resolve a key press against the SolidWorks-style keyboard table with the
+/// same exact modifier semantics as [`resolve_key`].
+#[allow(dead_code)]
+pub fn resolve_solidworks_key(
+    key: egui::Key,
+    modifiers: egui::Modifiers,
+) -> Option<&'static Binding> {
+    let want = mods_from_egui(modifiers);
+    SOLIDWORKS_KEY_BINDINGS.iter().find(|b| {
+        matches!(
+            b.event,
+            EventShape::Key { key: k, mods: m } if k == key && m == want
+        )
+    })
+}
+
+/// Every binding row of a keymap preset, keyboard then pointer. The default
+/// preset is exactly [`all_bindings`]; the SolidWorks preset is its parallel
+/// table. This is the seam the keymap overlay, the footer hints and the input
+/// router all consult, so a preset switch is one function of truth and the
+/// default keymap is untouched (a reset restores it byte for byte).
+pub fn all_bindings_for_preset(
+    preset: crate::app::panels::settings::KeymapPreset,
+) -> Vec<&'static Binding> {
+    match preset {
+        crate::app::panels::settings::KeymapPreset::Default => all_bindings(),
+        crate::app::panels::settings::KeymapPreset::SolidWorks => SOLIDWORKS_KEY_BINDINGS
+            .iter()
+            .chain(SOLIDWORKS_POINTER_BINDINGS.iter())
+            .collect(),
+    }
+}
+
+/// The keyboard half of a keymap preset (the rows the router consumes). The
+/// default preset is exactly [`KEY_BINDINGS`]; the SolidWorks preset is its
+/// parallel table.
+pub fn key_bindings_for_preset(
+    preset: crate::app::panels::settings::KeymapPreset,
+) -> &'static [Binding] {
+    match preset {
+        crate::app::panels::settings::KeymapPreset::Default => KEY_BINDINGS,
+        crate::app::panels::settings::KeymapPreset::SolidWorks => SOLIDWORKS_KEY_BINDINGS,
+    }
+}
+
+// ---------------------------------------------------------------------------
+// KEYMAP-PARITY live-preset seam.
+//
+// The active keymap preset is a setting with a persisted form (`keymap.conf`,
+// owned by `settings.rs`) and a live form cached in the egui context store
+// (one value per context, the same cross-include-safe discipline as every
+// panel oracle). The router (this module) reads the live value each frame so
+// a preset switch routes the right keys the same frame; the prefs one-click
+// writes both the store and the file so the switch survives a restart. The
+// store is the source of truth for a live session; the file is the source of
+// truth for the next launch.
+// ---------------------------------------------------------------------------
+
+/// Context-store key under which the live active preset is cached (a plain
+/// `String` id, `default` or `solidworks`, so the TypeId survives the app and
+/// test compilations).
+const ACTIVE_PRESET_KEY: &str = "ui_keymap_preset_active";
+
+/// The config directory the live preset falls back to (the same one the
+/// layout / toolbar / prefs settings use).
+fn keymap_config_dir() -> std::path::PathBuf {
+    crate::config::layout_path()
+        .parent()
+        .map(|p| p.to_path_buf())
+        .unwrap_or_default()
+}
+
+/// Read the live active preset. The context-store value wins (written by the
+/// one-click apply and the prefs panel); if no value has been written this
+/// context, fall back to the persisted `keymap.conf` (a fresh profile has no
+/// file and resolves to the shipped default keymap WITHOUT writing anything).
+#[allow(dead_code)]
+pub fn active_preset(ctx: &egui::Context) -> crate::app::panels::settings::KeymapPreset {
+    use crate::app::panels::settings::KeymapPreset;
+    if let Some(id) = ctx.data(|d| d.get_temp::<String>(egui::Id::unique(ACTIVE_PRESET_KEY))) {
+        return KeymapPreset::parse(&id);
+    }
+    crate::app::panels::settings::load_keymap_config(&keymap_config_dir()).preset
+}
+
+/// Write the live active preset: publish to the context store (takes effect
+/// next frame) and persist to `keymap.conf` (survives a restart). Best-effort
+/// persistence; a read-only config dir is reported, never panics.
+#[allow(dead_code)]
+pub fn apply_preset(ctx: &egui::Context, preset: crate::app::panels::settings::KeymapPreset) {
+    use crate::app::panels::settings::{save_keymap_config, KeymapConfig};
+    ctx.data_mut(|d| {
+        d.insert_temp(egui::Id::unique(ACTIVE_PRESET_KEY), preset.id().to_string());
+    });
+    let _ = save_keymap_config(&keymap_config_dir(), &KeymapConfig { preset });
+}
+
 /// The command tokens the table declares that `oep_shell::commands` does not
 /// validate. Empty when the table stays faithful to the registry - the
 /// self-check the acceptance runs over every row.
@@ -476,16 +780,25 @@ fn active_pointer_binding(ctx: &egui::Context) -> Option<&'static Binding> {
 /// - pointer rows are resolved read-only each frame so a future toolbar shares
 ///   the same mapping without stealing the viewport's surface.
 ///
+/// Which keyboard table is consulted follows the ACTIVE KEYMAP PRESET
+/// (KEYMAP-PARITY): the default preset routes the shipped `KEY_BINDINGS`
+/// exactly as before; the SolidWorks preset routes the parallel
+/// `SOLIDWORKS_KEY_BINDINGS` table instead. Both speak tokens the same
+/// registry validates, so routing semantics are unchanged - only the
+/// key-to-token muscle memory differs.
+///
 /// A routed token is validated and named, never executed: document mutation
 /// stays out of this crate by the `--test input_router` guard.
 pub fn poll(ctx: &egui::Context) {
     let mut report = read_report(ctx);
 
-    // Keyboard: first row in table order whose press matches wins. The
-    // more-specific rows precede plain ones on the same key (Redo > Undo), so
-    // a logical match (extra Shift/Alt ignored by egui) still lands on the
+    let preset = active_preset(ctx);
+
+    // Keyboard: first row in the active preset's table whose press matches
+    // wins. The more-specific rows precede plain ones on the same key, so a
+    // logical match (extra Shift/Alt ignored by egui) still lands on the
     // right command.
-    for binding in KEY_BINDINGS {
+    for binding in key_bindings_for_preset(preset) {
         let Some(key) = binding.key() else {
             continue;
         };

@@ -24,6 +24,15 @@ browser with no external assets.
                           register's own status tokens, the measurement date, and
                           the evidence per row; regenerate after the register
                           changes (drift-guarded by tests/test_parity_scoreboard.py)
+    keymap-guide.html      GENERATED from docs/keymap-parity.json by
+                          scripts/generate-keymap-parity.py (KEYMAP-PARITY):
+                          the "SolidWorks user in ten minutes" guide mapping the
+                          sixty most-used SolidWorks commands and gestures to
+                          Isolith commands, with gaps named and a per-affordance
+                          prior-art / trade-dress note (the doc rendering is
+                          docs/keymap-parity.md, the same machine output); all
+                          three stay byte-identical to a fresh generation
+                          (drift-guarded by tests/test_keymap_parity.py)
     viewer.html           GENERATED from docs-site/viewer.template.html by
                           scripts/build-web-viewer.sh (WEB-VIEWER-SPIKE): ONE
                           self-contained local STL viewer (wasm embedded,
