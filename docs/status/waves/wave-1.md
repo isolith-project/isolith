@@ -190,6 +190,8 @@ this sentence is merged, and it is the equality, not any one sha, that stays
 true.
 
 - PR #100 (this close record): `docs/status/waves/wave-1.md`.
+- PR #101: em-dash style alignment of the record to the other wave records
+  (content unchanged).
 - README and docs-site already link every wave-1 surface (verified live
   above); no further surface wiring was needed: any gap would have been
   blocked as a wave failure rather than papered over.
