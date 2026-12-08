@@ -5,7 +5,7 @@
 `crates/oep-3dxml` now decodes Gregory-patch surface representations into
 exact NURBS surfaces using own math (no Open CASCADE dependency).
 
-- `oep_3dxml::gregory` — bicubic `GregoryPatch` (20 control points), direct
+- `oep_3dxml::gregory` is a bicubic `GregoryPatch` (20 control points), direct
   rational evaluation, cubic `BezierCurve3` boundaries, and the EXACT decode
   to a rational biquartic `NurbsSurface` (degree 4x4, clamped single span,
   control points + weights).
