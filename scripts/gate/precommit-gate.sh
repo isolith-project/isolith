@@ -32,6 +32,24 @@ cli_sub() { $PY -c "import json;d=json.load(open('$cfg')).get('$1',{});print(d.g
 
 staged() { git diff --cached --name-only 2>/dev/null | grep -Eq "$1"; }
 
+# CONTRIB-FAST-LANE: PR-only scoping. With ISOLITH_PR_FAST_LANE=1 the gate
+# scopes pytest and cargo test to what the pull request actually touches
+# (scripts/ci/touched-crates.sh for crates; the changed .py set for pytest).
+# Local hooks and merge/nightly CI leave this env unset, so the FULL gate runs
+# exactly as before: one script, one doctrine, PR depth scoped by env only.
+FAST_CRATES=""
+FAST_PY=""
+if [ "${ISOLITH_PR_FAST_LANE:-0}" = "1" ]; then
+  BASE="${ISOLITH_BASE_SHA:-}"
+  if [ -n "$BASE" ]; then
+    FAST_CRATES="$(bash scripts/ci/touched-crates.sh "$BASE" 2>/dev/null || echo ALL)"
+    FAST_PY="$(git diff --name-only "${BASE}..HEAD" -- 'tests/*.py' 'python/**/*.py' 2>/dev/null || true)"
+  else
+    FAST_CRATES="ALL"
+  fi
+  echo "== PR fast lane (CONTRIB-FAST-LANE): crates=[${FAST_CRATES}], python=[$(printf '%s\n' "$FAST_PY" | sed '/^$/d' | wc -l | tr -d ' ') files] =="
+fi
+
 # 1) python syntax (only files that still exist: staged deletions have no body)
 if staged '\.py$' && [ -n "$PY" ]; then
   files=$(git diff --cached --name-only --diff-filter=ACM | grep '\.py$' || true)
@@ -46,17 +64,31 @@ fi
 
 # 2) python tests
 if [ -n "$PY" ] && { [ -f pyproject.toml ] || [ -f pytest.ini ] || [ -d tests ]; }; then
-  echo "  [run]  pytest"
-  out=$($PY -m pytest -q 2>&1); rc=$?
-  if [ $rc -eq 0 ]; then echo "  [ok]   pytest ($(echo "$out" | tail -1))";
-  else echo "  [FAIL] pytest"; echo "$out" | tail -6; fail=1; fi
+  if [ "${ISOLITH_PR_FAST_LANE:-0}" = "1" ] && [ -z "$FAST_PY" ]; then
+    echo "  [skip] PR fast lane: no python file touched by this PR; pytest deferred to merge/nightly"
+  else
+    echo "  [run]  pytest"
+    out=$($PY -m pytest -q 2>&1); rc=$?
+    if [ $rc -eq 0 ]; then echo "  [ok]   pytest ($(echo "$out" | tail -1))";
+    else echo "  [FAIL] pytest"; echo "$out" | tail -6; fail=1; fi
+  fi
 fi
 
 # 3) cargo test
 if [ -f Cargo.toml ] && command -v cargo >/dev/null 2>&1; then
-  echo "  [run]  cargo test"; out=$(cargo test -q 2>&1); rc=$?
-  if [ $rc -eq 0 ]; then echo "  [ok]   cargo test";
-  else echo "  [FAIL] cargo test"; echo "$out" | tail -6; fail=1; fi
+  if [ "${ISOLITH_PR_FAST_LANE:-0}" = "1" ] && [ -z "$FAST_CRATES" ]; then
+    echo "  [skip] PR fast lane: no crate touched by this PR; cargo test deferred to merge/nightly"
+  else
+    echo "  [run]  cargo test"
+    out=""
+    if [ "${ISOLITH_PR_FAST_LANE:-0}" = "1" ] && [ "$FAST_CRATES" != "ALL" ]; then
+      out=$(cargo test -q $FAST_CRATES 2>&1); rc=$?
+    else
+      out=$(cargo test -q 2>&1); rc=$?
+    fi
+    if [ $rc -eq 0 ]; then echo "  [ok]   cargo test";
+    else echo "  [FAIL] cargo test"; echo "$out" | tail -6; fail=1; fi
+  fi
 fi
 
 # 4) go test
