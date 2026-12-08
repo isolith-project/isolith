@@ -1,7 +1,7 @@
 ---
 title: Isolith Contributing Guide
-version: 1.3.0
-date: 2026-10-27
+version: 1.4.0
+date: 2026-12-07
 status: Ratified
 owner: Isolith program (Open Engineering Platform), P0-M1 (program governance and foundations)
 applies_to: every repository under the isolith org; every contribution type (Rust crates, Python tooling, standards material, docs, decision records)
@@ -77,26 +77,53 @@ edits later.
 
 ## How to open a pull request
 
-1. Isolate your change in a fresh git worktree off the latest main. Never
+The exact path from a fresh clone to a green pull request, end to end:
+
+1. Clone the public repository and check out the latest main:
+
+       git clone https://github.com/isolith-project/isolith.git
+       cd isolith
+
+2. Isolate your change in a fresh git worktree off the latest main. Never
    build directly on main and never reuse another contributor's branch.
 
-       git fetch gitea
-       git worktree add .worktrees/<your-task> -b task/<your-task> gitea/main
+       git fetch origin
+       git worktree add .worktrees/<your-task> -b task/<your-task> origin/main
        cd .worktrees/<your-task>
 
-2. Name the branch `task/<slug-lowercase-hyphens>` with a short unique suffix,
+3. Name the branch `task/<slug-lowercase-hyphens>` with a short unique suffix,
    for example `task/cgr-header-1015a`. One worktree, one branch, one task.
-3. Write your change with discipline (see below), run the checks, and commit
-   with `git commit -s` so the DCO line is present.
-4. Push the branch and open a pull request against `main`:
+4. Write your change with discipline (see below), run the checks, and commit
+   with `git commit -s` so the DCO line is present:
 
-       git push -u gitea task/<your-task>
+       git commit -s        # appends: Signed-off-by: Your Name <you@example.com>
 
-5. If the local `gitea` remote has a post-commit hook it pushes automatically;
-   verify the remote branch exists afterward.
+5. Push the branch to the public repository and open a pull request against
+   `main`:
+
+       git push -u origin task/<your-task>
+
 6. In the PR body, say what you changed, how you verified it, and what test or
-   acceptance check proves it. Before-and-after proof is welcome. Address owner
-   review comments on the same branch.
+   acceptance check proves it. Address owner review comments on the same branch
+   (`git commit -s`, then `git push` again); never force-push any branch that
+   is not your own task branch.
+
+The internal mirror (Gitea) follows the same path with `gitea` in place of
+`origin`; the public GitHub repository is where contributors open pull
+requests.
+
+### What CI runs on your pull request (CONTRIB-FAST-LANE)
+
+Pull requests run the contributor fast lane: whole-tree `cargo fmt --check`,
+then `cargo clippy` and the unit and integration tests scoped to the crates
+your pull request actually touches (`scripts/ci/touched-crates.sh` resolves
+them). A docs-only pull request that changes no crate passes the lane without
+compiling the workspace, so the first result lands in minutes rather than the
+half hour a full matrix once took. The FULL workspace matrix still runs on
+merge (push to main) and on the nightly schedule; main is never gated more
+loosely than before. The precommit quality gate runs the same way: on pull
+requests it scopes pytest and cargo test to what the PR touches, and on merge
+and nightly it runs the identical full gate you hit locally.
 
 Do not merge your own pull request unless the task says so. Merges into main
 require the branch protection checks to pass: the sign-off status check and
@@ -230,6 +257,12 @@ whose license does not allow contribution here.
 
 ## Change log
 
+- 1.4.0 (2026-12-07): added the exact clone-to-green path (CONTRIB-FAST-LANE).
+  PRs now run the contributor fast lane (fmt, clippy and targeted tests for the
+  touched crates via scripts/ci/touched-crates.sh) so a first result lands in
+  minutes; the full workspace matrix and full quality gate still run on merge
+  and nightly. Documented the public GitHub origin path for clone, worktree,
+  DCO sign-off and push; the internal Gitea mirror is unchanged.
 - 1.3.0 (2026-10-27): added the contributor build path (CONTRIBUTOR-BUILD-PATH).
   The whole gate is now one command (`cargo xtask ci`, defined in
   `docs/contributing/build.md`), and the gate now also lints/formats the
