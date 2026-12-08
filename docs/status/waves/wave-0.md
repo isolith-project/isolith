@@ -175,4 +175,14 @@ download + hash-verify), download pages name only the six backed triples, the
 platform-claims checker and the site-build air-gap both PASS on the merged
 tree, a clean-clone full test suite is green with no env vars, and a solo
 first run opens a window on a clean Windows box and a clean x86_64 Linux VM.
-`main` == `github/main` == `gitea/main` at `309e83b`.
+
+## Landing
+
+This record landed to main as two docs-only PRs (no code, no gate rerun
+needed):
+- PR #96 (squash `ac9feaa`): the wave-0 close record itself.
+- PR #97 (squash `15edf7e`): corrected the release-asset breakdown wording in
+  the record after a review pass caught it.
+
+Final head `main` == `github/main` == `gitea/main` at `15edf7e`, read back
+after both merges with the gitea mirror re-synced.
