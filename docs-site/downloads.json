@@ -54,7 +54,7 @@
       "artifact": "isolith-2027.1.1-arm64-macos-preview.tar.gz",
       "kind": "desktop-editor-preview",
       "version": "2027.1.1",
-      "sha256": "af5f67677c37d7b043ecb2b06c85abe2bd333c2624285c7eb8985783e7eccb71",
+      "sha256": "684ad6cdddd051338c30649c3ca5e6b0341b739c95c17dbbeef28f09dd47564c",
       "note": "DIST-MACOS preview (owner decision 2026-12-07, Option B + preview label): arm64 Isolith.app bundle (editor + oep-workbench, bundled bracket/assembly/drawing samples, ad-hoc code-signed, Gatekeeper override documented) built on GitHub-hosted Apple silicon. NOT yet verified on a real Mac desktop - confirm first run at issue #75 before trusting it. Verify the sha256 before running (INSTALL-MACOS.txt inside the archive).",
       "signature_id": "e84406ed95b05cbe7003296a7296cd782bb4c45087323fc165f7230017a6a811",
       "preview": true
