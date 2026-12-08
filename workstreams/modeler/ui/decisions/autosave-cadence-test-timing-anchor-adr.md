@@ -113,3 +113,26 @@ not-yet-window and a 20 s cap) and is unchanged. The updated printout still
 quotes the harness-side elapsed for continuity (`short_fired_after_ms`) plus
 the new app-observed evidence (`short_observed_cadence_ms`) that is now the
 accepted measurement.
+
+## 6. Fast-lane fixes required by this PR (pre-existing, unrelated to the timing flake)
+
+Landing a fix in the timed crate made this the first PR that touches
+`crates/oep-app` *only* (every prior oep-app PR also touched `scripts/`, which
+forces the contrib fast lane's `TOUCHED=ALL` fallback and hides two latent
+scoping gaps). Both are real and were blocking the required linux checks, so
+they are repaired in the same PR:
+
+- **`unit` leg (`--lib`) on a binary-only crate.** `oep-app` has no `[lib]`
+  target (`[[bin]]` only), so a scoped `cargo test -p oep-app --lib` failed
+  with "no library targets found in package oep-app" before running anything.
+  The leg now passes `--lib` only to touched crates that declare a `[lib]`;
+  binary-only members have no lib unit tests (their acceptance tests live
+  under `crates/oep-app/tests/` and run in the `integration` leg).
+- **`integration` leg missing the `oep-pdm` runtime binary.** The editor
+  suite's autosave/vault tests spawn a real `oep-pdm` (tests/autosave.rs
+  panics otherwise). The `ALL` path builds it via `--workspace`; the scoped
+  path built only the touched crate, so `cargo test -p oep-app --tests`
+  failed 5 tests at "oep-pdm binary not found". The scoped leg now opts
+  `oep-pdm` in explicitly when `oep-app` is touched (same resolution the
+  macOS preview lane already used, measured 2026-12-07).
+

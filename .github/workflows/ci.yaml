@@ -127,7 +127,23 @@ jobs:
           if [ "$TOUCHED" = "ALL" ]; then
             cargo test --workspace --lib 2>&1 | tail -25
           else
-            cargo test $TOUCHED --lib 2>&1 | tail -25
+            # The lib-test leg only applies to members that declare a [lib]
+            # target. oep-app is a binary-only member (no src/lib.rs), so a
+            # scoped `cargo test -p oep-app --lib` dies with "no library
+            # targets found in package oep-app" before running anything.
+            # Pass --lib only for lib-bearing touched crates; binary-only
+            # members carry no lib target to test (their tests live under
+            # tests/ and run in the integration leg).
+            LIBS=""
+            for pkg in $TOUCHED; do
+              name="${pkg#-p }"
+              if [ -f "crates/$name/src/lib.rs" ]; then LIBS="$LIBS -p $name"; fi
+            done
+            if [ -n "$LIBS" ]; then
+              cargo test $LIBS --lib 2>&1 | tail -25
+            else
+              echo "touched crate(s) are binary-only (no [lib] target); nothing for the unit lib leg, see integration"
+            fi
           fi
 
   integration:
@@ -197,6 +213,16 @@ jobs:
           if [ "$TOUCHED" = "ALL" ]; then
             cargo test --workspace --tests 2>&1 | tail -25
           else
+            # The editor crate's autosave / vault suites spawn a REAL oep-pdm
+            # binary at runtime (tests/autosave.rs; tests/prefs.rs keeps a
+            # local vault). On the ALL path `--workspace` builds every member
+            # including oep-pdm, so the box always has it; on the scoped path
+            # only the touched crates are built, so a PR that touches oep-app
+            # must opt oep-pdm in explicitly (same resolution as the macOS
+            # preview lane, measured 2026-12-07). Build it silently when absent.
+            if [[ " $TOUCHED " == *"-p oep-app"* ]] && [ ! -x target/debug/oep-pdm ]; then
+              cargo build -p oep-pdm 2>&1 | tail -5
+            fi
             cargo test $TOUCHED --tests 2>&1 | tail -25
           fi
 
