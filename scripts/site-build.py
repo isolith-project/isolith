@@ -53,6 +53,7 @@ PUBLIC_PAGES = [
     "editor.html",
     "parity-scoreboard.html",
     "keymap-guide.html",
+    "translations-guide.html",
     "what-it-does-not-do.html",
     "download.html",
     "downloads.html",

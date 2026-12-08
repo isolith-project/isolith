@@ -280,7 +280,13 @@ fn write_state(ctx: &egui::Context, state: &DocState) {
 /// Draw the recent-files overlay: one row per persisted `.oepdoc`.
 fn recent_overlay(ui: &mut egui::Ui, state: &mut DocState, clicked_row: &mut Option<usize>) {
     if state.recent.is_empty() {
-        ui.label(egui::RichText::new("No recent files yet - Ctrl+S to save").weak());
+        ui.label(
+            egui::RichText::new(crate::app::panels::i18n::t(
+                ui.ctx(),
+                "No recent files yet - Ctrl+S to save",
+            ))
+            .weak(),
+        );
         return;
     }
     let mut clicked = None;
@@ -424,7 +430,13 @@ fn empty_state_overlay(ctx: &egui::Context) {
             egui::Frame::popup(ui.style()).show(ui, |ui| {
                 ui.set_width(520.0);
                 ui.with_layout(egui::Layout::top_down(egui::Align::Center), |ui| {
-                    ui.label(theme::heading(theme::mode_of(ui), "No document open").size(15.0));
+                    ui.label(
+                        theme::heading(
+                            theme::mode_of(ui),
+                            crate::app::panels::i18n::t(ui.ctx(), "No document open"),
+                        )
+                        .size(15.0),
+                    );
                     ui.add_space(6.0);
                     ui.label(
                         egui::RichText::new(
@@ -439,19 +451,29 @@ fn empty_state_overlay(ctx: &egui::Context) {
                         .add_sized(
                             [280.0, 28.0],
                             egui::Button::new(
-                                egui::RichText::new("Open the sample part").size(13.0),
+                                egui::RichText::new(crate::app::panels::i18n::t(
+                                    ui.ctx(),
+                                    "Open the sample part",
+                                ))
+                                .size(13.0),
                             ),
                         )
-                        .on_hover_text("Loads the bundled sample part: no vault, no network.")
+                        .on_hover_text(crate::app::panels::i18n::t(
+                            ui.ctx(),
+                            "Loads the bundled sample part: no vault, no network.",
+                        ))
                         .clicked()
                     {
                         super::onboarding::open_sample_part(ctx);
                     }
                     ui.add_space(6.0);
                     ui.label(
-                        egui::RichText::new("Ctrl+O opens a STEP or .oepdoc from disk")
-                            .weak()
-                            .small(),
+                        egui::RichText::new(crate::app::panels::i18n::t(
+                            ui.ctx(),
+                            "Ctrl+O opens a STEP or .oepdoc from disk",
+                        ))
+                        .weak()
+                        .small(),
                     );
                 });
             });

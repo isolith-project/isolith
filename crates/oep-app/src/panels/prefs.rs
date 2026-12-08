@@ -129,7 +129,7 @@ fn write_state(ctx: &egui::Context, state: &PrefsState) {
         })
         .unwrap_or("none");
     let text = format!(
-        "open={}\ntheme={}\napplied_theme={}\nunit={}\nautosave_interval_ms={}\nupdate_check={}\nupdate_configured={}\npending_offer={}\nnote={}",
+        "open={}\ntheme={}\napplied_theme={}\nunit={}\nautosave_interval_ms={}\nupdate_check={}\nupdate_configured={}\nlang={}\npending_offer={}\nnote={}",
         u8::from(state.open),
         theme,
         applied,
@@ -137,6 +137,7 @@ fn write_state(ctx: &egui::Context, state: &PrefsState) {
         state.prefs.autosave_interval_ms,
         if state.update_enabled { "on" } else { "off" },
         u8::from(state.update_configured),
+        crate::app::panels::i18n::active_lang(ctx).code(),
         offer,
         state.note.as_deref().unwrap_or_default(),
     );
@@ -411,7 +412,7 @@ pub fn overlay(ctx: &egui::Context) {
                 ui.set_max_height(ui.ctx().viewport_rect().height() * 0.78);
                 ui.with_layout(egui::Layout::top_down(egui::Align::Min), |ui| {
                     ui.label(
-                        crate::theme::heading(crate::theme::mode_of(ui), "Preferences")
+                        crate::theme::heading(crate::theme::mode_of(ui), crate::app::panels::i18n::t(ui.ctx(), "Preferences"))
                             .size(15.0),
                     );
                     ui.label(
@@ -426,7 +427,7 @@ pub fn overlay(ctx: &egui::Context) {
 
                     // --- Theme -------------------------------------------------
                     ui.label(
-                        crate::theme::heading(crate::theme::mode_of(ui), "Theme").size(12.0),
+                        crate::theme::heading(crate::theme::mode_of(ui), crate::app::panels::i18n::t(ui.ctx(), "Theme")).size(12.0),
                     );
                     ui.horizontal(|ui| {
                         for (label, mode) in THEME_CHOICES {
@@ -446,7 +447,7 @@ pub fn overlay(ctx: &egui::Context) {
                     });
                     if st.prefs.theme == oep_ui_theme::Mode::Light {
                         ui.label(
-                            egui::RichText::new("Light is the default (fresh profiles start light)")
+                            egui::RichText::new(crate::app::panels::i18n::t(ui.ctx(), "Light is the default (fresh profiles start light)"))
                                 .weak()
                                 .size(10.0),
                         );
@@ -455,7 +456,7 @@ pub fn overlay(ctx: &egui::Context) {
 
                     // --- Units -------------------------------------------------
                     ui.label(
-                        crate::theme::heading(crate::theme::mode_of(ui), "Units").size(12.0),
+                        crate::theme::heading(crate::theme::mode_of(ui), crate::app::panels::i18n::t(ui.ctx(), "Units")).size(12.0),
                     );
                     ui.horizontal_wrapped(|ui| {
                         for symbol in UNIT_CHOICES {
@@ -478,14 +479,58 @@ pub fn overlay(ctx: &egui::Context) {
                     );
                     ui.add_space(6.0);
 
+                    // --- Language (I18N-PILOT) --------------------------------
+                    ui.label(
+                        crate::theme::heading(crate::theme::mode_of(ui), crate::app::panels::i18n::t(ui.ctx(), "Language")).size(12.0),
+                    );
+                    ui.horizontal(|ui| {
+                        for lang in crate::app::panels::i18n::Lang::ALL {
+                            let selected = crate::app::panels::i18n::active_lang(ui.ctx()) == *lang;
+                            if ui
+                                .selectable_label(selected, lang.native_name())
+                                .on_hover_text(match lang {
+                                    crate::app::panels::i18n::Lang::En => {
+                                        crate::app::panels::i18n::t(
+                                            ui.ctx(),
+                                            "English is the reference and the default",
+                                        )
+                                    }
+                                    crate::app::panels::i18n::Lang::De => {
+                                        crate::app::panels::i18n::t(
+                                            ui.ctx(),
+                                            "Deutsch swaps the shell strings (engine messages stay English)",
+                                        )
+                                    }
+                                })
+                                .clicked()
+                            {
+                                crate::app::panels::i18n::set_lang(ui.ctx(), *lang);
+                                st.note = Some(format!(
+                                    "language: {} (applied now, persists on restart)",
+                                    lang.native_name()
+                                ));
+                                write_state(ctx, &st);
+                            }
+                        }
+                    });
+                    ui.label(
+                        egui::RichText::new(crate::app::panels::i18n::t(
+                            ui.ctx(),
+                            "Changes the shell strings now and persists to lang.conf. Engine messages stay English (stated in the catalogue).",
+                        ))
+                        .weak()
+                        .size(10.0),
+                    );
+                    ui.add_space(6.0);
+
                     // --- Autosave ----------------------------------------------
                     ui.label(
-                        crate::theme::heading(crate::theme::mode_of(ui), "Autosave interval")
+                        crate::theme::heading(crate::theme::mode_of(ui), crate::app::panels::i18n::t(ui.ctx(), "Autosave interval"))
                             .size(12.0),
                     );
                     ui.horizontal(|ui| {
                         let save_every = ui.label(
-                            egui::RichText::new("Save every").size(11.0),
+                            egui::RichText::new(crate::app::panels::i18n::t(ui.ctx(), "Save every")).size(11.0),
                         );
                         let desired_seconds = st.prefs.autosave_interval_ms / 1000;
                         let mut secs = desired_seconds;
@@ -530,7 +575,7 @@ pub fn overlay(ctx: &egui::Context) {
 
                     // --- Update check (decision #20) ---------------------------
                     ui.label(
-                        crate::theme::heading(crate::theme::mode_of(ui), "Update check")
+                        crate::theme::heading(crate::theme::mode_of(ui), crate::app::panels::i18n::t(ui.ctx(), "Update check"))
                             .size(12.0),
                     );
                     let toggled = {
@@ -576,14 +621,14 @@ pub fn overlay(ctx: &egui::Context) {
                             ui.horizontal(|ui| {
                                 if ui
                                     .button("Turn off update checking")
-                                    .on_hover_text("Persists enabled:false and remembers the answer")
+                                    .on_hover_text(crate::app::panels::i18n::t(ui.ctx(), "Persists enabled:false and remembers the answer"))
                                     .clicked()
                                 {
                                     accept_offer(ctx, &mut st, condition);
                                 }
                                 if ui
                                     .button("Keep it on")
-                                    .on_hover_text("Remembers the answer; never asks again")
+                                    .on_hover_text(crate::app::panels::i18n::t(ui.ctx(), "Remembers the answer; never asks again"))
                                     .clicked()
                                 {
                                     decline_offer(ctx, &mut st, condition);
@@ -599,7 +644,7 @@ pub fn overlay(ctx: &egui::Context) {
                         ui.label(egui::RichText::new(note).weak().size(11.0));
                     }
                     ui.add_space(4.0);
-                    if ui.button("Close Preferences").clicked() {
+                    if ui.button(crate::app::panels::i18n::t(ui.ctx(), "Close Preferences")).clicked() {
                         st.open = false;
                         st.note = Some("preferences closed".to_string());
                         write_state(ctx, &st);

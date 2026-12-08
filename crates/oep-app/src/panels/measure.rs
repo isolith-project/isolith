@@ -534,8 +534,10 @@ pub fn draw(ctx: &egui::Context, viewport: egui::Rect) {
             }
 
             // Clear resets the picks.
-            let clear_btn = egui::Button::new(egui::RichText::new("Clear").size(10.0))
-                .min_size(egui::vec2(rects.clear.width(), rects.clear.height()));
+            let clear_btn = egui::Button::new(
+                egui::RichText::new(crate::app::panels::i18n::t(ui.ctx(), "Clear")).size(10.0),
+            )
+            .min_size(egui::vec2(rects.clear.width(), rects.clear.height()));
             if ui.put(rects.clear, clear_btn).clicked() {
                 state.first = None;
                 state.second = None;

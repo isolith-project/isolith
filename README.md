@@ -178,6 +178,7 @@ repository:
 | What it does not do | [`docs-site/what-it-does-not-do.html`](docs-site/what-it-does-not-do.html) |
 | CATIA / SolidWorks parity scoreboard (generated from the scope register) | [`docs-site/parity-scoreboard.html`](docs-site/parity-scoreboard.html) |
 | SolidWorks keymap guide (generated from the keymap parity mapping) | [`docs-site/keymap-guide.html`](docs-site/keymap-guide.html) |
+| Add a language (shell translation contributor guide, I18N-PILOT) | [`docs-site/translations-guide.html`](docs-site/translations-guide.html) |
 | License boundary | [`docs-site/license.html`](docs-site/license.html) |
 | Security posture | [`docs-site/security.html`](docs-site/security.html) |
 | Releases and changelog | [`docs-site/releases.html`](docs-site/releases.html) |

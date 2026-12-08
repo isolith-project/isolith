@@ -271,7 +271,7 @@ pub fn update(ui: &egui::Ui, rect: egui::Rect, _scale: f32, _app: &mut App) {
             frame.show(ui, |ui| {
                 ui.set_width(GW - 16.0);
                 ui.label(
-                    egui::RichText::new("Orientation")
+                    egui::RichText::new(crate::app::panels::i18n::t(ui.ctx(), "Orientation"))
                         .size(11.0)
                         .color(p.text_primary),
                 );

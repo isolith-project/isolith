@@ -36,11 +36,20 @@ impl Default for Status {
 /// Draw the status bar content inside its already-positioned region.
 pub fn show(ui: &mut egui::Ui, status: &Status) {
     ui.horizontal(|ui| {
-        ui.label(theme::heading(theme::mode_of(ui), "Status Bar").size(13.0));
+        ui.label(
+            theme::heading(
+                theme::mode_of(ui),
+                crate::app::panels::i18n::t(ui.ctx(), "Status Bar"),
+            )
+            .size(13.0),
+        );
         ui.separator();
         ui.label(egui::RichText::new(&status.document_name));
         ui.separator();
-        ui.label(format!("{} selected", status.selection_count));
+        ui.label(
+            crate::app::panels::i18n::t(ui.ctx(), "{} selected")
+                .replace("{}", &status.selection_count.to_string()),
+        );
         ui.separator();
         ui.label(egui::RichText::new(&status.mode));
     });

@@ -356,8 +356,13 @@ pub fn strip(ui: &mut egui::Ui) {
         }
         if !state.customizing
             && ui
-                .button(egui::RichText::new("Reset").size(11.0))
-                .on_hover_text("Restore the shipped default arrangement")
+                .button(
+                    egui::RichText::new(crate::app::panels::i18n::t(ui.ctx(), "Reset")).size(11.0),
+                )
+                .on_hover_text(crate::app::panels::i18n::t(
+                    ui.ctx(),
+                    "Restore the shipped default arrangement",
+                ))
                 .clicked()
         {
             reset(&ctx, &mut state);
@@ -392,8 +397,11 @@ pub fn overlay(ctx: &egui::Context) {
                 ui.set_max_height(ui.ctx().viewport_rect().height() * 0.6);
                 ui.with_layout(egui::Layout::top_down(egui::Align::Min), |ui| {
                     ui.label(
-                        crate::theme::heading(crate::theme::mode_of(ui), "Customise toolbar")
-                            .size(13.0),
+                        crate::theme::heading(
+                            crate::theme::mode_of(ui),
+                            crate::app::panels::i18n::t(ui.ctx(), "Customise toolbar"),
+                        )
+                        .size(13.0),
                     );
                     ui.label(
                         egui::RichText::new(
@@ -450,7 +458,10 @@ pub fn overlay(ctx: &egui::Context) {
 
                     // Add: every registered command not already on the toolbar.
                     ui.horizontal_wrapped(|ui| {
-                        ui.label(egui::RichText::new("Add:").size(11.0));
+                        ui.label(
+                            egui::RichText::new(crate::app::panels::i18n::t(ui.ctx(), "Add:"))
+                                .size(11.0),
+                        );
                         for spec in oep_shell::commands::commands() {
                             if st.commands.iter().any(|c| c == spec.name) {
                                 continue;
@@ -468,7 +479,13 @@ pub fn overlay(ctx: &egui::Context) {
 
                     // Reset to shipped default.
                     if ui
-                        .button(egui::RichText::new("Reset to shipped default").size(11.0))
+                        .button(
+                            egui::RichText::new(crate::app::panels::i18n::t(
+                                ui.ctx(),
+                                "Reset to shipped default",
+                            ))
+                            .size(11.0),
+                        )
                         .clicked()
                     {
                         reset(ctx, &mut st);

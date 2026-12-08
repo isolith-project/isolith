@@ -142,7 +142,13 @@ impl App {
             region.palette_host,
             |ui, app| {
                 ui.horizontal(|ui| {
-                    ui.label(theme::heading(theme::mode_of(ui), "Command Palette Host").size(13.0));
+                    ui.label(
+                        theme::heading(
+                            theme::mode_of(ui),
+                            crate::app::panels::i18n::t(ui.ctx(), "Command Palette Host"),
+                        )
+                        .size(13.0),
+                    );
                     // UI-H2: the palette-host control that opens the
                     // keyboard-map overlay (a plain labelled button, so its
                     // text is its accessible name).
@@ -250,8 +256,11 @@ impl App {
                 // preference changes -- no restart needed.
                 ui.separator();
                 ui.label(
-                    egui::RichText::new(format!("units: {}", panels::prefs::active_unit(ui.ctx())))
-                        .weak(),
+                    egui::RichText::new(
+                        crate::app::panels::i18n::t(ui.ctx(), "units: {}")
+                            .replace("{}", &panels::prefs::active_unit(ui.ctx())),
+                    )
+                    .weak(),
                 );
             },
         );

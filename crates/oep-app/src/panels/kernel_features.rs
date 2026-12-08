@@ -666,7 +666,13 @@ fn write_oracle(ctx: &egui::Context, panel: &KernelPanel) {
 /// publish the oracle.
 pub fn show(ui: &mut egui::Ui, _app: &mut App) {
     let mode = theme::mode_of(ui);
-    ui.label(theme::heading(mode, "Kernel features").size(13.0));
+    ui.label(
+        theme::heading(
+            mode,
+            crate::app::panels::i18n::t(ui.ctx(), "Kernel features"),
+        )
+        .size(13.0),
+    );
     ui.separator();
     ui.add_space(6.0);
 
@@ -723,7 +729,9 @@ pub fn show(ui: &mut egui::Ui, _app: &mut App) {
             }
             let run_clicked = ui.put(
                 rects.run,
-                egui::Button::new(egui::RichText::new("Run").size(11.0)),
+                egui::Button::new(
+                    egui::RichText::new(crate::app::panels::i18n::t(ui.ctx(), "Run")).size(11.0),
+                ),
             );
             if run_clicked.clicked() || submitted {
                 run_dialog(&mut panel, dialog);
@@ -732,7 +740,9 @@ pub fn show(ui: &mut egui::Ui, _app: &mut App) {
             // Shell: no parameter field, just its (always honest) Run button.
             let run_clicked = ui.put(
                 rects.run,
-                egui::Button::new(egui::RichText::new("Run").size(11.0)),
+                egui::Button::new(
+                    egui::RichText::new(crate::app::panels::i18n::t(ui.ctx(), "Run")).size(11.0),
+                ),
             );
             if run_clicked.clicked() {
                 run_dialog(&mut panel, dialog);

@@ -216,11 +216,17 @@ fn open_overlay(ctx: &egui::Context, mut state: PaletteState) -> PaletteState {
             egui::Frame::popup(ui.style()).show(ui, |ui| {
                 ui.set_width(OVERLAY_WIDTH);
                 ui.with_layout(egui::Layout::top_down(egui::Align::Min), |ui| {
-                    ui.label(theme::heading(theme::mode_of(ui), "Command Palette"));
+                    ui.label(theme::heading(
+                        theme::mode_of(ui),
+                        crate::app::panels::i18n::t(ui.ctx(), "Command Palette"),
+                    ));
                     ui.add_space(4.0);
                     let edit = egui::TextEdit::singleline(&mut state.query)
                         .id(egui::Id::unique(QUERY_ID))
-                        .hint_text("Type to filter commands")
+                        .hint_text(crate::app::panels::i18n::t(
+                            ui.ctx(),
+                            "Type to filter commands",
+                        ))
                         .desired_width(f32::INFINITY)
                         .margin(egui::vec2(8.0, 6.0));
                     // UI-H1 a11y contract: a screen reader must be able to name

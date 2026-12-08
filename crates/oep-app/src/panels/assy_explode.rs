@@ -565,7 +565,7 @@ pub fn show(ui: &mut egui::Ui, app: &mut App, model: &mut super::AssemModel) {
     let _ = app;
     let mode = theme::mode_of(ui);
     ui.separator();
-    ui.label(theme::heading(mode, "Explode").size(13.0));
+    ui.label(theme::heading(mode, crate::app::panels::i18n::t(ui.ctx(), "Explode")).size(13.0));
 
     let mut st = read_state(ui.ctx());
     if !st.seeded {

@@ -250,7 +250,7 @@ pub fn show(ui: &mut egui::Ui, app: &mut App, model: &mut super::AssemModel) {
     let _ = app;
     let mode = theme::mode_of(ui);
     ui.separator();
-    ui.label(theme::heading(mode, "Diagnostics").size(13.0));
+    ui.label(theme::heading(mode, crate::app::panels::i18n::t(ui.ctx(), "Diagnostics")).size(13.0));
 
     let mut st = read_state(ui.ctx());
 
@@ -267,7 +267,7 @@ pub fn show(ui: &mut egui::Ui, app: &mut App, model: &mut super::AssemModel) {
 
     // --- the dof readout line ---
     ui.horizontal_wrapped(|ui| {
-        ui.label("degrees of freedom:");
+        ui.label(crate::app::panels::i18n::t(ui.ctx(), "degrees of freedom:"));
         let dof_text = if dof < 0 {
             "unresolved".to_string()
         } else {

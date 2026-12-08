@@ -395,7 +395,13 @@ fn drive_bracket_drawing(
 /// Render the drafting panel content inside its already-positioned region (the
 /// properties column's lower portion).
 pub fn show(ui: &mut egui::Ui, app: &mut App) {
-    ui.label(theme::heading(theme::mode_of(ui), "Drafting").size(13.0));
+    ui.label(
+        theme::heading(
+            theme::mode_of(ui),
+            crate::app::panels::i18n::t(ui.ctx(), "Drafting"),
+        )
+        .size(13.0),
+    );
     ui.separator();
     ui.add_space(6.0);
 
@@ -412,7 +418,10 @@ pub fn show(ui: &mut egui::Ui, app: &mut App) {
         .auto_shrink([false, false])
         .show(ui, |ui| {
             // ---- Sheet tree -------------------------------------------------
-            ui.label(theme::heading(mode, "Sheet tree").size(12.0));
+            ui.label(
+                theme::heading(mode, crate::app::panels::i18n::t(ui.ctx(), "Sheet tree"))
+                    .size(12.0),
+            );
             let sheets: Vec<oep_geo::Sheet> = model
                 .document
                 .as_ref()
@@ -433,7 +442,11 @@ pub fn show(ui: &mut egui::Ui, app: &mut App) {
                     .show(ui, |ui| {
                         ui.set_width(240.0);
                         ui.label(
-                            theme::heading(theme::mode_of(ui), "No drawing sheet yet").size(12.0),
+                            theme::heading(
+                                theme::mode_of(ui),
+                                crate::app::panels::i18n::t(ui.ctx(), "No drawing sheet yet"),
+                            )
+                            .size(12.0),
                         );
                         ui.label(
                             egui::RichText::new(
@@ -445,9 +458,12 @@ pub fn show(ui: &mut egui::Ui, app: &mut App) {
                         );
                         ui.add_space(4.0);
                         ui.label(
-                            egui::RichText::new("Action: Add sheet below")
-                                .weak()
-                                .small(),
+                            egui::RichText::new(crate::app::panels::i18n::t(
+                                ui.ctx(),
+                                "Action: Add sheet below",
+                            ))
+                            .weak()
+                            .small(),
                         );
                     });
             }
@@ -468,7 +484,10 @@ pub fn show(ui: &mut egui::Ui, app: &mut App) {
 
             // ---- Toolbar -----------------------------------------------------
             ui.add_space(6.0);
-            if ui.button("Add sheet").clicked() {
+            if ui
+                .button(crate::app::panels::i18n::t(ui.ctx(), "Add sheet"))
+                .clicked()
+            {
                 if let Some(document) = model.document.as_mut() {
                     // One journaled command: append a fresh sheet (default A4,
                     // third-angle, no views) to the drawing and select it. The
@@ -501,7 +520,13 @@ pub fn show(ui: &mut egui::Ui, app: &mut App) {
             if let Some(selected) = model.selection.clone() {
                 if let Some(sheet) = model.selected_sheet().cloned() {
                     ui.add_space(8.0);
-                    ui.label(theme::heading(mode, "Sheet properties").size(12.0));
+                    ui.label(
+                        theme::heading(
+                            mode,
+                            crate::app::panels::i18n::t(ui.ctx(), "Sheet properties"),
+                        )
+                        .size(12.0),
+                    );
                     ui.separator();
                     ui.add_space(4.0);
 
@@ -509,7 +534,7 @@ pub fn show(ui: &mut egui::Ui, app: &mut App) {
 
                     // Size: A3 / A4.
                     ui.horizontal_wrapped(|ui| {
-                        ui.label("size:");
+                        ui.label(crate::app::panels::i18n::t(ui.ctx(), "size:"));
                         for (label, size) in [
                             ("A3", SheetSize::A3_LANDSCAPE),
                             ("A4", SheetSize::A4_LANDSCAPE),
@@ -531,7 +556,7 @@ pub fn show(ui: &mut egui::Ui, app: &mut App) {
                     });
                     // Scale: 1:1 / 1:2.
                     ui.horizontal_wrapped(|ui| {
-                        ui.label("scale:");
+                        ui.label(crate::app::panels::i18n::t(ui.ctx(), "scale:"));
                         for ratio in ["1:1", "1:2"] {
                             let is = current_scale == ratio;
                             if ui.selectable_label(is, ratio).clicked() && !is {
@@ -556,7 +581,7 @@ pub fn show(ui: &mut egui::Ui, app: &mut App) {
                     });
                     // Projection: first/third angle.
                     ui.horizontal_wrapped(|ui| {
-                        ui.label("projection:");
+                        ui.label(crate::app::panels::i18n::t(ui.ctx(), "projection:"));
                         for (label, proj) in [
                             ("first-angle", ProjectionType::FirstAngle),
                             ("third-angle", ProjectionType::ThirdAngle),
@@ -580,7 +605,13 @@ pub fn show(ui: &mut egui::Ui, app: &mut App) {
 
                     // ---- View-placement legality ----------------------------
                     ui.add_space(8.0);
-                    ui.label(theme::heading(mode, "View placement legality").size(12.0));
+                    ui.label(
+                        theme::heading(
+                            mode,
+                            crate::app::panels::i18n::t(ui.ctx(), "View placement legality"),
+                        )
+                        .size(12.0),
+                    );
                     ui.separator();
                     ui.add_space(4.0);
                     let projection = sheet.projection;
@@ -622,9 +653,12 @@ pub fn show(ui: &mut egui::Ui, app: &mut App) {
             } else {
                 ui.add_space(8.0);
                 ui.label(
-                    egui::RichText::new("Select a sheet to edit its properties")
-                        .weak()
-                        .italics(),
+                    egui::RichText::new(crate::app::panels::i18n::t(
+                        ui.ctx(),
+                        "Select a sheet to edit its properties",
+                    ))
+                    .weak()
+                    .italics(),
                 );
             }
 

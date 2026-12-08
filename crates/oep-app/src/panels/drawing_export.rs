@@ -212,7 +212,13 @@ fn fnv1a64(bytes: &[u8]) -> u64 {
 /// is the ONE call `sheet.rs` adds; it is called after the annotate tools.
 pub fn show(ui: &mut egui::Ui, _app: &mut App, model: &mut super::SheetModel) {
     ui.separator();
-    ui.label(theme::heading(theme::mode_of(ui), "Export").size(13.0));
+    ui.label(
+        theme::heading(
+            theme::mode_of(ui),
+            crate::app::panels::i18n::t(ui.ctx(), "Export"),
+        )
+        .size(13.0),
+    );
 
     let mut st = read_state(ui.ctx());
     if !st.seeded {
@@ -236,7 +242,9 @@ pub fn show(ui: &mut egui::Ui, _app: &mut App, model: &mut super::SheetModel) {
 
     // ---- Print preview ----------------------------------------------------
     ui.add_space(4.0);
-    ui.label(theme::heading(mode, "Print preview").size(12.0));
+    ui.label(
+        theme::heading(mode, crate::app::panels::i18n::t(ui.ctx(), "Print preview")).size(12.0),
+    );
     ui.separator();
     if let Some(render) = &rendered {
         paint_preview(ui, &prims, render, mode);
@@ -250,18 +258,25 @@ pub fn show(ui: &mut egui::Ui, _app: &mut App, model: &mut super::SheetModel) {
         );
     } else {
         ui.label(
-            egui::RichText::new("No sheet to render; add a drawing sheet first.")
-                .weak()
-                .italics(),
+            egui::RichText::new(crate::app::panels::i18n::t(
+                ui.ctx(),
+                "No sheet to render; add a drawing sheet first.",
+            ))
+            .weak()
+            .italics(),
         );
     }
 
     // ---- Export target + buttons ------------------------------------------
     ui.add_space(6.0);
-    ui.label(theme::heading(mode, "Export to").size(12.0));
+    ui.label(theme::heading(mode, crate::app::panels::i18n::t(ui.ctx(), "Export to")).size(12.0));
     ui.separator();
     ui.horizontal(|ui| {
-        ui.label(egui::RichText::new("path:").weak().size(11.0));
+        ui.label(
+            egui::RichText::new(crate::app::panels::i18n::t(ui.ctx(), "path:"))
+                .weak()
+                .size(11.0),
+        );
         ui.label(
             egui::RichText::new(&st.path)
                 .monospace()
@@ -270,8 +285,8 @@ pub fn show(ui: &mut egui::Ui, _app: &mut App, model: &mut super::SheetModel) {
         );
     });
     ui.horizontal(|ui| {
-        let svg_btn = ui.button("Export SVG");
-        let pdf_btn = ui.button("Export PDF");
+        let svg_btn = ui.button(crate::app::panels::i18n::t(ui.ctx(), "Export SVG"));
+        let pdf_btn = ui.button(crate::app::panels::i18n::t(ui.ctx(), "Export PDF"));
         if svg_btn.clicked() {
             run_export(ExportKind::Svg, &mut st, rendered.as_ref());
         }
