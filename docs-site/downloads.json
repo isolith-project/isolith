@@ -2,12 +2,12 @@
   "schema": "isolith.downloads-manifest.v1",
   "release": "2027.1.1",
   "train": "2027.1",
-  "generated_utc": "2026-12-07T10:30:00Z",
-  "gate": "public surface open on GitHub Releases (2026-10-27 gate); GA v2027.1.0 promoted 2026-11-20T08:02Z; PKG-PUBLISH 2026-12-07 promotes the editor-bearing installers as v2027.1.1 (same interop + PDM foundation, editor GUI now in every installer)",
+  "generated_utc": "2026-12-07T15:10:00Z",
+  "gate": "public surface open on GitHub Releases (2026-10-27 gate); GA v2027.1.0 promoted 2026-11-20T08:02Z; PKG-PUBLISH 2026-12-07 promotes the editor-bearing installers as v2027.1.1 (same interop + PDM foundation, editor GUI now in every installer); DIST-MACOS 2026-12-07 adds the Apple-silicon macOS PREVIEW build (Option B + preview label, advertently-not-verified-on-a-real-Mac - see issue #75)",
   "base_url": "https://github.com/isolith-project/isolith/releases/download/v2027.1.1",
   "signature_id": "e84406ed95b05cbe7003296a7296cd782bb4c45087323fc165f7230017a6a811",
-  "unsigned_note": "binaries are NOT code-signed in 2027.1.1; Windows SmartScreen will warn on install",
-  "macos_note": "no Apple desktop artifact ships in 2027.1.1; a source build is documented only (macos-cli.md)",
+  "unsigned_note": "binaries are NOT code-signed in 2027.1.1; Windows SmartScreen will warn on install; the macOS preview is ad-hoc signed with a documented Gatekeeper override",
+  "macos_note": "A macOS arm64 desktop artifact ships as a PREVIEW build (owner decision 2026-12-07, Option B): compiled and unit-tested on GitHub-hosted Apple silicon, ad-hoc code-signed, NOT yet verified on a real Mac desktop. First-run confirmation is tracked in issue #75 (macos preview: confirm first run). The preview qualifier is enforced mechanically by scripts/check-platform-claims.py.",
   "downloads": [
     {
       "platform": "linux-aarch64",
@@ -50,12 +50,22 @@
       "signature_id": "e84406ed95b05cbe7003296a7296cd782bb4c45087323fc165f7230017a6a811"
     },
     {
+      "platform": "macos-arm64",
+      "artifact": "isolith-2027.1.1-arm64-macos-preview.tar.gz",
+      "kind": "desktop-editor-preview",
+      "version": "2027.1.1",
+      "sha256": "af5f67677c37d7b043ecb2b06c85abe2bd333c2624285c7eb8985783e7eccb71",
+      "note": "DIST-MACOS preview (owner decision 2026-12-07, Option B + preview label): arm64 Isolith.app bundle (editor + oep-workbench, bundled bracket/assembly/drawing samples, ad-hoc code-signed, Gatekeeper override documented) built on GitHub-hosted Apple silicon. NOT yet verified on a real Mac desktop - confirm first run at issue #75 before trusting it. Verify the sha256 before running (INSTALL-MACOS.txt inside the archive).",
+      "signature_id": "e84406ed95b05cbe7003296a7296cd782bb4c45087323fc165f7230017a6a811",
+      "preview": true
+    },
+    {
       "platform": "update-feed",
       "artifact": "update.bundle.json",
       "kind": "update-feed",
       "version": "2027.1.1",
       "sha256": "424d30394f22a6c106614357ad6375f39095568911c75cf2760c56b52d71a6de",
-      "note": "UPDATE-CHANNEL (decision #20): the signed update manifest a release cut publishes to its artifact store is the SAME file listed here, so the site and the in-program check read the same signed bytes. Release v2027.1.1 carries the identical bundle.",
+      "note": "UPDATE-CHANNEL (decision #20): the signed update manifest a release cut publishes to its artifact store is the SAME file listed here, so the site and the in-program check read the same signed bytes. GA release v2027.1.1 carries the identical bundle.",
       "signature_id": "e84406ed95b05cbe7003296a7296cd782bb4c45087323fc165f7230017a6a811"
     }
   ]

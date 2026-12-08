@@ -43,8 +43,26 @@ DOWNLOADS_JSON = "downloads.json"
 
 # Platform families that must appear in NO public page while they have no asset
 # in the current release. A family with assets drops out of this set, so the
-# moment a macOS artifact ships, "macOS" is legally mentionable again.
+# moment a macOS artifact ships, "macOS" is legally mentionable again. That is
+# the checker's own documented rule (see section 7 of macos-build-decision.md):
+# the DIST-MACOS preview artifact is what removes the token, and the
+# MACOS_PREVIEW_QUALIFIER rules below keep the macOS claim a *preview* claim
+# until a real-Mac first-run is recorded in tracking issue #75.
 FORBIDDEN_PAGE_TOKENS = ["macOS"]
+
+# DIST-MACOS (owner decision 2026-12-07, Option B + preview label): every
+# macOS desktop row in downloads.json, its artifact name, and the download
+# pages must all carry the same "preview" qualifier - a preview build, built
+# on Apple-silicon CI, not yet verified on a real Mac desktop. This is
+# enforced MECHANICALLY: if a macOS row exists and loses the qualifier, the
+# site gate FAILS. Removing the qualifier requires evidence from a real Mac
+# (a confirmed first run in tracking issue #75), not a code change.
+MACOS_PREVIEW_QUALIFIER = "preview"
+MACOS_PREVIEW_EARNED_REMOVAL = (
+    "the macOS row lost its {q!r} preview qualifier (DIST-MACOS): the macOS "
+    "build is a preview until a real-Mac first run is recorded in tracking "
+    "issue #75 (https://github.com/isolith-project/isolith/issues/75); "
+    "removing the qualifier requires that evidence, not a code change.")
 
 # kinds in downloads.json that are not installable desktop artifacts
 NON_ASSET_KINDS = {"update-feed"}
@@ -96,6 +114,11 @@ def _release_assets(site_dir):
             "platform": row.get("platform", ""),
             "artifact": row.get("artifact", ""),
             "kind": row.get("kind", ""),
+            # DIST-MACOS preview qualifier (owner decision, Option B): the
+            # macOS row must carry the same qualifier the pages carry. The row
+            # marks it with `"preview": true`, the artifact name carries the
+            # literal token, and the download pages carry the word.
+            "preview": row.get("preview", False),
         })
     return release, assets
 
@@ -162,6 +185,34 @@ def check_platform_claims(site_dir=None):
             f"claimed platform {platform}/{arch} (artifact "
             f"{artifact!r}) has no asset in release v{release}: "
             f"missing artifact not in {DOWNLOADS_JSON} (DIST-PLATFORM-TRUTH)")
+
+    # DIST-MACOS preview qualifier (owner decision, Option B + preview label):
+    # the macOS preview row in downloads.json and the macOS artifact claim must
+    # keep the "preview" qualifier, and the download pages must carry the word
+    # too. A macOS row that exists WITHOUT the qualifier fails the site gate -
+    # the earned-removal path requires real-Mac first-run evidence (issue #75),
+    # not a code change. This block has no effect while no macOS row exists, so
+    # the committed tree stays honest at every point before an Apple artifact
+    # ships.
+    macos_assets = [a for a in assets if a["platform"].startswith("macos-")
+                    and a["platform"] != "update-feed"]
+    macos_claims = [c for c in claims if c.get("platform", "").startswith("macos")]
+    for a in macos_assets:
+        if MACOS_PREVIEW_QUALIFIER not in a["artifact"] or not a["preview"]:
+            problems.append(MACOS_PREVIEW_EARNED_REMOVAL.format(q=MACOS_PREVIEW_QUALIFIER))
+            break
+    for c in macos_claims:
+        art = c.get("artifact", "")
+        if art and MACOS_PREVIEW_QUALIFIER not in art:
+            problems.append(MACOS_PREVIEW_EARNED_REMOVAL.format(q=MACOS_PREVIEW_QUALIFIER))
+            break
+    if macos_assets or macos_claims:
+        for name in ("download.html", "downloads.html"):
+            p = os.path.join(site_dir, name)
+            if os.path.isfile(p) and MACOS_PREVIEW_QUALIFIER not in _read(p):
+                problems.append(
+                    f"{name} must carry the {MACOS_PREVIEW_QUALIFIER!r} qualifier "
+                    "next to its macOS row (DIST-MACOS preview label)")
 
     # Page-level gate: no public page may name a platform family that has no
     # asset in the current release. Forbidden tokens apply only while the
