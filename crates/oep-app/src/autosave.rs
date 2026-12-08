@@ -598,6 +598,17 @@ struct AutosaveState {
     last_written_fnv: Option<u64>,
     /// Wall-clock time (ms) at which the next cadence autosave is due.
     next_due_ms: u64,
+    /// Wall-clock time (ms) of the latest cadence arm: the `now_ms()` split
+    /// when the current `next_due_ms` was armed (init or after a cadence
+    /// write). The app's OWN clock, exposed so a test can measure the cadence
+    /// it actually honoured without a second, harness-coupled stopwatch.
+    armed_at_ms: u64,
+    /// The app-observed cadence, ms, of the last cadence-driven write:
+    /// `now_ms()` at that write minus `armed_at_ms`. 0 until such a write
+    /// lands. This is wall-clock-accurate AND harness-warmup-immune, because
+    /// both endpoints come from the app's `now_ms()`, not from a test-side
+    /// clock started after the harness frames that armed the timer.
+    last_cadence_ms: u64,
     /// Number of recovery writes this session (the report's generation).
     write_count: u64,
     /// A one-line event describing the last user-facing action (restored,
@@ -662,6 +673,13 @@ impl AutosaveState {
         if let Some(err) = &self.last_error {
             out.push_str(&format!("error={err}\n"));
         }
+        // App-observed cadence facts (the acceptance reads `cadence_observed_ms`):
+        // the arm split and the cadence the last cadence-driven write actually
+        // waited, in the app's own `now_ms()` clock. 0 until such a write.
+        out.push_str(&format!(
+            "armed_at_ms={}\ncadence_observed_ms={}\n",
+            self.armed_at_ms, self.last_cadence_ms
+        ));
         out
     }
 }
@@ -736,7 +754,8 @@ fn init(config_dir: &Path, st: &mut AutosaveState) {
     let preexisting_unclean = unclean_marker_path(config_dir).exists();
     st.initialized = true;
     st.unclean_at_launch = preexisting_unclean;
-    st.next_due_ms = now_ms() + interval_ms();
+    st.armed_at_ms = now_ms();
+    st.next_due_ms = st.armed_at_ms + interval_ms();
     if preexisting_unclean {
         match load_recovery(config_dir) {
             Ok(Some(env)) => {
@@ -1058,7 +1077,15 @@ pub fn show(ctx: &egui::Context, _app: &mut App) {
     // until the user chooses).
     if st.offer.is_none() && dirty(&st) && now_ms() >= st.next_due_ms {
         write_recovery_if_dirty(ctx, &cfg, &mut st);
-        st.next_due_ms = now_ms() + interval_ms();
+        // Record what the cadence actually was from the app's own clock: this
+        // frame's `now_ms()` minus the arm split stored at init/re-arm. Both
+        // endpoints are the app's `now_ms()`, so the observed cadence is
+        // immune to harness warm-up between arming and the test looking (the
+        // macOS lane's flake: a test-side stopwatch started after the harness
+        // frames subtracted minutes-free warm-up from the measured window).
+        st.last_cadence_ms = now_ms().saturating_sub(st.armed_at_ms);
+        st.armed_at_ms = now_ms();
+        st.next_due_ms = st.armed_at_ms + interval_ms();
     }
 
     // The recovery offer is shown once at launch, before any interaction.

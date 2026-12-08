@@ -332,12 +332,14 @@ fn prefs_report_by_ctx(harness: &Harness<'_, app::App>) -> String {
 
 /// Write a `prefs.conf` with the given autosave cadence, then drive a REAL
 /// dirty working document through the real autosave layer and measure the
-/// elapsed wall time until the recovery write lands. Returns (elapsed_ms,
-/// autosave report after the write). The clock starts right after the first
-/// frames (where autosave init arms `next_due = now + interval`), so the
-/// measured elapsed is the cadence window exactly (harness build and seed
-/// housekeeping do not count, and the init-time start keeps the window honest
-/// under a busy parallel workspace run).
+/// recovery write. Returns (test-side elapsed_ms, autosave report after the
+/// write). The test-side stopwatch (`start`) is captured after the harness
+/// warm-up frames but the ASSERTION does not use it: the report oracle
+/// publishes `cadence_observed_ms`, the app's OWN measured arm-to-write
+/// cadence (both endpoints come from the app's `now_ms()`), which cannot be
+/// under-measured by harness warm-up on a loaded runner — the app writes only
+/// once `now_ms() >= armed_at + interval`, so the observed cadence is always
+/// at least the interval, whatever the harness did before the stopwatch.
 fn run_cadence_and_time(dir: &Path, cadence_ms: u64) -> (u128, String) {
     std::fs::write(
         dir.join("prefs.conf"),
@@ -388,13 +390,24 @@ fn autosave_cadence_preference_changes_actual_timing() {
         field(&short_report, "dirty") == Some("1") || field(&short_report, "autosave") == Some("1"),
         "working doc stayed dirty through the write: {short_report}"
     );
-    // The cadence write lands a bounded window after the armed interval (the
-    // clock starts just after autosave init, ~the interval; frame/seed
-    // overhead under a busy parallel run may subtract a few hundred ms, never
-    // multiply the window). The acceptance quotes these measured timings.
+    // The cadence write lands at the armed interval measured in the APP's OWN
+    // clock window: the report oracle publishes `cadence_observed_ms` (the
+    // app's `now_ms()` at the write minus the arm split at init). Because the
+    // app only writes once `now_ms() >= armed_at + interval`, the observed
+    // cadence is >= the interval BY CONSTRUCTION — host warm-up between the
+    // arm and a test-side stopwatch can no longer subtract from the window,
+    // which is exactly what flaked the macOS lane: a test stopwatch started
+    // after the harness frames measured 1600 minus ~689 ms of warm-up = 911 ms
+    // on a loaded Apple-silicon runner and fell under the old 1000 floor.
+    // Loose multiple window: the floor catches a wiring regression to a ~1 s
+    // clamp (falsification holds), the ceiling absorbs frame-step overshoot
+    // under load.
+    let observed_cadence: u64 = field(&short_report, "cadence_observed_ms")
+        .and_then(|v| v.parse().ok())
+        .expect("cadence_observed_ms published in the autosave report");
     assert!(
-        (1_000..=8_000).contains(&short_ms),
-        "short-cadence write landed in [{short_ms} ms]; expected ~1.6 s"
+        (1_200..=8_000).contains(&observed_cadence),
+        "short-cadence app-observed cadence was [{observed_cadence} ms]; expected ~1.6 s: {short_report}"
     );
 
     // Long cadence (12 s): within the SHORT window (1.7 s) nothing writes...
@@ -447,6 +460,7 @@ fn autosave_cadence_preference_changes_actual_timing() {
 
     println!(
         "AUTOSAVETIMINGS short_cadence=1600 short_fired_after_ms={short_ms} \
+         short_observed_cadence_ms={observed_cadence} \
          long_cadence=12000 not_fired_after_ms={long_not_yet_ms} long_fired=1\n\
          short report:\n{short_report}\nlong report:\n{report}"
     );
