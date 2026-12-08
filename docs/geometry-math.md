@@ -24,7 +24,7 @@ The card allows "`nalgebra` or vendored". Vendored was chosen:
   own, auditable line-by-line, and integrates directly with the P6-M1-T01
   instance `transform: [f64;16]` contract.
 - Property tests are written with a deterministic seeded PRNG (xorshift64*)
-  inside the integration test — real property testing over thousands of random
+  inside the integration test; real property testing over thousands of random
   cases without a `proptest` dependency. Reproducible (fixed seeds) and std-only.
 - Tradeoff acknowledged: `nalgebra` is more extensively battle-tested; our
   kernels are small, standard formulas (Rodrigues, Hamilton product, cofactor
