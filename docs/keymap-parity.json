@@ -1,0 +1,624 @@
+{
+  "schema_version": 1,
+  "task": "KEYMAP-PARITY (t_a2b18a9c)",
+  "updated": "2026-12-07",
+  "description": "The sixty most-used SolidWorks commands and gestures mapped to Isolith commands. Every row resolves to a registered Isolith command token where Isolith has the command, and names the gap where it does not. Gaps are stated, never hidden: a row with no matching command says so and points at the capability that owns it. The map copies workflows and keymaps, never pixel layout (decision #24); every affordance carries a prior-art and trade-dress note, and anything encumbered ships behind a default-off setting (the UI-E6 orientation-cube pattern).",
+  "preset": "keymap:solidworks",
+  "isolith_registry": "crates/oep-shell/src/commands.rs (the one command registry every menu, toolbar, shortcut and CLI call resolves through)",
+  "rows": [
+    {
+      "sw_command": "Command search / shortcut bar (S key)",
+      "sw_gesture": "S key opens the shortcut bar and command search",
+      "isolith_command": "search",
+      "isolith_token": "search",
+      "status": "mapped",
+      "gap_note": "",
+      "prior_art": "Single-key command search is a long-standing CAD/Fusion/SolidWorks interaction; not trade dress in itself. The shortcut-bar pixel layout is not copied (decision #24)."
+    },
+    {
+      "sw_command": "Zoom to Fit (F)",
+      "sw_gesture": "F key frames the model to fit",
+      "isolith_command": "view:frame",
+      "isolith_token": "view",
+      "status": "mapped",
+      "gap_note": "",
+      "prior_art": "F for zoom-to-fit is an industry-wide CAD convention; the key is not encumbered."
+    },
+    {
+      "sw_command": "Zoom Out / Zoom In (Z / Shift+Z)",
+      "sw_gesture": "Z zooms out, Shift+Z zooms in",
+      "isolith_command": "view:zoom",
+      "isolith_token": "view",
+      "status": "mapped",
+      "gap_note": "",
+      "prior_art": "Z / Shift+Z zoom is a common CAD zoom convention; not encumbered."
+    },
+    {
+      "sw_command": "Rebuild (Ctrl+B)",
+      "sw_gesture": "Ctrl+B rebuilds the model",
+      "isolith_command": "feat:recompute",
+      "isolith_token": "feat",
+      "status": "mapped",
+      "gap_note": "",
+      "prior_art": "Ctrl+B for rebuild is SolidWorks' own shortcut; a key binding to a functional command is not a protectable look/feel."
+    },
+    {
+      "sw_command": "Force Rebuild (Ctrl+Q)",
+      "sw_gesture": "Ctrl+Q force-rebuilds",
+      "isolith_command": "feat:recompute",
+      "isolith_token": "feat",
+      "status": "mapped",
+      "gap_note": "Isolith has one recompute command; force vs ordinary rebuild is not yet a separate feature.",
+      "prior_art": "A key binding to a functional command is not encumbered."
+    },
+    {
+      "sw_command": "Undo (Ctrl+Z)",
+      "sw_gesture": "Ctrl+Z undoes the last step",
+      "isolith_command": "undo",
+      "isolith_token": "undo",
+      "status": "mapped",
+      "gap_note": "",
+      "prior_art": "Universal editing convention; not encumbered."
+    },
+    {
+      "sw_command": "Redo (Ctrl+Y)",
+      "sw_gesture": "Ctrl+Y redoes",
+      "isolith_command": "redo",
+      "isolith_token": "redo",
+      "status": "mapped",
+      "gap_note": "",
+      "prior_art": "Universal editing convention; not encumbered."
+    },
+    {
+      "sw_command": "Save (Ctrl+S)",
+      "sw_gesture": "Ctrl+S saves the document",
+      "isolith_command": "save",
+      "isolith_token": "save",
+      "status": "mapped",
+      "gap_note": "The workbench save lane is honest-pending for some writers (interchange save: step/cgr/3dxml); the save expression exists today.",
+      "prior_art": "Universal editing convention; not encumbered."
+    },
+    {
+      "sw_command": "Open (Ctrl+O)",
+      "sw_gesture": "Ctrl+O opens a model",
+      "isolith_command": "load:step",
+      "isolith_token": "load",
+      "status": "mapped",
+      "gap_note": "The doc panel's open surface owns Ctrl+O; the preset keeps the shipped shortcut to avoid stealing a panel-owned key.",
+      "prior_art": "Universal open-file convention; not encumbered."
+    },
+    {
+      "sw_command": "New document (Ctrl+N)",
+      "sw_gesture": "Ctrl+N starts a new part/assembly/drawing",
+      "isolith_command": "editor:open",
+      "isolith_token": "editor",
+      "status": "mapped",
+      "gap_note": "",
+      "prior_art": "Universal new-file convention; not encumbered."
+    },
+    {
+      "sw_command": "Sketch a line (L)",
+      "sw_gesture": "L draws a line in the active sketch",
+      "isolith_command": "sk:line",
+      "isolith_token": "sk",
+      "status": "mapped",
+      "gap_note": "",
+      "prior_art": "Single-letter sketch tool keys are a CAD-wide convention (SolidWorks, Fusion); not encumbered."
+    },
+    {
+      "sw_command": "Smart Dimension (D)",
+      "sw_gesture": "D dimensions the selection",
+      "isolith_command": "sk:constrain",
+      "isolith_token": "sk",
+      "status": "mapped",
+      "gap_note": "The sketch constrain surface names dimension types explicitly (length / distance are the driven-dimension pair); the smart-dimension gesture arrives with the input-spacebar-accept / dimension workflow.",
+      "prior_art": "The smart-dimension interaction pattern is long-standing prior art; Isolith implements dimensioning through its own sketcher, never the PropertyManager layout."
+    },
+    {
+      "sw_command": "Extrude (feature)",
+      "sw_gesture": "Boss/Base Extrude from a sketch profile",
+      "isolith_command": "feat:extrude",
+      "isolith_token": "feat",
+      "status": "mapped",
+      "gap_note": "",
+      "prior_art": "Feature command by name is functional; no icon/layout copied."
+    },
+    {
+      "sw_command": "Revolve (feature)",
+      "sw_gesture": "Revolved Boss/Base from a meridian profile",
+      "isolith_command": "feat:revolve",
+      "isolith_token": "feat",
+      "status": "mapped",
+      "gap_note": "",
+      "prior_art": "Feature command by name is functional; no icon/layout copied."
+    },
+    {
+      "sw_command": "Measure (M)",
+      "sw_gesture": "M measures distance/angle/radius between entities",
+      "isolith_command": "measure surface",
+      "isolith_token": "measure",
+      "status": "mapped",
+      "gap_note": "The measure surface lives in the viewport (UI-C5): plain M toggles it, matching SolidWorks muscle memory. The registry token is the UI-C5 measure seam; not a CLI command yet.",
+      "prior_art": "Measure tool by M key is a common CAD convention; not encumbered."
+    },
+    {
+      "sw_command": "Mates (assembly)",
+      "sw_gesture": "Mates / SmartMates assemble components",
+      "isolith_command": "assem:mate-add",
+      "isolith_token": "assem",
+      "status": "mapped",
+      "gap_note": "Isolith mates are solver-backed (coincident, on-plane, plane-distance, parallel); SmartMates finder semantics are a later assembly workflow.",
+      "prior_art": "Mate workflow is functional; SmartMates' assisted-find UI is not copied."
+    },
+    {
+      "sw_command": "Solve sketch / rebuild assembly",
+      "sw_gesture": "Rebuild after an edit (Ctrl+Q / Ctrl+B)",
+      "isolith_command": "sk:solve",
+      "isolith_token": "sk",
+      "status": "mapped",
+      "gap_note": "",
+      "prior_art": "Rebuild is a functional operation; the keymap is not encumbered."
+    },
+    {
+      "sw_command": "Zoom to area (G)",
+      "sw_gesture": "G opens a magnifying-glass zoom-to-area",
+      "isolith_command": "view:zoom",
+      "isolith_token": "view",
+      "status": "mapped",
+      "gap_note": "Isolith zoom is camera-distance scaling; the magnifying-glass widget itself is a SolidWorks-trade-dress surface and is NOT copied (decision #24).",
+      "prior_art": "The magnifying-glass overlay reads on SolidWorks' trade dress / UI; Isolith ships plain zoom (view:zoom), not the glass. Not encumbered because not copied."
+    },
+    {
+      "sw_command": "Pan (Ctrl+MMB / Shift+MMB drag)",
+      "sw_gesture": "Holding Ctrl or Shift while dragging middle button pans",
+      "isolith_command": "view:pan",
+      "isolith_token": "view",
+      "status": "mapped",
+      "gap_note": "Isolith pans on middle-drag / Ctrl+Shift+primary-drag; the pointer language is already the CAD-standard viewport gestures.",
+      "prior_art": "Pointer pan/zoom/orbit gestures are industry-universal; not encumbered."
+    },
+    {
+      "sw_command": "Rotate / orbit (MMB drag)",
+      "sw_gesture": "Middle-button drag rotates the model",
+      "isolith_command": "view:orbit",
+      "isolith_token": "view",
+      "status": "mapped",
+      "gap_note": "Isolith orbits on primary drag / view:orbit; SolidWorks rotates on middle-drag. The viewport keeps Isolith's pointer language; the orbit command token is the shared seam.",
+      "prior_art": "Orbit gesture is a universal CAD convention (CATIA/Fusion/SolidWorks all use it); not encumbered."
+    },
+    {
+      "sw_command": "Select / pick (click)",
+      "sw_gesture": "Click selects an entity",
+      "isolith_command": "view:pick",
+      "isolith_token": "view",
+      "status": "mapped",
+      "gap_note": "",
+      "prior_art": "Click-to-pick is universal; not encumbered."
+    },
+    {
+      "sw_command": "Properties / mass properties",
+      "sw_gesture": "Tools > Mass Properties / Inspect panel",
+      "isolith_command": "props",
+      "isolith_token": "props",
+      "status": "mapped",
+      "gap_note": "props prints volume, bbox, features, sketch stats and the variable set; the full mass-properties blade (centroid, inertia) is the register's mass-properties capability.",
+      "prior_art": "A properties inspection command is functional; the SolidWorks MassProperties dialogue shape is not copied."
+    },
+    {
+      "sw_command": "Export STEP",
+      "sw_gesture": "File > Save As STEP",
+      "isolith_command": "export:step",
+      "isolith_token": "export",
+      "status": "mapped",
+      "gap_note": "",
+      "prior_art": "Interchange export is functional; no UI copied."
+    },
+    {
+      "sw_command": "Sketch a rectangle (R)",
+      "sw_gesture": "R draws a rectangle in the sketch",
+      "isolith_command": "sk:line (closed loop)",
+      "isolith_token": "sk",
+      "status": "mapped",
+      "gap_note": "Isolith's sketch tools are point/line/polyline/rectangle/circle; the rectangle tool exists in the viewport (UI-B6) even though the CLI lane expresses it as closed-loop lines.",
+      "prior_art": "Sketch tool keys are functional conventions; not encumbered."
+    },
+    {
+      "sw_command": "Sketch a circle (C)",
+      "sw_gesture": "C draws a circle in the sketch",
+      "isolith_command": "sketch circle tool",
+      "isolith_token": "sk",
+      "status": "mapped",
+      "gap_note": "The circle tool exists in the viewport sketch surface (UI-B6); the CLI lane is point/line/constrain today.",
+      "prior_art": "Sketch tool keys are functional conventions; not encumbered."
+    },
+    {
+      "sw_command": "Solve / recompute all",
+      "sw_gesture": "Ctrl+Q rebuilds all features",
+      "isolith_command": "feat:recompute",
+      "isolith_token": "feat",
+      "status": "mapped",
+      "gap_note": "",
+      "prior_art": "A recompute command is functional; not encumbered."
+    },
+    {
+      "sw_command": "Drawing: new drawing",
+      "sw_gesture": "File > New > Drawing",
+      "isolith_command": "drafting sheet surface",
+      "isolith_token": "drafting",
+      "status": "mapped",
+      "gap_note": "The drafting surface (UI-F1 sheet panel) exists in the shell; an explicit drawing-view placement command is the drafting lane's next step.",
+      "prior_art": "A drawing surface is functional; SolidWorks' drawing-icons trade dress is not copied."
+    },
+    {
+      "sw_command": "Standard views (Ctrl+1..7 / spacebar view selector)",
+      "sw_gesture": "Orientation selector presents front/back/top/bottom/left/right/isometric",
+      "isolith_command": "view:frame (fit); nav cube as live indicator",
+      "isolith_token": "view",
+      "status": "mapped",
+      "gap_note": "Standard named views (front/top/...) are a later view-orientation capability; the orientation cube tracks the camera today (UI-E6). The cube's click-to-align interaction ships DEFAULT OFF behind nav_cube_click_to_align while the patent term runs.",
+      "prior_art": "The orientation-cube click/drag-to-align interaction reads on Autodesk US7782319B2; per decision #24 the interaction ships behind a default-off setting (the UI-E6 pattern). The cube's live-indicator role and shared face-name table are not encumbered."
+    },
+    {
+      "sw_command": "Fillet (feature)",
+      "sw_gesture": "Fillet rounds an edge",
+      "isolith_command": "",
+      "isolith_token": "",
+      "status": "gap",
+      "gap_note": "No fillet feature command is registered yet. Fillet/chamfer/shell/draft/patterns sit on the feature-lane build; named here so the gap is visible, never hidden.",
+      "prior_art": "A fillet feature name is functional; no icon/layout copied. GAP means no command to map."
+    },
+    {
+      "sw_command": "Chamfer (feature)",
+      "sw_gesture": "Chamfer bevels an edge",
+      "isolith_command": "",
+      "isolith_token": "",
+      "status": "gap",
+      "gap_note": "No chamfer feature command registered yet (feature-lane build).",
+      "prior_art": "Functional command name; no UI copied. GAP."
+    },
+    {
+      "sw_command": "Shell (feature)",
+      "sw_gesture": "Shell hollows a body",
+      "isolith_command": "",
+      "isolith_token": "",
+      "status": "gap",
+      "gap_note": "No shell feature command registered yet (feature-lane build).",
+      "prior_art": "Functional command name; no UI copied. GAP."
+    },
+    {
+      "sw_command": "Sweep / Loft (features)",
+      "sw_gesture": "Sweep along a path; loft through profiles",
+      "isolith_command": "",
+      "isolith_token": "",
+      "status": "gap",
+      "gap_note": "No sweep/loft feature commands registered yet (feature-lane build).",
+      "prior_art": "Functional command names; no UI copied. GAP."
+    },
+    {
+      "sw_command": "Linear / circular pattern",
+      "sw_gesture": "Pattern features in rows/rings",
+      "isolith_command": "",
+      "isolith_token": "",
+      "status": "gap",
+      "gap_note": "No pattern commands registered yet (feature-lane build).",
+      "prior_art": "Functional command name; GAP."
+    },
+    {
+      "sw_command": "Mirror feature / body",
+      "sw_gesture": "Mirror across a plane",
+      "isolith_command": "",
+      "isolith_token": "",
+      "status": "gap",
+      "gap_note": "No mirror feature command registered yet (feature-lane build).",
+      "prior_art": "Functional command name; GAP."
+    },
+    {
+      "sw_command": "Cut-Extrude",
+      "sw_gesture": "Cut removes a closed profile",
+      "isolith_command": "",
+      "isolith_token": "",
+      "status": "gap",
+      "gap_note": "Isolith extrude is boss-only today; cut and region-pick are the input-cut-region contract (planned).",
+      "prior_art": "Functional command name; GAP."
+    },
+    {
+      "sw_command": "Sheet metal (flange/hem/base)",
+      "sw_gesture": "Sheet-metal features",
+      "isolith_command": "",
+      "isolith_token": "",
+      "status": "gap",
+      "gap_note": "Sheet metal is a planned parity capability (register row), no command yet.",
+      "prior_art": "Functional command names; GAP."
+    },
+    {
+      "sw_command": "Configuration / design tables",
+      "sw_gesture": "Variant states over the feature tree",
+      "isolith_command": "",
+      "isolith_token": "",
+      "status": "gap",
+      "gap_note": "Configurations / design tables are a planned parity capability.",
+      "prior_art": "Functional concept; GAP."
+    },
+    {
+      "sw_command": "Interference / clash detection",
+      "sw_gesture": "Tools > Interference Detection",
+      "isolith_command": "",
+      "isolith_token": "",
+      "status": "gap",
+      "gap_note": "Interference/clash is building in the register (interference-clash row); no CLI token yet.",
+      "prior_art": "Functional operation; GAP."
+    },
+    {
+      "sw_command": "Exploded view",
+      "sw_gesture": "Insert > Exploded View",
+      "isolith_command": "",
+      "isolith_token": "",
+      "status": "gap",
+      "gap_note": "Exploded views are building in the register (exploded-views row); no CLI token yet.",
+      "prior_art": "Functional operation; GAP."
+    },
+    {
+      "sw_command": "Drawing: projected / section / detail views",
+      "sw_gesture": "Drawing view placement",
+      "isolith_command": "",
+      "isolith_token": "",
+      "status": "gap",
+      "gap_note": "Drafting view placement is the drafting lane's next step over the sheet surface.",
+      "prior_art": "Functional operation; GAP."
+    },
+    {
+      "sw_command": "Drawing: smart dimension / annotations",
+      "sw_gesture": "Dimension and annotate the drawing",
+      "isolith_command": "",
+      "isolith_token": "",
+      "status": "gap",
+      "gap_note": "The drafting annotate seam (UI-F) hosts placement legality today; dimension/annotation commands are the drafting lane's next step.",
+      "prior_art": "Functional operation; GAP."
+    },
+    {
+      "sw_command": "Bill of materials / balloons",
+      "sw_gesture": "BOM table over the drawing",
+      "isolith_command": "",
+      "isolith_token": "",
+      "status": "gap",
+      "gap_note": "No BOM command registered yet.",
+      "prior_art": "Functional operation; GAP."
+    },
+    {
+      "sw_command": "Assembly: insert component",
+      "sw_gesture": "Insert component into an assembly",
+      "isolith_command": "assem:open",
+      "isolith_token": "assem",
+      "status": "mapped",
+      "gap_note": "assem:open loads the committed three-part fixture; generic component insertion is the assembly lane's next step.",
+      "prior_art": "Functional operation; not encumbered."
+    },
+    {
+      "sw_command": "Assembly: move / rotate component",
+      "sw_gesture": "Drag component while an assembly edit tool is active",
+      "isolith_command": "assem:solve",
+      "isolith_token": "assem",
+      "status": "mapped",
+      "gap_note": "Live solve repositions instances from the mate set; free drag placement is a later assembly-input step.",
+      "prior_art": "Functional operation; not encumbered."
+    },
+    {
+      "sw_command": "PDM: open revision",
+      "sw_gesture": "Open a vault revision",
+      "isolith_command": "open-pdm",
+      "isolith_token": "open-pdm",
+      "status": "mapped",
+      "gap_note": "",
+      "prior_art": "A vault open command is functional; no SolidWorks PDM UI copied."
+    },
+    {
+      "sw_command": "PDM: save revision",
+      "sw_gesture": "Save a new vault revision with a summary",
+      "isolith_command": "save-pdm",
+      "isolith_token": "save-pdm",
+      "status": "mapped",
+      "gap_note": "",
+      "prior_art": "A vault save command is functional."
+    },
+    {
+      "sw_command": "Load CGR / 3DXML / STEP",
+      "sw_gesture": "Open an interchange file",
+      "isolith_command": "load:cgr / load:3dxml / load:step",
+      "isolith_token": "load",
+      "status": "mapped",
+      "gap_note": "",
+      "prior_art": "Interchange loading is functional; not encumbered."
+    },
+    {
+      "sw_command": "Journal / operation log",
+      "sw_gesture": "Review the recorded operation history",
+      "isolith_command": "journal",
+      "isolith_token": "journal",
+      "status": "mapped",
+      "gap_note": "",
+      "prior_art": "A journal is functional; not encumbered."
+    },
+    {
+      "sw_command": "Design tree / feature tree",
+      "sw_gesture": "Left panel tree of features and bodies",
+      "isolith_command": "model tree surface",
+      "isolith_token": "tree",
+      "status": "mapped",
+      "gap_note": "The shell's model-tree panel is the Isolith equivalent; it is not a copy of SolidWorks' FeatureManager layout.",
+      "prior_art": "A hierarchy tree is a functional UI pattern present across all CAD; the FeatureManager trade dress is NOT copied."
+    },
+    {
+      "sw_command": "PropertyManager / right-hand panel",
+      "sw_gesture": "Right-hand property panel per selection",
+      "isolith_command": "properties surface",
+      "isolith_token": "props",
+      "status": "mapped",
+      "gap_note": "Isolith's properties panel is its own layout; it does not copy SolidWorks' PropertyManager appearance.",
+      "prior_art": "A properties panel is functional; SolidWorks' PropertyManager trade dress is NOT copied (decision #24)."
+    },
+    {
+      "sw_command": "Right-click context menu / radial",
+      "sw_gesture": "Right-click opens a context menu of constraints",
+      "isolith_command": "context constraint menu",
+      "isolith_token": "sk",
+      "status": "mapped",
+      "gap_note": "The sketch viewport has a right-click constraint menu (UV Co Len Rm); the radial/wheel STYLING is a later cosmetic and is not the shipped interaction.",
+      "prior_art": "A right-click context menu is universal; SolidWorks' S-key radial wheels are trade dress and are NOT copied."
+    },
+    {
+      "sw_command": "Snap toggle (F8)",
+      "sw_gesture": "F8 turns sketch snapping on/off",
+      "isolith_command": "sk:snap",
+      "isolith_token": "sk",
+      "status": "mapped",
+      "gap_note": "The snap toggle (F8) exists in the sketch surface (input-snap-inference contract).",
+      "prior_art": "A snap toggle is functional; not encumbered."
+    },
+    {
+      "sw_command": "Escape semantics",
+      "sw_gesture": "Escape cancels one step, leaves the tool, leaves sketch mode",
+      "isolith_command": "sketch escape ladder",
+      "isolith_token": "sk",
+      "status": "mapped",
+      "gap_note": "Measured consistent escape semantics already exist (input-escape-semantics contract).",
+      "prior_art": "Escape cancel is universal; not encumbered."
+    },
+    {
+      "sw_command": "Accept / confirm active tool (Spacebar)",
+      "sw_gesture": "Spacebar accepts the active tool",
+      "isolith_command": "",
+      "isolith_token": "",
+      "status": "gap",
+      "gap_note": "input-spacebar-accept requires an active-tool model plus a confirm affordance; neither exists in EditorSession yet (planned).",
+      "prior_art": "Spacebar-to-confirm is a CAD convention; GAP."
+    },
+    {
+      "sw_command": "Sketch: offset entities / convert entities",
+      "sw_gesture": "Offset or convert existing geometry into the sketch",
+      "isolith_command": "",
+      "isolith_token": "",
+      "status": "gap",
+      "gap_note": "No offset/convert sketch commands registered yet.",
+      "prior_art": "Functional operations; GAP."
+    },
+    {
+      "sw_command": "Sketch: trim / extend",
+      "sw_gesture": "Trim or extend sketch entities",
+      "isolith_command": "",
+      "isolith_token": "",
+      "status": "gap",
+      "gap_note": "No trim/extend sketch commands registered yet.",
+      "prior_art": "Functional operations; GAP."
+    },
+    {
+      "sw_command": "Sketch: mirrored entities / construction geometry",
+      "sw_gesture": "Mirror or make construction lines",
+      "isolith_command": "",
+      "isolith_token": "",
+      "status": "gap",
+      "gap_note": "No mirror/construction sketch commands registered yet.",
+      "prior_art": "Functional operations; GAP."
+    },
+    {
+      "sw_command": "Sketch: fully define sketch",
+      "sw_gesture": "Fully constrain the sketch",
+      "isolith_command": "sk:solve",
+      "isolith_token": "sk",
+      "status": "mapped",
+      "gap_note": "sk:solve reports degrees of freedom and residual; an automated fully-define command is a later sketcher workflow.",
+      "prior_art": "Functional operation; not encumbered."
+    },
+    {
+      "sw_command": "Copy / cut / paste",
+      "sw_gesture": "Clipboard over the selection",
+      "isolith_command": "",
+      "isolith_token": "",
+      "status": "gap",
+      "gap_note": "No clipboard commands in the registry (the editor is undo/journal driven).",
+      "prior_art": "Clipboard is functional; GAP."
+    },
+    {
+      "sw_command": "Delete / suppress feature",
+      "sw_gesture": "Remove or suppress a feature",
+      "isolith_command": "",
+      "isolith_token": "",
+      "status": "gap",
+      "gap_note": "No delete/suppress feature commands registered yet (feature-lane build).",
+      "prior_art": "Functional operations; GAP."
+    },
+    {
+      "sw_command": "Import PMI / 3D annotations",
+      "sw_gesture": "Read semantic PMI from a model",
+      "isolith_command": "",
+      "isolith_token": "",
+      "status": "gap",
+      "gap_note": "PMI import is a register capability (planned); no CLI token yet.",
+      "prior_art": "Functional operation; GAP."
+    },
+    {
+      "sw_command": "Help (F1)",
+      "sw_gesture": "F1 opens help",
+      "isolith_command": "help",
+      "isolith_token": "help",
+      "status": "mapped",
+      "gap_note": "",
+      "prior_art": "F1 help is universal; not encumbered."
+    },
+    {
+      "sw_command": "Command palette / type-ahead",
+      "sw_gesture": "Palette search over every command",
+      "isolith_command": "search (type-ahead)",
+      "isolith_token": "search",
+      "status": "mapped",
+      "gap_note": "search narrows the whole reachable command set to what matches; the S-key shortcut bar is the SolidWorks-flavoured path to the same command search.",
+      "prior_art": "Type-ahead command search is prior art (SolidWorks S, Fusion, VSCode palette); not encumbered."
+    }
+  ],
+  "gaps_named": true,
+  "gap_count": 21,
+  "mapped_count": 42,
+  "encumbered": [
+    {
+      "affordance": "Orientation-cube click/drag-to-align",
+      "default_off": true,
+      "flag": "nav_cube_click_to_align",
+      "rationale": "The click face/edge/corner to align and drag-with-snap interaction reads on Autodesk US7782319B2 while in force; UI-E6 ships it behind this default-off setting and the cube stays a live indicator only."
+    },
+    {
+      "affordance": "Magnifying-glass zoom-to-area widget",
+      "default_off": false,
+      "flag": "",
+      "rationale": "SolidWorks' magnifying-glass tool presentation is trade dress; Isolith maps zoom-to-area to plain view:zoom and never copies the glass widget, so it is not encumbered."
+    },
+    {
+      "affordance": "FeatureManager tree layout",
+      "default_off": false,
+      "flag": "",
+      "rationale": "A model-tree panel is a functional pattern; the FeatureManager's specific layout/icons are trade dress that Isolith does not copy (decision #24)."
+    },
+    {
+      "affordance": "PropertyManager panel layout",
+      "default_off": false,
+      "flag": "",
+      "rationale": "A properties panel is functional; the PropertyManager's design is SolidWorks trade dress that Isolith does not copy (decision #24)."
+    },
+    {
+      "affordance": "S-key shortcut-bar pixel layout",
+      "default_off": false,
+      "flag": "",
+      "rationale": "Isolith binds the S key to its own command search surface; the shortcut-bar pixel layout is trade dress that is not copied (decision #24)."
+    },
+    {
+      "affordance": "Radial context wheel styling",
+      "default_off": false,
+      "flag": "",
+      "rationale": "The right-click context menu is functional; radial-wheel styling is cosmetic that Isolith does not copy until a later polish card (UI-B6), so not encumbered."
+    },
+    {
+      "affordance": "PropertyManager-adjacent feature dialogs",
+      "default_off": false,
+      "flag": "",
+      "rationale": "Isolith feature creation rides its own panel seam; no SolidWorks dialog layout is reproduced (decision #24)."
+    }
+  ]
+}

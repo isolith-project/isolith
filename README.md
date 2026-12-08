@@ -46,7 +46,9 @@ The limits are written down rather than implied:
 what fidelity. The [CATIA and SolidWorks parity scoreboard](docs-site/parity-scoreboard.html)
 states the editor-parity baseline honestly, one capability at a time: every row carries the
 scope register's own status token, and no row claims more than a green accepted test proves.
-It is generated from `docs/scope-register.json` and is never hand-edited.
+It is generated from `docs/scope-register.json` and is never hand-edited. If you already
+drive SolidWorks, the [SolidWorks keymap guide](docs-site/keymap-guide.html) maps the sixty
+most-used commands and gestures to Isolith commands in ten minutes, gaps named.
 
 One browser page ([local viewer](docs-site/viewer.html), WEB-VIEWER-SPIKE) drops an STL and
 renders it entirely on this device - a wasm32 build of the oep-viewer CPU renderer, no upload
@@ -175,6 +177,7 @@ repository:
 | Format capability matrix | [`docs-site/format-matrix.html`](docs-site/format-matrix.html) |
 | What it does not do | [`docs-site/what-it-does-not-do.html`](docs-site/what-it-does-not-do.html) |
 | CATIA / SolidWorks parity scoreboard (generated from the scope register) | [`docs-site/parity-scoreboard.html`](docs-site/parity-scoreboard.html) |
+| SolidWorks keymap guide (generated from the keymap parity mapping) | [`docs-site/keymap-guide.html`](docs-site/keymap-guide.html) |
 | License boundary | [`docs-site/license.html`](docs-site/license.html) |
 | Security posture | [`docs-site/security.html`](docs-site/security.html) |
 | Releases and changelog | [`docs-site/releases.html`](docs-site/releases.html) |

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SolidWorks user in ten minutes - Isolith</title>
+<meta name="description" content="The SolidWorks-to-Isolith keymap parity guide: the sixty most-used SolidWorks commands and gestures mapped to Isolith commands, with every gap and every prior-art / trade-dress note named. Generated from docs/keymap-parity.json, never hand-edited.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><a href="index.html">Isolith</a><small>documentation</small></div>
+    
+<nav class="site">
+      <a href="index.html">Home</a>
+      <a href="getting-started.html">Getting started</a>
+      <a href="admin-guide.html">Admin guide</a>
+      <a href="format-matrix.html">Format matrix</a>
+      <a href="editor.html">Editor</a>
+      <a href="download.html">Download</a>
+      <a href="releases.html">Releases</a>
+      <a href="license.html">License</a>
+      <a href="security.html">Security</a>
+      <a href="contact.html">Contact</a>
+      <a href="what-it-does-not-do.html">What it does not do</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="kicker">SolidWorks user in ten minutes</p>
+  <h1>The SolidWorks keymap, mapped to Isolith</h1>
+  <p class="lead">
+    If you know SolidWorks, you already know how to drive Isolith. Every
+    command, toolbar button, shortcut and CLI call in Isolith resolves through
+    one command registry, so a SolidWorks-style keymap is a mapping exercise,
+    not a relearning exercise. This page maps the sixty most-used SolidWorks
+    commands and gestures to Isolith commands. Where Isolith does not have the
+    command yet, the gap is named in plain words - nothing here is silently
+    hidden.
+  </p>
+
+  <h2>What maps right now</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>SolidWorks command</th>
+        <th>SolidWorks gesture</th>
+        <th>Isolith command</th>
+        <th>Note</th>
+      </tr>
+    </thead>
+    <tbody>
+            <tr>
+        <td><strong>Command search / shortcut bar (S key)</strong></td>
+        <td>S key opens the shortcut bar and command search</td>
+        <td><code>search</code></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><strong>Zoom to Fit (F)</strong></td>
+        <td>F key frames the model to fit</td>
+        <td><code>view</code> view:frame</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><strong>Zoom Out / Zoom In (Z / Shift+Z)</strong></td>
+        <td>Z zooms out, Shift+Z zooms in</td>
+        <td><code>view</code> view:zoom</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><strong>Rebuild (Ctrl+B)</strong></td>
+        <td>Ctrl+B rebuilds the model</td>
+        <td><code>feat</code> feat:recompute</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><strong>Force Rebuild (Ctrl+Q)</strong></td>
+        <td>Ctrl+Q force-rebuilds</td>
+        <td><code>feat</code> feat:recompute</td>
+        <td>Isolith has one recompute command; force vs ordinary rebuild is not yet a separate feature.</td>
+      </tr>
+      <tr>
+        <td><strong>Undo (Ctrl+Z)</strong></td>
+        <td>Ctrl+Z undoes the last step</td>
+        <td><code>undo</code></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><strong>Redo (Ctrl+Y)</strong></td>
+        <td>Ctrl+Y redoes</td>
+        <td><code>redo</code></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><strong>Save (Ctrl+S)</strong></td>
+        <td>Ctrl+S saves the document</td>
+        <td><code>save</code></td>
+        <td>The workbench save lane is honest-pending for some writers (interchange save: step/cgr/3dxml); the save expression exists today.</td>
+      </tr>
+      <tr>
+        <td><strong>Open (Ctrl+O)</strong></td>
+        <td>Ctrl+O opens a model</td>
+        <td><code>load</code> load:step</td>
+        <td>The doc panel's open surface owns Ctrl+O; the preset keeps the shipped shortcut to avoid stealing a panel-owned key.</td>
+      </tr>
+      <tr>
+        <td><strong>New document (Ctrl+N)</strong></td>
+        <td>Ctrl+N starts a new part/assembly/drawing</td>
+        <td><code>editor</code> editor:open</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><strong>Sketch a line (L)</strong></td>
+        <td>L draws a line in the active sketch</td>
+        <td><code>sk</code> sk:line</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><strong>Smart Dimension (D)</strong></td>
+        <td>D dimensions the selection</td>
+        <td><code>sk</code> sk:constrain</td>
+        <td>The sketch constrain surface names dimension types explicitly (length / distance are the driven-dimension pair); the smart-dimension gesture arrives with the input-spacebar-accept / dimension workflow.</td>
+      </tr>
+      <tr>
+        <td><strong>Extrude (feature)</strong></td>
+        <td>Boss/Base Extrude from a sketch profile</td>
+        <td><code>feat</code> feat:extrude</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><strong>Revolve (feature)</strong></td>
+        <td>Revolved Boss/Base from a meridian profile</td>
+        <td><code>feat</code> feat:revolve</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><strong>Measure (M)</strong></td>
+        <td>M measures distance/angle/radius between entities</td>
+        <td><code>measure</code> measure surface</td>
+        <td>The measure surface lives in the viewport (UI-C5): plain M toggles it, matching SolidWorks muscle memory. The registry token is the UI-C5 measure seam; not a CLI command yet.</td>
+      </tr>
+      <tr>
+        <td><strong>Mates (assembly)</strong></td>
+        <td>Mates / SmartMates assemble components</td>
+        <td><code>assem</code> assem:mate-add</td>
+        <td>Isolith mates are solver-backed (coincident, on-plane, plane-distance, parallel); SmartMates finder semantics are a later assembly workflow.</td>
+      </tr>
+      <tr>
+        <td><strong>Solve sketch / rebuild assembly</strong></td>
+        <td>Rebuild after an edit (Ctrl+Q / Ctrl+B)</td>
+        <td><code>sk</code> sk:solve</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><strong>Zoom to area (G)</strong></td>
+        <td>G opens a magnifying-glass zoom-to-area</td>
+        <td><code>view</code> view:zoom</td>
+        <td>Isolith zoom is camera-distance scaling; the magnifying-glass widget itself is a SolidWorks-trade-dress surface and is NOT copied (decision #24).</td>
+      </tr>
+      <tr>
+        <td><strong>Pan (Ctrl+MMB / Shift+MMB drag)</strong></td>
+        <td>Holding Ctrl or Shift while dragging middle button pans</td>
+        <td><code>view</code> view:pan</td>
+        <td>Isolith pans on middle-drag / Ctrl+Shift+primary-drag; the pointer language is already the CAD-standard viewport gestures.</td>
+      </tr>
+      <tr>
+        <td><strong>Rotate / orbit (MMB drag)</strong></td>
+        <td>Middle-button drag rotates the model</td>
+        <td><code>view</code> view:orbit</td>
+        <td>Isolith orbits on primary drag / view:orbit; SolidWorks rotates on middle-drag. The viewport keeps Isolith's pointer language; the orbit command token is the shared seam.</td>
+      </tr>
+      <tr>
+        <td><strong>Select / pick (click)</strong></td>
+        <td>Click selects an entity</td>
+        <td><code>view</code> view:pick</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><strong>Properties / mass properties</strong></td>
+        <td>Tools &gt; Mass Properties / Inspect panel</td>
+        <td><code>props</code></td>
+        <td>props prints volume, bbox, features, sketch stats and the variable set; the full mass-properties blade (centroid, inertia) is the register's mass-properties capability.</td>
+      </tr>
+      <tr>
+        <td><strong>Export STEP</strong></td>
+        <td>File &gt; Save As STEP</td>
+        <td><code>export</code> export:step</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><strong>Sketch a rectangle (R)</strong></td>
+        <td>R draws a rectangle in the sketch</td>
+        <td><code>sk</code> sk:line (closed loop)</td>
+        <td>Isolith's sketch tools are point/line/polyline/rectangle/circle; the rectangle tool exists in the viewport (UI-B6) even though the CLI lane expresses it as closed-loop lines.</td>
+      </tr>
+      <tr>
+        <td><strong>Sketch a circle (C)</strong></td>
+        <td>C draws a circle in the sketch</td>
+        <td><code>sk</code> sketch circle tool</td>
+        <td>The circle tool exists in the viewport sketch surface (UI-B6); the CLI lane is point/line/constrain today.</td>
+      </tr>
+      <tr>
+        <td><strong>Solve / recompute all</strong></td>
+        <td>Ctrl+Q rebuilds all features</td>
+        <td><code>feat</code> feat:recompute</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><strong>Drawing: new drawing</strong></td>
+        <td>File &gt; New &gt; Drawing</td>
+        <td><code>drafting</code> drafting sheet surface</td>
+        <td>The drafting surface (UI-F1 sheet panel) exists in the shell; an explicit drawing-view placement command is the drafting lane's next step.</td>
+      </tr>
+      <tr>
+        <td><strong>Standard views (Ctrl+1..7 / spacebar view selector)</strong></td>
+        <td>Orientation selector presents front/back/top/bottom/left/right/isometric</td>
+        <td><code>view</code> view:frame (fit); nav cube as live indicator</td>
+        <td>Standard named views (front/top/...) are a later view-orientation capability; the orientation cube tracks the camera today (UI-E6). The cube's click-to-align interaction ships DEFAULT OFF behind nav_cube_click_to_align while the patent term runs.</td>
+      </tr>
+      <tr>
+        <td><strong>Assembly: insert component</strong></td>
+        <td>Insert component into an assembly</td>
+        <td><code>assem</code> assem:open</td>
+        <td>assem:open loads the committed three-part fixture; generic component insertion is the assembly lane's next step.</td>
+      </tr>
+      <tr>
+        <td><strong>Assembly: move / rotate component</strong></td>
+        <td>Drag component while an assembly edit tool is active</td>
+        <td><code>assem</code> assem:solve</td>
+        <td>Live solve repositions instances from the mate set; free drag placement is a later assembly-input step.</td>
+      </tr>
+      <tr>
+        <td><strong>PDM: open revision</strong></td>
+        <td>Open a vault revision</td>
+        <td><code>open-pdm</code></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><strong>PDM: save revision</strong></td>
+        <td>Save a new vault revision with a summary</td>
+        <td><code>save-pdm</code></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><strong>Load CGR / 3DXML / STEP</strong></td>
+        <td>Open an interchange file</td>
+        <td><code>load</code> load:cgr / load:3dxml / load:step</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><strong>Journal / operation log</strong></td>
+        <td>Review the recorded operation history</td>
+        <td><code>journal</code></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><strong>Design tree / feature tree</strong></td>
+        <td>Left panel tree of features and bodies</td>
+        <td><code>tree</code> model tree surface</td>
+        <td>The shell's model-tree panel is the Isolith equivalent; it is not a copy of SolidWorks' FeatureManager layout.</td>
+      </tr>
+      <tr>
+        <td><strong>PropertyManager / right-hand panel</strong></td>
+        <td>Right-hand property panel per selection</td>
+        <td><code>props</code> properties surface</td>
+        <td>Isolith's properties panel is its own layout; it does not copy SolidWorks' PropertyManager appearance.</td>
+      </tr>
+      <tr>
+        <td><strong>Right-click context menu / radial</strong></td>
+        <td>Right-click opens a context menu of constraints</td>
+        <td><code>sk</code> context constraint menu</td>
+        <td>The sketch viewport has a right-click constraint menu (UV Co Len Rm); the radial/wheel STYLING is a later cosmetic and is not the shipped interaction.</td>
+      </tr>
+      <tr>
+        <td><strong>Snap toggle (F8)</strong></td>
+        <td>F8 turns sketch snapping on/off</td>
+        <td><code>sk</code> sk:snap</td>
+        <td>The snap toggle (F8) exists in the sketch surface (input-snap-inference contract).</td>
+      </tr>
+      <tr>
+        <td><strong>Escape semantics</strong></td>
+        <td>Escape cancels one step, leaves the tool, leaves sketch mode</td>
+        <td><code>sk</code> sketch escape ladder</td>
+        <td>Measured consistent escape semantics already exist (input-escape-semantics contract).</td>
+      </tr>
+      <tr>
+        <td><strong>Sketch: fully define sketch</strong></td>
+        <td>Fully constrain the sketch</td>
+        <td><code>sk</code> sk:solve</td>
+        <td>sk:solve reports degrees of freedom and residual; an automated fully-define command is a later sketcher workflow.</td>
+      </tr>
+      <tr>
+        <td><strong>Help (F1)</strong></td>
+        <td>F1 opens help</td>
+        <td><code>help</code></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><strong>Command palette / type-ahead</strong></td>
+        <td>Palette search over every command</td>
+        <td><code>search</code> search (type-ahead)</td>
+        <td>search narrows the whole reachable command set to what matches; the S-key shortcut bar is the SolidWorks-flavoured path to the same command search.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Named gaps</h2>
+  <p>
+    Isolith does not have a command for these yet. Each row names what is
+    missing and where it lands. This is the honest map: a gap you can see is a
+    gap you can plan around.
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>SolidWorks command</th>
+        <th>SolidWorks gesture</th>
+        <th>Why it is a gap</th>
+      </tr>
+    </thead>
+    <tbody>
+            <tr>
+        <td><strong>Fillet (feature)</strong></td>
+        <td>Fillet rounds an edge</td>
+        <td>No fillet feature command is registered yet. Fillet/chamfer/shell/draft/patterns sit on the feature-lane build; named here so the gap is visible, never hidden.</td>
+      </tr>
+      <tr>
+        <td><strong>Chamfer (feature)</strong></td>
+        <td>Chamfer bevels an edge</td>
+        <td>No chamfer feature command registered yet (feature-lane build).</td>
+      </tr>
+      <tr>
+        <td><strong>Shell (feature)</strong></td>
+        <td>Shell hollows a body</td>
+        <td>No shell feature command registered yet (feature-lane build).</td>
+      </tr>
+      <tr>
+        <td><strong>Sweep / Loft (features)</strong></td>
+        <td>Sweep along a path; loft through profiles</td>
+        <td>No sweep/loft feature commands registered yet (feature-lane build).</td>
+      </tr>
+      <tr>
+        <td><strong>Linear / circular pattern</strong></td>
+        <td>Pattern features in rows/rings</td>
+        <td>No pattern commands registered yet (feature-lane build).</td>
+      </tr>
+      <tr>
+        <td><strong>Mirror feature / body</strong></td>
+        <td>Mirror across a plane</td>
+        <td>No mirror feature command registered yet (feature-lane build).</td>
+      </tr>
+      <tr>
+        <td><strong>Cut-Extrude</strong></td>
+        <td>Cut removes a closed profile</td>
+        <td>Isolith extrude is boss-only today; cut and region-pick are the input-cut-region contract (planned).</td>
+      </tr>
+      <tr>
+        <td><strong>Sheet metal (flange/hem/base)</strong></td>
+        <td>Sheet-metal features</td>
+        <td>Sheet metal is a planned parity capability (register row), no command yet.</td>
+      </tr>
+      <tr>
+        <td><strong>Configuration / design tables</strong></td>
+        <td>Variant states over the feature tree</td>
+        <td>Configurations / design tables are a planned parity capability.</td>
+      </tr>
+      <tr>
+        <td><strong>Interference / clash detection</strong></td>
+        <td>Tools &gt; Interference Detection</td>
+        <td>Interference/clash is building in the register (interference-clash row); no CLI token yet.</td>
+      </tr>
+      <tr>
+        <td><strong>Exploded view</strong></td>
+        <td>Insert &gt; Exploded View</td>
+        <td>Exploded views are building in the register (exploded-views row); no CLI token yet.</td>
+      </tr>
+      <tr>
+        <td><strong>Drawing: projected / section / detail views</strong></td>
+        <td>Drawing view placement</td>
+        <td>Drafting view placement is the drafting lane's next step over the sheet surface.</td>
+      </tr>
+      <tr>
+        <td><strong>Drawing: smart dimension / annotations</strong></td>
+        <td>Dimension and annotate the drawing</td>
+        <td>The drafting annotate seam (UI-F) hosts placement legality today; dimension/annotation commands are the drafting lane's next step.</td>
+      </tr>
+      <tr>
+        <td><strong>Bill of materials / balloons</strong></td>
+        <td>BOM table over the drawing</td>
+        <td>No BOM command registered yet.</td>
+      </tr>
+      <tr>
+        <td><strong>Accept / confirm active tool (Spacebar)</strong></td>
+        <td>Spacebar accepts the active tool</td>
+        <td>input-spacebar-accept requires an active-tool model plus a confirm affordance; neither exists in EditorSession yet (planned).</td>
+      </tr>
+      <tr>
+        <td><strong>Sketch: offset entities / convert entities</strong></td>
+        <td>Offset or convert existing geometry into the sketch</td>
+        <td>No offset/convert sketch commands registered yet.</td>
+      </tr>
+      <tr>
+        <td><strong>Sketch: trim / extend</strong></td>
+        <td>Trim or extend sketch entities</td>
+        <td>No trim/extend sketch commands registered yet.</td>
+      </tr>
+      <tr>
+        <td><strong>Sketch: mirrored entities / construction geometry</strong></td>
+        <td>Mirror or make construction lines</td>
+        <td>No mirror/construction sketch commands registered yet.</td>
+      </tr>
+      <tr>
+        <td><strong>Copy / cut / paste</strong></td>
+        <td>Clipboard over the selection</td>
+        <td>No clipboard commands in the registry (the editor is undo/journal driven).</td>
+      </tr>
+      <tr>
+        <td><strong>Delete / suppress feature</strong></td>
+        <td>Remove or suppress a feature</td>
+        <td>No delete/suppress feature commands registered yet (feature-lane build).</td>
+      </tr>
+      <tr>
+        <td><strong>Import PMI / 3D annotations</strong></td>
+        <td>Read semantic PMI from a model</td>
+        <td>PMI import is a register capability (planned); no CLI token yet.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Prior art and trade dress</h2>
+  <p>
+    Per decision #24, Isolith copies workflows and keymaps, never pixel
+    layout. Every interaction is checked here. Anything that reads on
+    protected subject matter ships behind a default-off setting - the same
+    way UI-E6 handled the orientation cube.
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Affordance</th>
+        <th>Default</th>
+        <th>Rationale</th>
+      </tr>
+    </thead>
+    <tbody>
+            <tr>
+        <td><strong>Orientation-cube click/drag-to-align</strong></td>
+        <td><code>DEFAULT OFF</code> <code>nav_cube_click_to_align</code></td>
+        <td>The click face/edge/corner to align and drag-with-snap interaction reads on Autodesk US7782319B2 while in force; UI-E6 ships it behind this default-off setting and the cube stays a live indicator only.</td>
+      </tr>
+      <tr>
+        <td><strong>Magnifying-glass zoom-to-area widget</strong></td>
+        <td><code>on</code> <code>none</code></td>
+        <td>SolidWorks' magnifying-glass tool presentation is trade dress; Isolith maps zoom-to-area to plain view:zoom and never copies the glass widget, so it is not encumbered.</td>
+      </tr>
+      <tr>
+        <td><strong>FeatureManager tree layout</strong></td>
+        <td><code>on</code> <code>none</code></td>
+        <td>A model-tree panel is a functional pattern; the FeatureManager's specific layout/icons are trade dress that Isolith does not copy (decision #24).</td>
+      </tr>
+      <tr>
+        <td><strong>PropertyManager panel layout</strong></td>
+        <td><code>on</code> <code>none</code></td>
+        <td>A properties panel is functional; the PropertyManager's design is SolidWorks trade dress that Isolith does not copy (decision #24).</td>
+      </tr>
+      <tr>
+        <td><strong>S-key shortcut-bar pixel layout</strong></td>
+        <td><code>on</code> <code>none</code></td>
+        <td>Isolith binds the S key to its own command search surface; the shortcut-bar pixel layout is trade dress that is not copied (decision #24).</td>
+      </tr>
+      <tr>
+        <td><strong>Radial context wheel styling</strong></td>
+        <td><code>on</code> <code>none</code></td>
+        <td>The right-click context menu is functional; radial-wheel styling is cosmetic that Isolith does not copy until a later polish card (UI-B6), so not encumbered.</td>
+      </tr>
+      <tr>
+        <td><strong>PropertyManager-adjacent feature dialogs</strong></td>
+        <td><code>on</code> <code>none</code></td>
+        <td>Isolith feature creation rides its own panel seam; no SolidWorks dialog layout is reproduced (decision #24).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p><a href="editor.html">Back to the editor</a> - the same honest parity
+  words as the <a href="parity-scoreboard.html">CATIA and SolidWorks parity
+  scoreboard</a>.</p>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    Isolith documentation - version 0.3.0. This page is generated from
+    <code>docs/keymap-parity.json</code> by
+    <code>scripts/generate-keymap-parity.py</code>; edit the mapping, not the
+    page. Mapped command tokens are validated against the command registry's
+    generated help index.
+  </div>
+</footer>
+</body>
+</html>

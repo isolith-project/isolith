@@ -1,19 +1,18 @@
 //! Editor UI settings surface (editor parity program, wave E, card UI-E6
 //! UI-NAV-CUBE).
 //!
-//! The settings surface for the editor shell. It carries one toggle today,
-//! [`Settings::nav_cube_click_to_align`], the switch that turns the
-//! orientation cube's click/drag-to-align interaction on and off. The flag
-//! ships DEFAULT OFF: the cube is a live orientation indicator only, and the
-//! interaction (click a face/edge/corner to align, drag the cube to orbit with
-//! snap) sits behind this one switch because the interactive navigation cube
-//! reads on Autodesk's US7782319B2 while it is in force. The patent and this
-//! decision are recorded in the vault at `Topics/Isolith.md`, decision #24.
+//! The editor settings surface: the `Settings` struct (nav-cube interaction
+//! flag) is context-store resident (the same egui store the panels use), so
+//! it is readable and writable from anywhere the panel machinery runs and
+//! flips live the next frame. The persisted key-value settings (keymap preset,
+//! toolbar arrangement, prefs, vault target, onboarding) are key=value text
+//! files in the app config dir, the SAME mechanism this module owns.
 //!
-//! The setting is context-store resident (the same egui store the panels use),
-//! so it is readable and writable from anywhere the panel machinery runs and
-//! flips live the next frame. No persisted config file is introduced: the
-//! default is off and Don flips it in one place when the patent term ends.
+//! KEYMAP-PARITY adds the persisted `keymap.conf` preset choice on top: which
+//! keymap the shell is in (shipped default vs the SolidWorks-style preset)
+//! survives a restart, and the live value the router and keymap overlay
+//! consult is cached in the context store (see `crates/oep-app/src/input.rs`).
+//! No second settings mechanism is introduced.
 
 use eframe::egui;
 
@@ -822,6 +821,104 @@ pub fn save_toolbar_config(
     std::fs::write(toolbar_config_path(config_dir), toolbar_config_as_text(cfg))
 }
 
+// ---------------------------------------------------------------------------
+// KEYMAP-PARITY UI-KEYMAP-PRESET: which keyboard map the shell is in.
+//
+// The app has exactly TWO keymap presets: the shipped default (the one input
+// table `app::input::KEY_BINDINGS` / `POINTER_BINDINGS` users have been
+// trained on since wave B) and the SolidWorks-style preset (a parallel
+// binding table so a SolidWorks-trained user's muscle memory resolves to the
+// SAME command tokens -- decision #24's "copy workflows and keymaps, never
+// pixel layout"). The choice persists as `keymap.conf` beside
+// `prefs.conf` / `toolbar.conf` in the config dir, ready for the restart
+// survival the etiquette acceptance demands. A fresh profile (no file) is
+// the shipped default, exactly like the toolbar's fresh-profile rule.
+// ---------------------------------------------------------------------------
+
+/// The keymap preset the shell is in. DEFAULT is the shipped binding table;
+/// SOLIDWORKS is the SolidWorks-muscle-memory table (see
+/// `crates/oep-app/src/input.rs` for the tables themselves).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum KeymapPreset {
+    /// The shipped default keymap (wave-B input table). The default.
+    #[default]
+    Default,
+    /// The SolidWorks-style preset (parallel binding table, same tokens).
+    SolidWorks,
+}
+
+impl KeymapPreset {
+    /// Stable one-word id used in the persisted file and the report oracle.
+    pub fn id(self) -> &'static str {
+        match self {
+            KeymapPreset::Default => "default",
+            KeymapPreset::SolidWorks => "solidworks",
+        }
+    }
+
+    /// Parse a persisted/id token back to a preset (unknown -> Default, never
+    /// guess and never panic -- a hand-edited file cannot put the shell in a
+    /// state the table does not define).
+    pub fn parse(text: &str) -> KeymapPreset {
+        match text.trim() {
+            "solidworks" => KeymapPreset::SolidWorks,
+            _ => KeymapPreset::Default,
+        }
+    }
+}
+
+/// The persisted keymap-preset record (`keymap.conf`).
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct KeymapConfig {
+    /// Which keymap preset is active.
+    pub preset: KeymapPreset,
+}
+
+/// File name of the persisted keymap preset (`keymap.conf` beside
+/// `toolbar.conf` / `prefs.conf` in the config dir).
+pub const KEYMAP_CONFIG_FILE: &str = "keymap.conf";
+
+/// Path of the persisted keymap-preset file inside `config_dir`.
+pub fn keymap_config_path(config_dir: &std::path::Path) -> std::path::PathBuf {
+    config_dir.join(KEYMAP_CONFIG_FILE)
+}
+
+/// Serialise the keymap preset to the persisted key=value text form.
+pub fn keymap_config_as_text(cfg: &KeymapConfig) -> String {
+    format!("preset={}\n", cfg.preset.id())
+}
+
+/// Parse the persisted text form back. Unknown or malformed lines are
+/// ignored; `preset` falls back to the default on any missing or unparsable
+/// value.
+pub fn keymap_config_from_text(text: &str) -> KeymapConfig {
+    let mut preset = KeymapPreset::Default;
+    for line in text.lines() {
+        let Some((key, value)) = line.split_once('=') else {
+            continue;
+        };
+        if key.trim() == "preset" {
+            preset = KeymapPreset::parse(value);
+        }
+    }
+    KeymapConfig { preset }
+}
+
+/// Load the persisted keymap preset from `config_dir` (the shipped default
+/// when the file is missing, unreadable, or does not parse - a fresh profile).
+pub fn load_keymap_config(config_dir: &std::path::Path) -> KeymapConfig {
+    std::fs::read_to_string(keymap_config_path(config_dir))
+        .map(|text| keymap_config_from_text(&text))
+        .unwrap_or_default()
+}
+
+/// Persist the keymap preset into `config_dir`. `I/O` error propagates so the
+/// surface can report an honest refusal when the config dir is not writable;
+/// the parent directory must exist (the app bootstraps it).
+pub fn save_keymap_config(config_dir: &std::path::Path, cfg: &KeymapConfig) -> std::io::Result<()> {
+    std::fs::write(keymap_config_path(config_dir), keymap_config_as_text(cfg))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1228,5 +1325,61 @@ mod tests {
         std::fs::write(onboarding_config_path(&dir), "guide=yes\nstep=2\n").expect("write junk");
         assert_eq!(load_onboarding_config(&dir), OnboardingConfig::default());
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    // ---------------------------------------------------------------------
+    // KEYMAP-PARITY UI-KEYMAP-PRESET: the keymap-preset record round-trips
+    // through text and a "restart" (save then fresh load), a fresh profile
+    // (no file) is the shipped default keymap, and an unknown/blank preset
+    // token falls back to default instead of guessing.
+    // ---------------------------------------------------------------------
+
+    #[test]
+    fn keymap_config_fresh_profile_is_shipped_default() {
+        let dir = prefs_scratch("keymap-fresh");
+        assert_eq!(load_keymap_config(&dir), KeymapConfig::default());
+        assert_eq!(KeymapConfig::default().preset, KeymapPreset::Default);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn keymap_config_round_trips_through_text_and_file() {
+        let solidworks = KeymapConfig {
+            preset: KeymapPreset::SolidWorks,
+        };
+        assert_eq!(keymap_config_as_text(&solidworks), "preset=solidworks\n");
+        assert_eq!(
+            keymap_config_from_text(&keymap_config_as_text(&solidworks)),
+            solidworks,
+            "text round trip"
+        );
+
+        let dir = prefs_scratch("keymap-roundtrip");
+        save_keymap_config(&dir, &solidworks).expect("save keymap preset");
+        assert_eq!(
+            load_keymap_config(&dir),
+            solidworks,
+            "persisted keymap preset reloads (a restart sees the SolidWorks preset)"
+        );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn keymap_config_unknown_or_malformed_falls_back_to_default() {
+        // Unknown preset id -> default (never guess, never panic).
+        assert_eq!(
+            keymap_config_from_text("preset=banana\n").preset,
+            KeymapPreset::Default
+        );
+        // Unknown lines are ignored; no preset line stays default.
+        assert_eq!(
+            keymap_config_from_text("bogus=nonsense\n").preset,
+            KeymapPreset::Default
+        );
+        // The default record serialises stably and reparses identically.
+        assert_eq!(
+            keymap_config_from_text(&keymap_config_as_text(&KeymapConfig::default())),
+            KeymapConfig::default()
+        );
     }
 }

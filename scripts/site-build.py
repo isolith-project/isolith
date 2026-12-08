@@ -52,6 +52,7 @@ PUBLIC_PAGES = [
     "format-matrix.html",
     "editor.html",
     "parity-scoreboard.html",
+    "keymap-guide.html",
     "what-it-does-not-do.html",
     "download.html",
     "downloads.html",

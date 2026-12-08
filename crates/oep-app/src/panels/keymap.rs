@@ -227,7 +227,28 @@ fn pointer_name(button: egui::PointerButton) -> &'static str {
 /// filtered to commands active here, grouped by surface in a stable order.
 /// This is the single derivation: the overlay renderer, the footer line and
 /// the anti-drift test all call it, so they can never disagree.
+///
+/// (KEYMAP-PARITY) This is the DEFAULT-preset derivation - the shipped keymap.
+/// The runtime overlay/footer call [`key_rows_for_preset`] with the live
+/// preset, and the default (no preset on) is exactly these rows, so the
+/// shipped keymap is untouched and a reset restores it byte for byte.
+/// `dead_code` in the binary build: the runtime uses the preset-aware form;
+/// the anti-drift suite exercises this default form directly (the same
+/// pattern as every panel oracle).
+#[allow(dead_code)]
 pub fn key_rows(context: Context) -> Vec<SurfaceGroup> {
+    key_rows_for_preset(context, crate::app::panels::settings::KeymapPreset::Default)
+}
+
+/// The overlay/footer rows for a context under the ACTIVE keymap preset: the
+/// default preset renders [`key_rows`] exactly; the SolidWorks preset renders
+/// the parallel table through the same surface grouping and context gating,
+/// so a SolidWorks-trained user sees their familiar keys resolving to the
+/// same registered commands (and never a key that is not active here).
+pub fn key_rows_for_preset(
+    context: Context,
+    preset: crate::app::panels::settings::KeymapPreset,
+) -> Vec<SurfaceGroup> {
     let order = [
         "Edit", "View", "Sketch", "Assembly", "File", "Inspect", "Session", "Help",
     ];
@@ -239,7 +260,7 @@ pub fn key_rows(context: Context) -> Vec<SurfaceGroup> {
         })
         .collect();
 
-    for binding in crate::app::input::all_bindings() {
+    for binding in crate::app::input::all_bindings_for_preset(preset) {
         if !binding_active_in(context, binding.token) {
             continue;
         }
@@ -272,8 +293,25 @@ pub fn key_rows(context: Context) -> Vec<SurfaceGroup> {
 /// active binding rows for that token; a token alone is never enough because
 /// one token (e.g. `sk`) is spoken by several commands. Rows are deduped by
 /// token, so a key bound twice (keyboard row + pointer row) shows once.
+///
+/// (KEYMAP-PARITY) The default here is the shipped preset; the runtime footer
+/// calls [`footer_hints_for_preset`] with the live preset so a SolidWorks
+/// user's footer shows their keys. `dead_code` in the binary build: the
+/// runtime uses the preset-aware form; the anti-drift suite exercises this
+/// default form directly.
+#[allow(dead_code)]
 pub fn footer_hints(context: Context) -> Vec<KeyRow> {
-    let active: Vec<&Binding> = crate::app::input::all_bindings()
+    footer_hints_for_preset(context, crate::app::panels::settings::KeymapPreset::Default)
+}
+
+/// The footer hint line under the ACTIVE keymap preset: default = the shipped
+/// hints, SolidWorks = the parallel table's hints through the same
+/// registry-priority + context-gate machinery.
+pub fn footer_hints_for_preset(
+    context: Context,
+    preset: crate::app::panels::settings::KeymapPreset,
+) -> Vec<KeyRow> {
+    let active: Vec<&Binding> = crate::app::input::all_bindings_for_preset(preset)
         .into_iter()
         .filter(|b| binding_active_in(context, b.token))
         .collect();
@@ -391,12 +429,14 @@ fn read_state(ctx: &egui::Context) -> KeymapState {
 fn write_state(ctx: &egui::Context, state: &KeymapState) {
     ctx.data_mut(|d| d.insert_temp(egui::Id::unique(STATE_KEY), state.clone()));
     let context = current_context(ctx);
+    let preset = crate::app::input::active_preset(ctx);
     let text = format!(
-        "open={}\ncontext={}\ngroups={}\nhints={}",
+        "open={}\npreset={}\ncontext={}\ngroups={}\nhints={}",
         u8::from(state.open),
+        preset.id(),
         context.label(),
-        key_rows(context).len(),
-        footer_hints(context).len()
+        key_rows_for_preset(context, preset).len(),
+        footer_hints_for_preset(context, preset).len()
     );
     ctx.data_mut(|d| d.insert_temp::<String>(egui::Id::unique(REPORT_KEY), text));
 }
@@ -451,6 +491,11 @@ pub fn pre_escape(ctx: &egui::Context) {
 pub fn poll(ctx: &egui::Context) {
     let state = read_state(ctx);
 
+    // Publish the report oracle every frame (the same pattern as the toolbar's
+    // strip): a test reads the current context/preset/hints after a quiet
+    // frame too, not only after a mutation.
+    write_state(ctx, &state);
+
     // Escape closes when the overlay is open (consumed here, so the palette /
     // doc panel never also see it).
     if state.open && ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Escape)) {
@@ -495,6 +540,7 @@ pub fn overlay(ctx: &egui::Context) {
         return;
     }
     let context = current_context(ctx);
+    let preset = crate::app::input::active_preset(ctx);
 
     egui::Area::new(egui::Id::unique("ui_h2_keymap_overlay"))
         .order(egui::Order::Foreground)
@@ -511,8 +557,9 @@ pub fn overlay(ctx: &egui::Context) {
                     );
                     ui.label(
                         egui::RichText::new(format!(
-                            "context: {}  -  press '?' or Esc to close",
-                            context.label()
+                            "context: {}  -  keymap preset: {}  -  press '?' or Esc to close",
+                            context.label(),
+                            preset.id()
                         ))
                         .weak(),
                     );
@@ -524,9 +571,49 @@ pub fn overlay(ctx: &egui::Context) {
                         .collect::<Vec<_>>()
                         .join(" / ");
                     ui.label(egui::RichText::new(format!("covers: {legend}")).weak());
+                    // KEYMAP-PARITY: the one-click SolidWorks keymap preset.
+                    // Default renders the shipped keymap unchanged; the
+                    // SolidWorks preset renders the parallel table. Encumbered
+                    // interactions stay off by default (the mapping doc lists
+                    // every default-off affordance with its rationale).
+                    ui.horizontal(|ui| {
+                        let active = preset;
+                        let click_default = ui
+                            .selectable_label(
+                                !matches!(active, crate::app::panels::settings::KeymapPreset::SolidWorks),
+                                "Default keymap",
+                            )
+                            .on_hover_text(
+                                "The shipped Isolith keymap (wave-B input table)",
+                            )
+                            .clicked();
+                        let click_sw = ui
+                            .selectable_label(
+                                matches!(active, crate::app::panels::settings::KeymapPreset::SolidWorks),
+                                "SolidWorks keymap",
+                            )
+                            .on_hover_text(
+                                "Map SolidWorks-muscle-memory keys onto the same Isolith commands (decision #24: workflows, never pixel layout)",
+                            )
+                            .clicked();
+                        if click_default {
+                            crate::app::input::apply_preset(
+                                ctx,
+                                crate::app::panels::settings::KeymapPreset::Default,
+                            );
+                            ui.ctx().request_repaint();
+                        }
+                        if click_sw {
+                            crate::app::input::apply_preset(
+                                ctx,
+                                crate::app::panels::settings::KeymapPreset::SolidWorks,
+                            );
+                            ui.ctx().request_repaint();
+                        }
+                    });
                     ui.add_space(6.0);
 
-                    let groups = key_rows(context);
+                    let groups = key_rows_for_preset(context, preset);
                     // One group per row (surface header + its rows); the
                     // tested fit at 1280x800 needs no scrolling for the
                     // shipped contexts (asserted by the suite).
@@ -567,10 +654,13 @@ pub fn host_button(ui: &mut egui::Ui) {
 
 /// The footer hint line for the current context, rendered into the status bar
 /// (wired from `app.rs`'s status region). Three to five keys, always active
-/// in the current context, changing as the context changes.
+/// in the current context, changing as the context changes - and following
+/// the active keymap preset (KEYMAP-PARITY: a SolidWorks preset shows the
+/// SolidWorks-muscle-memory keys resolving to the same commands).
 pub fn footer_text(ctx: &egui::Context) -> String {
     let context = current_context(ctx);
-    let hints = footer_hints(context);
+    let preset = crate::app::input::active_preset(ctx);
+    let hints = footer_hints_for_preset(context, preset);
     let line = hints
         .iter()
         .map(|r| format!("{} {}", r.key, r.label))
