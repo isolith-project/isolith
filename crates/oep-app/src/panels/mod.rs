@@ -82,6 +82,11 @@ pub mod onboarding;
 #[path = "../settings.rs"]
 pub mod settings;
 
+// UI-I18N (I18N-PILOT): shell-language catalogs, runtime switch, and
+// persistence. A panel-level module so every harness that includes app.rs
+// reaches it as `app::panels::i18n` without per-test edits.
+pub mod i18n;
+
 use eframe::egui;
 
 use oep_ui_theme::{Mode, Palette};

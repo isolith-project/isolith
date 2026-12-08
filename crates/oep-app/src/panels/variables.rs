@@ -720,7 +720,7 @@ enum Action {
 /// driven volume are published in the oracle on the same frame.
 pub fn show(ui: &mut egui::Ui, _app: &mut App) {
     let mode = theme::mode_of(ui);
-    ui.label(theme::heading(mode, "Variables").size(13.0));
+    ui.label(theme::heading(mode, crate::app::panels::i18n::t(ui.ctx(), "Variables")).size(13.0));
     ui.separator();
     ui.add_space(6.0);
 
@@ -760,9 +760,12 @@ pub fn show(ui: &mut egui::Ui, _app: &mut App) {
 
     if model.document.is_none() {
         ui.label(
-            egui::RichText::new("No variable table document")
-                .weak()
-                .italics(),
+            egui::RichText::new(crate::app::panels::i18n::t(
+                ui.ctx(),
+                "No variable table document",
+            ))
+            .weak()
+            .italics(),
         );
     } else {
         // 3. Column header.
@@ -807,7 +810,7 @@ pub fn show(ui: &mut egui::Ui, _app: &mut App) {
             let input = ui.put(
                 rects.expr,
                 egui::TextEdit::singleline(draft)
-                    .hint_text("expr")
+                    .hint_text(crate::app::panels::i18n::t(ui.ctx(), "expr"))
                     .desired_width(EXPR_W - 6.0)
                     .id(egui::Id::unique(("ui_c3_variable_row_expr", i))),
             );
@@ -858,13 +861,13 @@ pub fn show(ui: &mut egui::Ui, _app: &mut App) {
         // 5. Add form.
         let add = add_rects(region, entries.len());
         let name_edit = egui::TextEdit::singleline(&mut model.add_name)
-            .hint_text("name")
+            .hint_text(crate::app::panels::i18n::t(ui.ctx(), "name"))
             .desired_width(NAME_W - 6.0);
         let unit_edit = egui::TextEdit::singleline(&mut model.add_unit)
-            .hint_text("unit")
+            .hint_text(crate::app::panels::i18n::t(ui.ctx(), "unit"))
             .desired_width(UNIT_W - 6.0);
         let expr_edit = egui::TextEdit::singleline(&mut model.add_expr)
-            .hint_text("expr")
+            .hint_text(crate::app::panels::i18n::t(ui.ctx(), "expr"))
             .desired_width(add.expr.width() - 6.0);
         ui.put(add.name, name_edit);
         ui.put(add.unit, unit_edit);

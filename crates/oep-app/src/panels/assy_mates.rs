@@ -430,7 +430,13 @@ fn publish_report(ctx: &egui::Context, model: &super::AssemModel, st: &MateUi) {
 pub fn show(ui: &mut egui::Ui, app: &mut App, model: &mut super::AssemModel) {
     let _ = app;
     ui.separator();
-    ui.label(theme::heading(theme::mode_of(ui), "Mates").size(13.0));
+    ui.label(
+        theme::heading(
+            theme::mode_of(ui),
+            crate::app::panels::i18n::t(ui.ctx(), "Mates"),
+        )
+        .size(13.0),
+    );
 
     let mut st = read_state(ui.ctx());
     let instances = instance_ids(model);
@@ -577,7 +583,13 @@ pub fn show(ui: &mut egui::Ui, app: &mut App, model: &mut super::AssemModel) {
                     .inner_margin(egui::Margin::same(8))
                     .show(ui, |ui| {
                         ui.set_width(220.0);
-                        ui.label(theme::heading(theme::mode_of(ui), "No mates yet").size(12.0));
+                        ui.label(
+                            theme::heading(
+                                theme::mode_of(ui),
+                                crate::app::panels::i18n::t(ui.ctx(), "No mates yet"),
+                            )
+                            .size(12.0),
+                        );
                         ui.label(
                             egui::RichText::new(
                                 "A mate constrains two parts to move together. Pick an A part \
@@ -597,7 +609,7 @@ pub fn show(ui: &mut egui::Ui, app: &mut App, model: &mut super::AssemModel) {
                             pending_edit_index = Some(i);
                         }
                     } else {
-                        ui.label("editing");
+                        ui.label(crate::app::panels::i18n::t(ui.ctx(), "editing"));
                     }
                     if ui.button(format!("Delete {i}")).clicked() {
                         delete_index = Some(i);
@@ -607,7 +619,7 @@ pub fn show(ui: &mut egui::Ui, app: &mut App, model: &mut super::AssemModel) {
 
             // --- component drag: dragging re-solves and reports dof honestly ---
             ui.horizontal_wrapped(|ui| {
-                ui.label("drag:");
+                ui.label(crate::app::panels::i18n::t(ui.ctx(), "drag:"));
                 for id in &instances {
                     let response =
                         ui.add(egui::Label::new(format!("drag {id}")).sense(egui::Sense::drag()));

@@ -33,6 +33,13 @@ browser with no external assets.
                           docs/keymap-parity.md, the same machine output); all
                           three stay byte-identical to a fresh generation
                           (drift-guarded by tests/test_keymap_parity.py)
+    translations-guide.html  (I18N-PILOT) the contributor-facing guide to the
+                          shell-language catalogs: how the TSV catalogs in
+                          i18n/ work, how a non-Rust contributor adds a
+                          language from a fork, and where English stays English
+                          (engine messages). Mirrors docs/contributing/translations.md.
+                          Registered so it ships on the published site and
+                          passes the air-gap check.
     viewer.html           GENERATED from docs-site/viewer.template.html by
                           scripts/build-web-viewer.sh (WEB-VIEWER-SPIKE): ONE
                           self-contained local STL viewer (wasm embedded,

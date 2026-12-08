@@ -553,7 +553,7 @@ pub fn overlay(ctx: &egui::Context) {
                 ui.set_max_height(ui.ctx().viewport_rect().height() * 0.78);
                 ui.with_layout(egui::Layout::top_down(egui::Align::Min), |ui| {
                     ui.label(
-                        crate::theme::heading(crate::theme::mode_of(ui), "Keyboard map").size(15.0),
+                        crate::theme::heading(crate::theme::mode_of(ui), crate::app::panels::i18n::t(ui.ctx(), "Keyboard map")).size(15.0),
                     );
                     ui.label(
                         egui::RichText::new(format!(
@@ -647,7 +647,10 @@ pub fn overlay(ctx: &egui::Context) {
 /// same opener the key provides. A plain labelled button (its text is its
 /// accessible name), so the UI-H1 naming audit stays green.
 pub fn host_button(ui: &mut egui::Ui) {
-    if ui.button("Keys (?)").clicked() {
+    if ui
+        .button(crate::app::panels::i18n::t(ui.ctx(), "Keys (?)"))
+        .clicked()
+    {
         open(ui.ctx());
     }
 }

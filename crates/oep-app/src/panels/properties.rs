@@ -175,7 +175,7 @@ fn write_oracle(ctx: &egui::Context, panel: &dimensions::DimensionPanel, draft: 
 /// rects); the rest stays the A4-style panel content.
 pub fn show(ui: &mut egui::Ui, _app: &mut App) {
     let mode = theme::mode_of(ui);
-    ui.label(theme::heading(mode, "Properties").size(13.0));
+    ui.label(theme::heading(mode, crate::app::panels::i18n::t(ui.ctx(), "Properties")).size(13.0));
     ui.separator();
     ui.add_space(6.0);
 
@@ -198,7 +198,9 @@ pub fn show(ui: &mut egui::Ui, _app: &mut App) {
 
     // Place dimension: measure the last committed line through the engine and
     // drive the model immediately.
-    let button = egui::Button::new(egui::RichText::new("Place dimension").size(12.0));
+    let button = egui::Button::new(
+        egui::RichText::new(crate::app::panels::i18n::t(ui.ctx(), "Place dimension")).size(12.0),
+    );
     let placed = ui.put(rects.place, button).clicked();
     if placed && has_line {
         let (next, _msg) = dimensions::place(panel, &sketch_report);
@@ -222,13 +224,15 @@ pub fn show(ui: &mut egui::Ui, _app: &mut App) {
         let expr_response = ui.put(
             rects.expr,
             egui::TextEdit::singleline(&mut draft)
-                .hint_text("e.g. width*1.5")
+                .hint_text(crate::app::panels::i18n::t(ui.ctx(), "e.g. width*1.5"))
                 .desired_width(EXPR_SIZE.x - 6.0),
         );
         let apply = ui
             .put(
                 rects.apply,
-                egui::Button::new(egui::RichText::new("Apply").size(12.0)),
+                egui::Button::new(
+                    egui::RichText::new(crate::app::panels::i18n::t(ui.ctx(), "Apply")).size(12.0),
+                ),
             )
             .clicked();
         let submitted = expr_response.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
@@ -712,9 +716,12 @@ pub fn c2_parameter_editor(ui: &mut egui::Ui, _app: &mut App) {
     if panel.selected.is_empty() {
         ui.add_space(18.0);
         ui.label(
-            egui::RichText::new("Select a feature to edit its parameters")
-                .weak()
-                .italics(),
+            egui::RichText::new(crate::app::panels::i18n::t(
+                ui.ctx(),
+                "Select a feature to edit its parameters",
+            ))
+            .weak()
+            .italics(),
         );
     } else if !editable {
         ui.add_space(18.0);
@@ -725,7 +732,13 @@ pub fn c2_parameter_editor(ui: &mut egui::Ui, _app: &mut App) {
         );
     } else {
         ui.add_space(10.0);
-        ui.label(theme::heading(theme::mode_of(ui), "Feature parameters").size(12.0));
+        ui.label(
+            theme::heading(
+                theme::mode_of(ui),
+                crate::app::panels::i18n::t(ui.ctx(), "Feature parameters"),
+            )
+            .size(12.0),
+        );
         ui.separator();
         ui.add_space(4.0);
 
@@ -774,11 +787,15 @@ pub fn c2_parameter_editor(ui: &mut egui::Ui, _app: &mut App) {
 
         let apply = ui.put(
             rects.apply,
-            egui::Button::new(egui::RichText::new("Apply").size(11.0)),
+            egui::Button::new(
+                egui::RichText::new(crate::app::panels::i18n::t(ui.ctx(), "Apply")).size(11.0),
+            ),
         );
         let cancel = ui.put(
             rects.cancel,
-            egui::Button::new(egui::RichText::new("Cancel").size(11.0)),
+            egui::Button::new(
+                egui::RichText::new(crate::app::panels::i18n::t(ui.ctx(), "Cancel")).size(11.0),
+            ),
         );
 
         let edited = d.changed() || a.changed() || dir.changed() || s.changed();

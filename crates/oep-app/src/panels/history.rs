@@ -797,7 +797,10 @@ fn overlay(ctx: &egui::Context, state: &mut HistoryState) {
                 ui.set_width(HISTORY_WIDTH);
                 ui.with_layout(egui::Layout::top_down(egui::Align::Min), |ui| {
                     ui.horizontal(|ui| {
-                        ui.label(theme::heading(theme::mode_of(ui), "History"));
+                        ui.label(theme::heading(
+                            theme::mode_of(ui),
+                            crate::app::panels::i18n::t(ui.ctx(), "History"),
+                        ));
                         ui.separator();
                         let conn = if state.address.is_empty() {
                             "no vault connected".to_string()
@@ -837,7 +840,10 @@ fn overlay(ctx: &egui::Context, state: &mut HistoryState) {
                             .show(ui, |ui| {
                                 ui.label(egui::RichText::new(&err).monospace().color(p.danger));
                                 ui.add_space(4.0);
-                                if ui.button("Dismiss").clicked() {
+                                if ui
+                                    .button(crate::app::panels::i18n::t(ui.ctx(), "Dismiss"))
+                                    .clicked()
+                                {
                                     clicks.dismiss = true;
                                 }
                             });
@@ -848,11 +854,15 @@ fn overlay(ctx: &egui::Context, state: &mut HistoryState) {
                     // vault item" - pick any catalogue item, default the open
                     // working doc. ----
                     ui.horizontal(|ui| {
-                        ui.label("item:");
+                        ui.label(crate::app::panels::i18n::t(ui.ctx(), "item:"));
                         ui.scope_builder(egui::UiBuilder::new().id_salt(ITEM_CHIP_ROW_ID), |ui| {
                             if state.items.is_empty() {
                                 ui.label(
-                                    egui::RichText::new("(connect through the Vault panel)").weak(),
+                                    egui::RichText::new(crate::app::panels::i18n::t(
+                                        ui.ctx(),
+                                        "(connect through the Vault panel)",
+                                    ))
+                                    .weak(),
                                 );
                             }
                             let items = state.items.clone();
@@ -866,7 +876,10 @@ fn overlay(ctx: &egui::Context, state: &mut HistoryState) {
                     });
                     ui.horizontal(|ui| {
                         ui.label(egui::RichText::new(format!("showing: {}", state.item)).weak());
-                        if ui.button("Refresh").clicked() {
+                        if ui
+                            .button(crate::app::panels::i18n::t(ui.ctx(), "Refresh"))
+                            .clicked()
+                        {
                             clicks.refresh = true;
                         }
                     });
@@ -919,8 +932,13 @@ fn overlay(ctx: &egui::Context, state: &mut HistoryState) {
                                             .add_sized(
                                                 [240.0, 24.0],
                                                 egui::Button::new(
-                                                    egui::RichText::new("Open the Vault panel")
-                                                        .size(11.0),
+                                                    egui::RichText::new(
+                                                        crate::app::panels::i18n::t(
+                                                            ui.ctx(),
+                                                            "Open the Vault panel",
+                                                        ),
+                                                    )
+                                                    .size(11.0),
                                                 ),
                                             )
                                             .on_hover_text(
@@ -1079,7 +1097,10 @@ fn restore_confirmation(ui: &mut egui::Ui, state: &HistoryState, clicks: &mut Ov
         .inner_margin(egui::Margin::same(8))
         .show(ui, |ui| {
             ui.set_width(HISTORY_WIDTH - 20.0);
-            ui.label(theme::heading(theme::mode_of(ui), "Restore confirmation"));
+            ui.label(theme::heading(
+                theme::mode_of(ui),
+                crate::app::panels::i18n::t(ui.ctx(), "Restore confirmation"),
+            ));
             ui.add_space(4.0);
             ui.label(
                 egui::RichText::new(format!(
@@ -1093,10 +1114,16 @@ fn restore_confirmation(ui: &mut egui::Ui, state: &HistoryState, clicks: &mut Ov
             );
             ui.add_space(6.0);
             ui.horizontal(|ui| {
-                if ui.button("Confirm restore").clicked() {
+                if ui
+                    .button(crate::app::panels::i18n::t(ui.ctx(), "Confirm restore"))
+                    .clicked()
+                {
                     clicks.confirm_restore = true;
                 }
-                if ui.button("Cancel").clicked() {
+                if ui
+                    .button(crate::app::panels::i18n::t(ui.ctx(), "Cancel"))
+                    .clicked()
+                {
                     clicks.cancel_restore = true;
                 }
             });

@@ -871,10 +871,14 @@ pub fn draw(ctx: &egui::Context, viewport: egui::Rect) {
                     egui::FontId::proportional(9.0),
                     p.text_muted,
                 );
-                let btn =
-                    egui::Button::new(egui::RichText::new("Export STEP").size(11.0)).min_size(
-                        egui::vec2(rects.export_step.width(), rects.export_step.height()),
-                    );
+                let btn = egui::Button::new(
+                    egui::RichText::new(crate::app::panels::i18n::t(ui.ctx(), "Export STEP"))
+                        .size(11.0),
+                )
+                .min_size(egui::vec2(
+                    rects.export_step.width(),
+                    rects.export_step.height(),
+                ));
                 let resp = ui.put(rects.export_step, btn);
                 if resp.clicked() {
                     run_action(ui.ctx(), DialogAction::Export);
@@ -882,8 +886,11 @@ pub fn draw(ctx: &egui::Context, viewport: egui::Rect) {
                     ui.ctx().request_repaint();
                 }
             } else if state.dialog.is_none() && in_sketch_mode(ctx) {
-                let btn = egui::Button::new(egui::RichText::new("Finish sketch").size(11.0))
-                    .min_size(egui::vec2(rects.finish.width(), rects.finish.height()));
+                let btn = egui::Button::new(
+                    egui::RichText::new(crate::app::panels::i18n::t(ui.ctx(), "Finish sketch"))
+                        .size(11.0),
+                )
+                .min_size(egui::vec2(rects.finish.width(), rects.finish.height()));
                 let resp = ui.put(rects.finish, btn);
                 if resp.clicked() {
                     run_action(ui.ctx(), DialogAction::Open);
@@ -994,7 +1001,9 @@ pub fn draw(ctx: &egui::Context, viewport: egui::Rect) {
                 }
 
                 // Apply / Cancel.
-                let apply = egui::Button::new(egui::RichText::new("Apply").size(11.0));
+                let apply = egui::Button::new(
+                    egui::RichText::new(crate::app::panels::i18n::t(ui.ctx(), "Apply")).size(11.0),
+                );
                 let apply_resp = ui.put(d.apply, apply);
                 if apply_resp.clicked() {
                     run_action(ui.ctx(), DialogAction::Apply);
@@ -1002,7 +1011,10 @@ pub fn draw(ctx: &egui::Context, viewport: egui::Rect) {
                 }
                 let cancel_resp = ui.put(
                     d.cancel,
-                    egui::Button::new(egui::RichText::new("Cancel").size(11.0)),
+                    egui::Button::new(
+                        egui::RichText::new(crate::app::panels::i18n::t(ui.ctx(), "Cancel"))
+                            .size(11.0),
+                    ),
                 );
                 if cancel_resp.clicked() {
                     run_action(ui.ctx(), DialogAction::Cancel);

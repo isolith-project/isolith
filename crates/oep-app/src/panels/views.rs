@@ -500,7 +500,13 @@ fn place_detail(st: &mut ViewsUi) {
 pub fn show(ui: &mut egui::Ui, app: &mut App, model: &mut super::SheetModel) {
     let _ = app;
     ui.separator();
-    ui.label(theme::heading(theme::mode_of(ui), "Views").size(13.0));
+    ui.label(
+        theme::heading(
+            theme::mode_of(ui),
+            crate::app::panels::i18n::t(ui.ctx(), "Views"),
+        )
+        .size(13.0),
+    );
 
     let mut st = read_state(ui.ctx());
     let (sheet_w, sheet_h, projection) = sheet_geometry(model);
@@ -510,23 +516,44 @@ pub fn show(ui: &mut egui::Ui, app: &mut App, model: &mut super::SheetModel) {
 
     // ---- Placement tools ---------------------------------------------------
     ui.horizontal_wrapped(|ui| {
-        if ui.button("Place base front").clicked() {
+        if ui
+            .button(crate::app::panels::i18n::t(ui.ctx(), "Place base front"))
+            .clicked()
+        {
             place_base(&mut st, ViewKind::Front, sheet_w, sheet_h);
             st.last = Some("placed base Front".to_string());
         }
-        if ui.button("Place projected top").clicked() {
+        if ui
+            .button(crate::app::panels::i18n::t(ui.ctx(), "Place projected top"))
+            .clicked()
+        {
             place_projected(&mut st, ViewKind::Top, projection);
         }
-        if ui.button("Place projected right").clicked() {
+        if ui
+            .button(crate::app::panels::i18n::t(
+                ui.ctx(),
+                "Place projected right",
+            ))
+            .clicked()
+        {
             place_projected(&mut st, ViewKind::Right, projection);
         }
-        if ui.button("Place section").clicked() {
+        if ui
+            .button(crate::app::panels::i18n::t(ui.ctx(), "Place section"))
+            .clicked()
+        {
             place_section(&mut st);
         }
-        if ui.button("Place detail").clicked() {
+        if ui
+            .button(crate::app::panels::i18n::t(ui.ctx(), "Place detail"))
+            .clicked()
+        {
             place_detail(&mut st);
         }
-        if ui.button("Clear views").clicked() {
+        if ui
+            .button(crate::app::panels::i18n::t(ui.ctx(), "Clear views"))
+            .clicked()
+        {
             st = ViewsUi::default();
         }
     });

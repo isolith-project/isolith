@@ -1508,7 +1508,10 @@ fn overlay(ctx: &egui::Context, state: &mut VaultState) {
                 ui.set_width(OVERLAY_WIDTH);
                 ui.with_layout(egui::Layout::top_down(egui::Align::Min), |ui| {
                     ui.horizontal(|ui| {
-                        ui.label(theme::heading(theme::mode_of(ui), "Vault"));
+                        ui.label(theme::heading(
+                            theme::mode_of(ui),
+                            crate::app::panels::i18n::t(ui.ctx(), "Vault"),
+                        ));
                         ui.separator();
                         ui.label(egui::RichText::new(state.connection_label()).monospace());
                     });
@@ -1530,8 +1533,14 @@ fn overlay(ctx: &egui::Context, state: &mut VaultState) {
                             .show(ui, |ui| {
                                 ui.set_width(OVERLAY_WIDTH - 24.0);
                                 ui.label(
-                                    theme::heading(theme::mode_of(ui), "No vault configured")
-                                        .size(13.0),
+                                    theme::heading(
+                                        theme::mode_of(ui),
+                                        crate::app::panels::i18n::t(
+                                            ui.ctx(),
+                                            "No vault configured",
+                                        ),
+                                    )
+                                    .size(13.0),
                                 );
                                 ui.label(
                                     egui::RichText::new(
@@ -1547,7 +1556,11 @@ fn overlay(ctx: &egui::Context, state: &mut VaultState) {
                                     .add_sized(
                                         [260.0, 26.0],
                                         egui::Button::new(
-                                            egui::RichText::new("Create a local vault").size(12.0),
+                                            egui::RichText::new(crate::app::panels::i18n::t(
+                                                ui.ctx(),
+                                                "Create a local vault",
+                                            ))
+                                            .size(12.0),
                                         ),
                                     )
                                     .on_hover_text(
@@ -1565,14 +1578,23 @@ fn overlay(ctx: &egui::Context, state: &mut VaultState) {
                     ui.horizontal(|ui| {
                         let edit = egui::TextEdit::singleline(&mut state.address_input)
                             .id(egui::Id::unique(ADDRESS_ID))
-                            .hint_text("http://host:port (shared) or a local path (single user)")
+                            .hint_text(crate::app::panels::i18n::t(
+                                ui.ctx(),
+                                "http://host:port (shared) or a local path (single user)",
+                            ))
                             .desired_width(340.0)
                             .margin(egui::vec2(6.0, 4.0));
                         let _ = ui.add(edit);
-                        if ui.button("Connect").clicked() {
+                        if ui
+                            .button(crate::app::panels::i18n::t(ui.ctx(), "Connect"))
+                            .clicked()
+                        {
                             clicks.connect = true;
                         }
-                        if ui.button("Refresh").clicked() {
+                        if ui
+                            .button(crate::app::panels::i18n::t(ui.ctx(), "Refresh"))
+                            .clicked()
+                        {
                             clicks.refresh = true;
                         }
                     });
@@ -1580,11 +1602,26 @@ fn overlay(ctx: &egui::Context, state: &mut VaultState) {
 
                     // ---- The local-vault actions ----
                     ui.horizontal(|ui| {
-                        ui.label(egui::RichText::new("Local vault:").weak());
-                        if ui.button("Use a local vault").clicked() {
+                        ui.label(
+                            egui::RichText::new(crate::app::panels::i18n::t(
+                                ui.ctx(),
+                                "Local vault:",
+                            ))
+                            .weak(),
+                        );
+                        if ui
+                            .button(crate::app::panels::i18n::t(ui.ctx(), "Use a local vault"))
+                            .clicked()
+                        {
                             clicks.use_local = true;
                         }
-                        if ui.button("Create a local vault").clicked() {
+                        if ui
+                            .button(crate::app::panels::i18n::t(
+                                ui.ctx(),
+                                "Create a local vault",
+                            ))
+                            .clicked()
+                        {
                             clicks.create_local = true;
                         }
                         ui.label(
@@ -1609,7 +1646,10 @@ fn overlay(ctx: &egui::Context, state: &mut VaultState) {
                             .show(ui, |ui| {
                                 ui.label(egui::RichText::new(&err).monospace().color(p.danger));
                                 ui.add_space(4.0);
-                                if ui.button("Dismiss").clicked() {
+                                if ui
+                                    .button(crate::app::panels::i18n::t(ui.ctx(), "Dismiss"))
+                                    .clicked()
+                                {
                                     clicks.dismiss = true;
                                 }
                             });
@@ -1692,7 +1732,10 @@ fn overlay(ctx: &egui::Context, state: &mut VaultState) {
                     if let Some(w) = state.working.clone() {
                         ui.add_space(6.0);
                         ui.separator();
-                        ui.label(theme::heading(theme::mode_of(ui), "Open document"));
+                        ui.label(theme::heading(
+                            theme::mode_of(ui),
+                            crate::app::panels::i18n::t(ui.ctx(), "Open document"),
+                        ));
                         ui.label(
                             egui::RichText::new(format!(
                                 "{} rev {} - from {}\nfile {} - hash {}",
@@ -1702,13 +1745,16 @@ fn overlay(ctx: &egui::Context, state: &mut VaultState) {
                             .small(),
                         );
                         ui.horizontal(|ui| {
-                            ui.label("part name:");
+                            ui.label(crate::app::panels::i18n::t(ui.ctx(), "part name:"));
                             let edit = egui::TextEdit::singleline(&mut state.edit_pending)
                                 .id(egui::Id::unique(EDIT_ID))
                                 .desired_width(220.0)
                                 .margin(egui::vec2(6.0, 4.0));
                             let _ = ui.add(edit);
-                            if ui.button("Apply edit").clicked() {
+                            if ui
+                                .button(crate::app::panels::i18n::t(ui.ctx(), "Apply edit"))
+                                .clicked()
+                            {
                                 clicks.apply_edit = true;
                             }
                         });
@@ -1721,7 +1767,10 @@ fn overlay(ctx: &egui::Context, state: &mut VaultState) {
                                 })
                                 .weak(),
                             );
-                            if ui.button("Check in").clicked() {
+                            if ui
+                                .button(crate::app::panels::i18n::t(ui.ctx(), "Check in"))
+                                .clicked()
+                            {
                                 clicks.checkin = true;
                             }
                         });

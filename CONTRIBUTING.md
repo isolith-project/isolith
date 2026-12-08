@@ -93,6 +93,15 @@ The exact path from a fresh clone to a green pull request, end to end:
 
 3. Name the branch `task/<slug-lowercase-hyphens>` with a short unique suffix,
    for example `task/cgr-header-1015a`. One worktree, one branch, one task.
+
+   A translation contribution needs no Rust at all: it is one TSV file in the
+   `i18n/` directory. `docs/contributing/translations.md` (also on the public
+   docs site as `translations-guide.html`) walks the whole path - copy the
+   English reference, translate the second column, run
+   `python3 scripts/extract-i18n.py --check`, and let CI prove the catalog
+   covers every shell string (a translation can never be merged with silent
+   fallback holes).
+
 4. Write your change with discipline (see below), run the checks, and commit
    with `git commit -s` so the DCO line is present:
 
@@ -257,12 +266,19 @@ whose license does not allow contribution here.
 
 ## Change log
 
-- 1.4.0 (2026-12-07): added the exact clone-to-green path (CONTRIB-FAST-LANE).
-  PRs now run the contributor fast lane (fmt, clippy and targeted tests for the
-  touched crates via scripts/ci/touched-crates.sh) so a first result lands in
-  minutes; the full workspace matrix and full quality gate still run on merge
-  and nightly. Documented the public GitHub origin path for clone, worktree,
-  DCO sign-off and push; the internal Gitea mirror is unchanged.
+- 1.4.0 (2026-12-07): the contribution path now has both a fast lane and a
+  no-Rust lane. CONTRIB-FAST-LANE: PRs run the contributor fast lane (fmt,
+  clippy and targeted tests for the touched crates via
+  scripts/ci/touched-crates.sh) so a first result lands in minutes; the full
+  workspace matrix and full quality gate still run on merge and nightly.
+  Documented the public GitHub origin path for clone, worktree, DCO sign-off
+  and push; the internal Gitea mirror is unchanged. I18N-PILOT: the shell's
+  user-facing strings are extracted into TSV catalogs in `i18n/` (English
+  reference + per-language files); the pilot language is German at 100%
+  coverage of the extracted shell strings. A translation is one TSV file, and
+  the whole workflow is `docs/contributing/translations.md` (published as
+  `docs-site/translations-guide.html`). The language switch lives in the
+   Preferences overlay and persists across a restart (`lang.conf`).
 - 1.3.0 (2026-10-27): added the contributor build path (CONTRIBUTOR-BUILD-PATH).
   The whole gate is now one command (`cargo xtask ci`, defined in
   `docs/contributing/build.md`), and the gate now also lints/formats the

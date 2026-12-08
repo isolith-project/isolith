@@ -857,7 +857,10 @@ fn recovery_modal(
     let mut choice: Option<bool> = None;
     egui::Modal::new(egui::Id::unique("ui_g3_recovery_offer")).show(ctx, |ui| {
         ui.set_width(520.0);
-        ui.label(theme::heading(theme::mode_of(ui), "Recover unsaved work"));
+        ui.label(theme::heading(
+            theme::mode_of(ui),
+            crate::app::panels::i18n::t(ui.ctx(), "Recover unsaved work"),
+        ));
         ui.add_space(4.0);
         ui.label(format!(
             "The last session ended before '{}' was checked in.",
@@ -873,10 +876,16 @@ fn recovery_modal(
         );
         ui.add_space(8.0);
         ui.horizontal(|ui| {
-            if ui.button("Restore").clicked() {
+            if ui
+                .button(crate::app::panels::i18n::t(ui.ctx(), "Restore"))
+                .clicked()
+            {
                 choice = Some(true);
             }
-            if ui.button("Discard").clicked() {
+            if ui
+                .button(crate::app::panels::i18n::t(ui.ctx(), "Discard"))
+                .clicked()
+            {
                 choice = Some(false);
             }
         });
@@ -958,7 +967,10 @@ fn close_guard_modal(ctx: &egui::Context, config_dir: &Path, st: &mut AutosaveSt
     let mut action: Option<&'static str> = None;
     egui::Modal::new(egui::Id::unique("ui_g3_close_guard")).show(ctx, |ui| {
         ui.set_width(520.0);
-        ui.label(theme::heading(theme::mode_of(ui), "Unsaved work"));
+        ui.label(theme::heading(
+            theme::mode_of(ui),
+            crate::app::panels::i18n::t(ui.ctx(), "Unsaved work"),
+        ));
         ui.add_space(4.0);
         ui.label(format!(
             "You have unsaved changes in the open document '{doc}'."
@@ -969,13 +981,22 @@ fn close_guard_modal(ctx: &egui::Context, config_dir: &Path, st: &mut AutosaveSt
         );
         ui.add_space(8.0);
         ui.horizontal(|ui| {
-            if ui.button("Save").clicked() {
+            if ui
+                .button(crate::app::panels::i18n::t(ui.ctx(), "Save"))
+                .clicked()
+            {
                 action = Some("save");
             }
-            if ui.button("Discard").clicked() {
+            if ui
+                .button(crate::app::panels::i18n::t(ui.ctx(), "Discard"))
+                .clicked()
+            {
                 action = Some("discard");
             }
-            if ui.button("Cancel").clicked() {
+            if ui
+                .button(crate::app::panels::i18n::t(ui.ctx(), "Cancel"))
+                .clicked()
+            {
                 action = Some("cancel");
             }
         });

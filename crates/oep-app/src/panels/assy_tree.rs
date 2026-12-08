@@ -284,7 +284,13 @@ impl AssyAction {
 /// Render the assembly tree panel content inside its already-positioned
 /// region (the nested lower portion of the model-tree column).
 pub fn show(ui: &mut egui::Ui, app: &mut App) {
-    ui.label(theme::heading(theme::mode_of(ui), "Assembly Tree").size(13.0));
+    ui.label(
+        theme::heading(
+            theme::mode_of(ui),
+            crate::app::panels::i18n::t(ui.ctx(), "Assembly Tree"),
+        )
+        .size(13.0),
+    );
     ui.separator();
     ui.add_space(6.0);
 
@@ -294,11 +300,18 @@ pub fn show(ui: &mut egui::Ui, app: &mut App) {
     }
 
     let Some(document) = model.document.as_ref() else {
-        ui.label(egui::RichText::new("No assembly open").weak().italics());
         ui.label(
-            egui::RichText::new("Insert two parts from the committed fixtures")
+            egui::RichText::new(crate::app::panels::i18n::t(ui.ctx(), "No assembly open"))
                 .weak()
                 .italics(),
+        );
+        ui.label(
+            egui::RichText::new(crate::app::panels::i18n::t(
+                ui.ctx(),
+                "Insert two parts from the committed fixtures",
+            ))
+            .weak()
+            .italics(),
         );
         publish_report(ui.ctx(), &model, &[]);
         write_model(ui.ctx(), &model);
@@ -369,17 +382,20 @@ pub fn show(ui: &mut egui::Ui, app: &mut App) {
             }
         } else {
             let _ = ui.add_enabled_ui(false, |ui| {
-                let _ = ui.button("Ground");
+                let _ = ui.button(crate::app::panels::i18n::t(ui.ctx(), "Ground"));
             });
             let _ = ui.add_enabled_ui(false, |ui| {
-                let _ = ui.button("Isolate");
+                let _ = ui.button(crate::app::panels::i18n::t(ui.ctx(), "Isolate"));
             });
         }
     });
     ui.label(
-        egui::RichText::new("Tab focuses a row or button · Space/Enter activates")
-            .weak()
-            .italics(),
+        egui::RichText::new(crate::app::panels::i18n::t(
+            ui.ctx(),
+            "Tab focuses a row or button · Space/Enter activates",
+        ))
+        .weak()
+        .italics(),
     );
 
     if !action.is_none() {

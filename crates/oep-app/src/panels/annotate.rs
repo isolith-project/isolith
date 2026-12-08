@@ -533,7 +533,13 @@ fn seed_annotations(ctx: &egui::Context, st: &mut AnnotateUi) {
 pub fn show(ui: &mut egui::Ui, app: &mut App, model: &mut super::SheetModel) {
     let _ = app;
     ui.separator();
-    ui.label(theme::heading(theme::mode_of(ui), "Annotate").size(13.0));
+    ui.label(
+        theme::heading(
+            theme::mode_of(ui),
+            crate::app::panels::i18n::t(ui.ctx(), "Annotate"),
+        )
+        .size(13.0),
+    );
 
     let mut st = read_state(ui.ctx());
     if !st.seeded {
@@ -545,7 +551,7 @@ pub fn show(ui: &mut egui::Ui, app: &mut App, model: &mut super::SheetModel) {
 
     // ---- Title block (read live from the document, never a second copy) ----
     ui.add_space(4.0);
-    ui.label(theme::heading(mode, "Title block").size(12.0));
+    ui.label(theme::heading(mode, crate::app::panels::i18n::t(ui.ctx(), "Title block")).size(12.0));
     ui.separator();
     if let Some(doc) = &document {
         let readout = title_block_readout(doc);
@@ -567,11 +573,11 @@ pub fn show(ui: &mut egui::Ui, app: &mut App, model: &mut super::SheetModel) {
             let field = ui
                 .add(
                     egui::TextEdit::singleline(&mut st.part_name_draft)
-                        .hint_text("part name")
+                        .hint_text(crate::app::panels::i18n::t(ui.ctx(), "part name"))
                         .desired_width(120.0),
                 )
                 .accessible_name("Part name");
-            let apply = ui.button("Edit part name");
+            let apply = ui.button(crate::app::panels::i18n::t(ui.ctx(), "Edit part name"));
             let _ = field;
             if apply.clicked() {
                 let new_name = st.part_name_draft.trim().to_string();
@@ -586,22 +592,25 @@ pub fn show(ui: &mut egui::Ui, app: &mut App, model: &mut super::SheetModel) {
         });
     } else {
         ui.label(
-            egui::RichText::new("No drawing document open")
-                .weak()
-                .italics(),
+            egui::RichText::new(crate::app::panels::i18n::t(
+                ui.ctx(),
+                "No drawing document open",
+            ))
+            .weak()
+            .italics(),
         );
     }
 
     // ---- Dimension tool ----------------------------------------------------
     ui.add_space(6.0);
-    ui.label(theme::heading(mode, "Dimension").size(12.0));
+    ui.label(theme::heading(mode, crate::app::panels::i18n::t(ui.ctx(), "Dimension")).size(12.0));
     ui.separator();
     if st.dim_placed {
         // A value editor bound to the dimension's model variable. On change we
         // re-drive through the seam: BOTH geometry and label come from the one
         // re-driven render, so they move together and agree.
         ui.horizontal(|ui| {
-            ui.label(egui::RichText::new("value:").weak().size(11.0));
+            ui.label(egui::RichText::new(crate::app::panels::i18n::t(ui.ctx(), "value:")).weak().size(11.0));
             let resp = ui.add(
                 egui::DragValue::new(&mut st.dim_value)
                     .prefix("dimension value")
@@ -643,7 +652,13 @@ pub fn show(ui: &mut egui::Ui, app: &mut App, model: &mut super::SheetModel) {
             );
         }
     } else {
-        if ui.button("Place dimension (front width)").clicked() {
+        if ui
+            .button(crate::app::panels::i18n::t(
+                ui.ctx(),
+                "Place dimension (front width)",
+            ))
+            .clicked()
+        {
             let placed_before = if let Some(doc) = model.document.clone() {
                 let driven = re_drive(&doc, 80.0);
                 driven.as_ref().and_then(dimension_numbers)
@@ -667,10 +682,19 @@ pub fn show(ui: &mut egui::Ui, app: &mut App, model: &mut super::SheetModel) {
 
     // ---- Leader + note tools ----------------------------------------------
     ui.add_space(6.0);
-    ui.label(theme::heading(mode, "Leaders & notes").size(12.0));
+    ui.label(
+        theme::heading(
+            mode,
+            crate::app::panels::i18n::t(ui.ctx(), "Leaders & notes"),
+        )
+        .size(12.0),
+    );
     ui.separator();
     ui.horizontal_wrapped(|ui| {
-        if ui.button("Add leader").clicked() {
+        if ui
+            .button(crate::app::panels::i18n::t(ui.ctx(), "Add leader"))
+            .clicked()
+        {
             let n = st.leaders.len() + 1;
             st.leaders.push(LeaderRecord {
                 id: format!("oep-leader-{n}"),
@@ -682,7 +706,10 @@ pub fn show(ui: &mut egui::Ui, app: &mut App, model: &mut super::SheetModel) {
             });
             st.last = Some(format!("added leader {n}"));
         }
-        if ui.button("Add note").clicked() {
+        if ui
+            .button(crate::app::panels::i18n::t(ui.ctx(), "Add note"))
+            .clicked()
+        {
             let n = st.notes.len() + 1;
             st.notes.push(NoteRecord {
                 id: format!("oep-note-{n}"),
@@ -692,7 +719,10 @@ pub fn show(ui: &mut egui::Ui, app: &mut App, model: &mut super::SheetModel) {
             });
             st.last = Some(format!("added note {n}"));
         }
-        if ui.small_button("Clear annotations").clicked() {
+        if ui
+            .small_button(crate::app::panels::i18n::t(ui.ctx(), "Clear annotations"))
+            .clicked()
+        {
             st.leaders.clear();
             st.notes.clear();
             st.last = Some("cleared annotations".to_string());

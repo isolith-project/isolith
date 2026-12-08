@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add a language to Isolith - Isolith</title>
+<meta name="description" content="How to add a language to Isolith without writing Rust: every shell string lives in a TSV catalog keyed by the English reference, and CI verifies the catalog covers every string. A contribution guide for translators.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><a href="index.html">Isolith</a><small>documentation</small></div>
+    
+<nav class="site">
+      <a href="index.html">Home</a>
+      <a href="getting-started.html">Getting started</a>
+      <a href="admin-guide.html">Admin guide</a>
+      <a href="format-matrix.html">Format matrix</a>
+      <a href="editor.html">Editor</a>
+      <a href="parity-scoreboard.html">Parity board</a>
+      <a href="download.html">Download</a>
+      <a href="releases.html">Releases</a>
+      <a href="license.html">License</a>
+      <a href="security.html">Security</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="kicker">Community contribution</p>
+  <h1>Add a language to Isolith</h1>
+  <p class="lead">
+    Isolith's editor shell is multilingual, and adding a language needs no
+    Rust at all. Every shell string is extracted into TSV catalogs in the
+    repo's <code>i18n/</code> directory, keyed by the English reference. You
+    translate a file, and a machine check proves the catalog covers every
+    string the shell can paint - so a half-finished translation can never be
+    merged by accident.
+  </p>
+  <p>
+    The pilot language is German (<code>de.tsv</code>) and it covers 100% of
+    the extracted shell strings. English is the reference and the fallback:
+    engine messages (kernel diagnostics, solver reports, importer text) are
+    not part of the shell catalogs and stay English by design - the shell
+    never hides a missing translation.
+  </p>
+
+  <h2>How the catalogs work</h2>
+  <p>
+    Open <code>i18n/en.tsv</code>: it is one row per shell string, and it is
+    generated from the source by <code>scripts/extract-i18n.py</code> (it is
+    never hand-edited - CI regenerates it and fails if it drifted, so a new
+    string added to the code cannot slip in silently). Each other language is
+    one more file, <code>i18n/&lt;code&gt;.tsv</code>, with the same keys and
+    one translation per row:
+  </p>
+  <pre>Save every	Speichern alle
+Status Bar	Statusleiste</pre>
+  <p>
+    The first column is always the exact English reference; the second column
+    is your translation. A row whose translation is empty or missing makes CI
+    fail, so the pilot surface never has a silent gap.
+  </p>
+
+  <h2>Add a new language (no Rust needed)</h2>
+  <ol>
+    <li>
+      Fork the repository and clone it (a translation PR touches only data
+      files and one or two docs edits - no Rust).
+    </li>
+    <li>
+      Copy <code>i18n/en.tsv</code> to <code>i18n/xx.tsv</code> where
+      <code>xx</code> is your language code (e.g. <code>fr</code>,
+      <code>es</code>, <code>pl</code>).
+    </li>
+    <li>
+      Translate every row (first column unchanged, second column in your
+      language). Use the established terms: technical formats (STEP, SVG,
+      PDF) and product names stay as-is, and use the same term for the same
+      concept everywhere (the catalogs carry no glossary - consistency is the
+      translator's job, and it is what reviewers check).
+    </li>
+    <li>
+      Run <code>python3 scripts/extract-i18n.py --check</code> locally to
+      confirm the reference is fresh, then let the new file be validated by
+      CI (<code>tests/test_i18n.py</code> checks that every English key has a
+      row in your catalog - 100% coverage, no fallback gaps on the surface).
+    </li>
+    <li>
+      Open the pull request. CI also compiles the app and runs the shell
+      language-switch acceptance, so a green PR has been proven end to end.
+      A maintainer adds the one-line language registration so the preference
+      picker offers the new language; that is the only Rust touch, and it is
+      a two-line change next to the existing <code>Lang</code> list.
+    </li>
+  </ol>
+
+  <h2>What a green PR needs</h2>
+  <p>
+    One test proves the change: the catalog-coverage pytest
+    (<code>tests/test_i18n.py</code>) runs on every PR. DCO sign-off on the
+    commit, exactly as for any other contribution (see
+    <code>docs/contributing/first-pr.md</code>). The pull-request body should
+    say which language you added and that you reviewed the terms for
+    consistency (a native speaker is preferred but not a block - the review
+    lane asks a native speaker to re-check before the language is marked
+    officially reviewed).
+  </p>
+
+  <h2>Where English stays English</h2>
+  <p>
+    The shell <em>chrome</em> - menus, toolbar, panel titles, buttons,
+    preferences, status text - is fully translated on the pilot surface.
+    Engine messages (geometry/kernel diagnostics, solver output, file-format
+    importer notes) are produced inside the geometry crates, not the shell,
+    and are deliberately left in English. The status bar and the property
+    panel may therefore show English model data or diagnostics even in a
+    non-English shell; that is a stated choice, not a gap in your catalog.
+  </p>
+
+  <h2>Questions</h2>
+  <p>
+    Ask in the community discussions linked from the repository README, or
+    on a translation good-first issue. The maintainers review translation
+    PRs quickly - the whole point is that a first contribution needs no
+    geometry background, just careful reading and consistency.
+  </p>
+
+  <p class="kicker">Also in the repo</p>
+  <p>
+    This page is mirrored as <code>docs/contributing/translations.md</code> in
+    the source tree; the catalog headers themselves state the same rules, so
+    a contributor who never opens a browser still sees the contract.
+  </p>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Isolith &middot; Open Engineering Platform &middot; <a href="https://github.com/isolith-project/isolith">github.com/isolith-project/isolith</a></p>
+  </div>
+</footer>
+</body>
+</html>

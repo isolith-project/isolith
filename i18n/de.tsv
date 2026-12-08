@@ -1,0 +1,157 @@
+# Isolith shell strings -> Deutsch (German, pilot I18N-PILOT).
+#
+# One row per key in i18n/en.tsv (the English reference): the first column is
+# the EXACT English reference, the second is the German translation. This
+# catalog covers 100% of the extracted shell strings - test_i18n.py fails on
+# any gap, so the pilot surface never falls back silently.
+#
+# Notes on the translation choices:
+# - "Isolith", file formats (STEP, SVG, PDF, oepdoc), unit symbols (mm, in)
+#   and the product's command tokens stay as-is (proper nouns / technical).
+# - Panel titles use the German CAD convention (e.g. "Baumstruktur" for the
+#   model tree, "Ansichten" for views).
+# - "Keys (?)" stays as the fixed keyboard affordance label.
+# - Engine diagnostics (kernel, solver, importer) are NOT in this catalog:
+#   they stay English and are stated as such in the shell and the guide.
+#
+# A translation needs no Rust - edit this file (or copy en.tsv to a new
+# <code>.tsv) and let CI check it. See docs/contributing/translations.md.
+
+(connect through the Vault panel)	(über das Vault-Panel verbinden)
+Action: Add sheet below	Aktion: Blatt unten hinzufügen
+Add leader	Führungslinie hinzufügen
+Add note	Notiz hinzufügen
+Add sheet	Blatt hinzufügen
+Add:	Hinzufügen:
+Annotate	Beschriften
+Apply	Übernehmen
+Apply edit	Änderung übernehmen
+Assembly Tree	Baugruppen-Baum
+Autosave interval	Autosave-Intervall
+Cancel	Abbrechen
+Check in	Einchecken
+Clear	Leeren
+Clear annotations	Beschriftungen löschen
+Clear views	Ansichten löschen
+Close Preferences	Einstellungen schließen
+Command Palette	Befehlspalette
+Command Palette Host	Befehlspalette
+Confirm	Bestätigen
+Confirm restore	Wiederherstellung bestätigen
+Connect	Verbinden
+Create a local vault	Lokales Vault erstellen
+Ctrl+O opens a STEP or .oepdoc from disk	Mit Strg+O eine STEP- oder .oepdoc-Datei öffnen
+Customise toolbar	Werkzeugleiste anpassen
+Delete	Löschen
+Diagnostics	Diagnose
+Dimension	Bemaßung
+Discard	Verwerfen
+Dismiss	Schließen
+Drafting	Zeichnung
+Edit part name	Bauteilnamen bearbeiten
+Explode	Explodieren
+Export	Exportieren
+Export PDF	Als PDF exportieren
+Export STEP	Als STEP exportieren
+Export SVG	Als SVG exportieren
+Export to	Exportieren nach
+Feature parameters	Feature-Parameter
+Finish sketch	Skizze beenden
+Ground	Festschreiben
+History	Verlauf
+Insert two parts from the committed fixtures	Zwei Teile aus den Referenzbaugruppen einfügen
+Isolate	Isolieren
+Kernel features	Kernel-Features
+Keyboard map	Tastaturbelegung
+Keys (?)	Tasten (?)
+Leaders & notes	Führungslinien & Notizen
+Light is the default (fresh profiles start light)	Hell ist die Standardeinstellung (Neuprofile starten hell)
+Loads the bundled sample part: no vault, no network.	Lädt das mitgelieferte Beispielteil: kein Vault, keine Netzwerkverbindung.
+Local vault:	Lokales Vault:
+Mates	Verknüpfungen
+Model Tree	Modellstruktur
+No assembly open	Keine Baugruppe geöffnet
+No document open	Kein Dokument geöffnet
+No drawing document open	Kein Zeichnungsdokument geöffnet
+No drawing sheet yet	Noch kein Zeichnungsblatt
+No mates yet	Noch keine Verknüpfungen
+No model open	Kein Modell geöffnet
+No recent files yet - Ctrl+S to save	Noch keine zuletzt verwendeten Dateien - mit Strg+S speichern
+No sheet to render; add a drawing sheet first.	Kein Blatt zum Rendern; zuerst ein Zeichnungsblatt hinzufügen.
+No variable table document	Kein Variablentabellen-Dokument
+No vault configured	Kein Vault konfiguriert
+Open document	Dokument öffnen
+Open the Vault panel	Vault-Panel öffnen
+Open the sample part	Beispielteil öffnen
+Orientation	Ausrichtung
+Orientation cube	Ausrichtungswürfel
+Persists enabled:false and remembers the answer	Speichert enabled:false und merkt sich die Antwort
+Place base front	Grundansicht (vorne) platzieren
+Place detail	Detailansicht platzieren
+Place dimension	Bemaßung platzieren
+Place dimension (front width)	Bemaßung platzieren (vordere Breite)
+Place projected right	Projizierte Ansicht (rechts) platzieren
+Place projected top	Projizierte Ansicht (oben) platzieren
+Place section	Schnittansicht platzieren
+Preferences	Einstellungen
+Print preview	Druckvorschau
+Properties	Eigenschaften
+Recover unsaved work	Nicht gespeicherte Arbeit wiederherstellen
+Refresh	Aktualisieren
+Remembers the answer; never asks again	Merkt sich die Antwort; fragt nie wieder
+Rename	Umbenennen
+Reset	Zurücksetzen
+Reset to shipped default	Werkseinstellung wiederherstellen
+Restore	Wiederherstellen
+Restore confirmation	Bestätigung der Wiederherstellung
+Restore the shipped default arrangement	Die Werkseinstellung der Anordnung wiederherstellen
+Roll to here	Hierher zurückspulen
+Run	Ausführen
+Save	Speichern
+Save every	Speichern alle
+Select a feature to edit its parameters	Feature auswählen, um seine Parameter zu bearbeiten
+Select a sheet to edit its properties	Blatt auswählen, um seine Eigenschaften zu bearbeiten
+Shading	Schattierung
+Sheet properties	Blatteigenschaften
+Sheet tree	Blattstruktur
+Sketch	Skizze
+Sketch layer on · Esc exits sketch	Skizzenebene aktiv · Esc verlässt die Skizze
+Status Bar	Statusleiste
+Tab focuses a row or button · Space/Enter activates	Tab fokussiert eine Zeile oder Schaltfläche · Leertaste/Enter aktiviert
+Theme	Design
+Title block	Schriftfeld
+Type to filter commands	Zum Filtern von Befehlen tippen
+Undo	Rückgängig
+Units	Einheiten
+Unroll	Aufrollen
+Unsaved work	Nicht gespeicherte Arbeit
+Update check	Update-Prüfung
+Use a local vault	Lokales Vault verwenden
+Variables	Variablen
+Vault	Vault
+View placement legality	Zulässigkeit der Ansichtsplatzierung
+Views	Ansichten
+degrees of freedom:	Freiheitsgrade:
+drag:	ziehen:
+e.g. width*1.5	z. B. Breite*1,5
+editing	Bearbeitung
+expr	Ausdruck
+http://host:port (shared) or a local path (single user)	http://host:port (freigegeben) oder ein lokaler Pfad (Einzelbenutzer)
+item:	Eintrag:
+name	Name
+new name	Neuer Name
+part name	Bauteilname
+part name:	Bauteilname:
+path:	Pfad:
+projection:	Projektion:
+scale:	Maßstab:
+size:	Größe:
+this part has no features yet	Dieses Bauteil hat noch keine Features
+unit	Einheit
+value:	Wert:
+Changes the shell strings now and persists to lang.conf. Engine messages stay English (stated in the catalogue).	Ändert die Shell-Texte sofort und speichert in lang.conf. Engine-Meldungen bleiben Englisch (im Katalog ausgewiesen).
+Deutsch swaps the shell strings (engine messages stay English)	Deutsch tauscht die Shell-Texte (Engine-Meldungen bleiben Englisch)
+English is the reference and the default	Englisch ist die Referenz und die Standardeinstellung
+Language	Sprache
+{} selected	{} ausgewählt
+units: {}	Einheiten: {}

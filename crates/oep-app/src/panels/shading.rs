@@ -185,7 +185,7 @@ pub fn draw(ctx: &egui::Context, viewport: egui::Rect) {
                 ui.set_width(rects.card.width().max(140.0));
                 ui.horizontal(|ui| {
                     ui.label(
-                        egui::RichText::new("Shading")
+                        egui::RichText::new(crate::app::panels::i18n::t(ui.ctx(), "Shading"))
                             .size(12.0)
                             .color(p.text_primary),
                     );

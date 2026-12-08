@@ -892,7 +892,7 @@ pub fn update(ui: &egui::Ui, viewport: egui::Rect, scale: f32, _app: &mut App) {
             // buttons own the bare face names; `get_by_label` in the existing
             // nav suite queries those singularly).
             ui.label(
-                egui::RichText::new("Orientation cube")
+                egui::RichText::new(crate::app::panels::i18n::t(ui.ctx(), "Orientation cube"))
                     .size(9.0)
                     .color(p.text_muted),
             );

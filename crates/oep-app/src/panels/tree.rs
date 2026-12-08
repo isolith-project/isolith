@@ -786,14 +786,24 @@ fn row_ui(ui: &mut egui::Ui, row: &Row, selected: bool) -> bool {
 
 /// Draw the model tree panel content inside its already-positioned region.
 pub fn show(ui: &mut egui::Ui, app: &mut App) {
-    ui.label(theme::heading(theme::mode_of(ui), "Model Tree").size(13.0));
+    ui.label(
+        theme::heading(
+            theme::mode_of(ui),
+            crate::app::panels::i18n::t(ui.ctx(), "Model Tree"),
+        )
+        .size(13.0),
+    );
     ui.separator();
     ui.add_space(6.0);
 
     // 1. Header: the UI-A11 truthfulness contract, kept verbatim.
     let header_open = match tree_state(ui.ctx()) {
         TreeState::Empty => {
-            ui.label(egui::RichText::new("No model open").weak().italics());
+            ui.label(
+                egui::RichText::new(crate::app::panels::i18n::t(ui.ctx(), "No model open"))
+                    .weak()
+                    .italics(),
+            );
             // UI-H5 UI-ONBOARDING: the tree's empty state also names its
             // purpose and the ONE action that fills it - open the bundled
             // sample part (offline, no vault). Additive below the locked
@@ -809,9 +819,18 @@ pub fn show(ui: &mut egui::Ui, app: &mut App) {
             if ui
                 .add_sized(
                     [200.0, 24.0],
-                    egui::Button::new(egui::RichText::new("Open the sample part").size(11.0)),
+                    egui::Button::new(
+                        egui::RichText::new(crate::app::panels::i18n::t(
+                            ui.ctx(),
+                            "Open the sample part",
+                        ))
+                        .size(11.0),
+                    ),
                 )
-                .on_hover_text("Loads the bundled sample part: no vault, no network.")
+                .on_hover_text(crate::app::panels::i18n::t(
+                    ui.ctx(),
+                    "Loads the bundled sample part: no vault, no network.",
+                ))
                 .clicked()
             {
                 super::onboarding::open_sample_part(ui.ctx());
@@ -913,10 +932,16 @@ pub fn show(ui: &mut egui::Ui, app: &mut App) {
                     .and_then(|d| d.features.iter().find(|f| f.id == sel))
                     .map(feature_suppressed)
                     .unwrap_or(false);
-                if ui.button("Rename").clicked() {
+                if ui
+                    .button(crate::app::panels::i18n::t(ui.ctx(), "Rename"))
+                    .clicked()
+                {
                     action = TreeAction::BeginRename(selected.clone().unwrap_or_default());
                 }
-                if ui.button("Delete").clicked() {
+                if ui
+                    .button(crate::app::panels::i18n::t(ui.ctx(), "Delete"))
+                    .clicked()
+                {
                     action = TreeAction::SetConfirm(selected.unwrap_or_default());
                 }
                 if sel_is_feature {
@@ -928,17 +953,29 @@ pub fn show(ui: &mut egui::Ui, app: &mut App) {
                     if ui.button(label).clicked() {
                         action = TreeAction::ToggleSuppress(!sel_suppressed);
                     }
-                    if ui.button("Roll to here").clicked() {
+                    if ui
+                        .button(crate::app::panels::i18n::t(ui.ctx(), "Roll to here"))
+                        .clicked()
+                    {
                         action = TreeAction::RollTo;
                     }
                 }
             }
             // Only offer Unroll when a roll point actually exists.
             let has_roll = model.document.as_ref().and_then(roll_point).is_some();
-            if has_roll && idle && ui.button("Unroll").clicked() {
+            if has_roll
+                && idle
+                && ui
+                    .button(crate::app::panels::i18n::t(ui.ctx(), "Unroll"))
+                    .clicked()
+            {
                 action = TreeAction::Unroll;
             }
-            if model.history.can_undo() && ui.button("Undo").clicked() {
+            if model.history.can_undo()
+                && ui
+                    .button(crate::app::panels::i18n::t(ui.ctx(), "Undo"))
+                    .clicked()
+            {
                 action = TreeAction::Undo;
             }
         });
@@ -954,15 +991,22 @@ pub fn show(ui: &mut egui::Ui, app: &mut App) {
             let mut commit = false;
             ui.horizontal_wrapped(|ui| {
                 let edit = egui::TextEdit::singleline(&mut model.rename_draft)
-                    .hint_text("new name")
+                    .hint_text(crate::app::panels::i18n::t(ui.ctx(), "new name"))
                     .desired_width(RENAME_FIELD_WIDTH)
                     .id(egui::Id::unique("ui_c1_tree_rename_field"));
                 ui.add(edit);
                 let applyable = !model.rename_draft.trim().is_empty();
-                if ui.button("Apply").clicked() && applyable {
+                if ui
+                    .button(crate::app::panels::i18n::t(ui.ctx(), "Apply"))
+                    .clicked()
+                    && applyable
+                {
                     commit = true;
                 }
-                if ui.button("Cancel").clicked() {
+                if ui
+                    .button(crate::app::panels::i18n::t(ui.ctx(), "Cancel"))
+                    .clicked()
+                {
                     action = TreeAction::CancelRename;
                 }
             });
@@ -979,10 +1023,16 @@ pub fn show(ui: &mut egui::Ui, app: &mut App) {
             if let Some(row) = label_of(&rows, &confirm_id) {
                 ui.horizontal_wrapped(|ui| {
                     ui.label(egui::RichText::new(format!("Delete {} ?", row.label)).weak());
-                    if ui.button("Confirm").clicked() {
+                    if ui
+                        .button(crate::app::panels::i18n::t(ui.ctx(), "Confirm"))
+                        .clicked()
+                    {
                         action = TreeAction::DoDelete;
                     }
-                    if ui.button("Cancel").clicked() {
+                    if ui
+                        .button(crate::app::panels::i18n::t(ui.ctx(), "Cancel"))
+                        .clicked()
+                    {
                         action = TreeAction::CancelConfirm;
                     }
                 });
@@ -997,9 +1047,12 @@ pub fn show(ui: &mut egui::Ui, app: &mut App) {
         // real state.
         ui.add_space(4.0);
         ui.label(
-            egui::RichText::new("this part has no features yet")
-                .weak()
-                .italics(),
+            egui::RichText::new(crate::app::panels::i18n::t(
+                ui.ctx(),
+                "this part has no features yet",
+            ))
+            .weak()
+            .italics(),
         );
     }
 
@@ -1131,12 +1184,18 @@ pub fn show(ui: &mut egui::Ui, app: &mut App) {
     //     verbatim for the frozen sketch_enter contract.
     if let Some(plane_label) = active_sketch_plane(ui.ctx()) {
         ui.add_space(10.0);
-        ui.label(theme::heading(theme::mode_of(ui), "Sketch"));
+        ui.label(theme::heading(
+            theme::mode_of(ui),
+            crate::app::panels::i18n::t(ui.ctx(), "Sketch"),
+        ));
         ui.label(plane_label);
         ui.label(
-            egui::RichText::new("Sketch layer on · Esc exits sketch")
-                .weak()
-                .italics(),
+            egui::RichText::new(crate::app::panels::i18n::t(
+                ui.ctx(),
+                "Sketch layer on · Esc exits sketch",
+            ))
+            .weak()
+            .italics(),
         );
     }
 }
