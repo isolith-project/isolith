@@ -32,13 +32,15 @@ SHA-256 before installing.</p>
 <tbody id="rows"><tr><td colspan="5">loading downloads.json...</td></tr></tbody>
 </table>
 <p>The desktop platform rows above are every artifact v2027.1.1 carries for a
-desktop OS: the Windows x86_64 MSI and the four Linux packages (x86_64
-AppImage + amd64 .deb, and aarch64 AppImage + arm64 .deb). Every installer
-ships the editor GUI plus the interchange CLI here. No Apple desktop
-prebuilt ships in 2027.1.1; a source build is documented in the packaging
-docs. The update-feed row is the signed update manifest, not a platform. The
-PDM server, web UI and workers are the Docker distribution, not part of this
-download.</p>
+desktop OS: the Windows x86_64 MSI, the four Linux packages (x86_64 AppImage
++ amd64 .deb, and aarch64 AppImage + arm64 .deb), and the macOS arm64
+<strong>preview</strong> build (Apple-silicon CI, not yet verified on a real
+Mac desktop - see <a href="https://github.com/isolith-project/isolith/issues/75">issue #75</a>).
+Every installer ships the editor GUI plus the interchange CLI here. The
+macOS row is a preview: the macOS server and workers are the Docker
+distribution, not part of the desktop archive. The update-feed row is the
+signed update manifest, not a platform. The PDM server, web UI and workers
+are the Docker distribution, not part of this download.</p>
 
 <h2>Two ways to run</h2>
 <p>Isolith opens a working vault two ways, unchanged from how each is deployed:</p>

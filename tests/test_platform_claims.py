@@ -156,6 +156,43 @@ def test_download_pages_are_platform_specific():
     assert "Windows" in dl and "Linux" in dl
 
 
+def test_macos_preview_row_must_keep_the_preview_qualifier():
+    """The checker must FAIL if a macOS row loses its 'preview' qualifier.
+
+    DIST-MACOS (owner decision, Option B + preview label): the macOS build is
+    a preview until a real-Mac first run is recorded in tracking issue #75;
+    removing the qualifier must require that evidence, not a code change. So a
+    downloads.json row that lists a macOS asset WITHOUT the 'preview' qualifier
+    (in the artifact name or the row flag) fails the checker, and so does a
+    download page that stops carrying the word 'preview' next to its macOS row.
+    """
+    with tempfile.TemporaryDirectory() as tmp:
+        site_copy = os.path.join(tmp, "site")
+        shutil.copytree(SITE, site_copy)
+        manifest_path = os.path.join(site_copy, "downloads.json")
+        manifest = json.loads(read(manifest_path))
+        for row in manifest["downloads"]:
+            if row["platform"] == "macos-arm64":
+                row["artifact"] = row["artifact"].replace("-preview", "")
+                row.pop("preview", None)
+        write(manifest_path,
+              json.dumps(manifest, indent=2, sort_keys=False))
+        proc = run_checker(site_copy)
+        assert proc.returncode != 0, \
+            "checker must fail when a macOS row loses its preview qualifier"
+        out = proc.stderr + proc.stdout
+        assert "preview" in out and "DIST-MACOS" in out, \
+            f"failure must name the DIST-MACOS preview rule; got: {out}"
+
+
+def test_macos_preview_qualifier_holds_on_committed_tree():
+    """The committed tree (with the macOS preview row) must PASS the checker."""
+    proc = run_checker(SITE)
+    assert proc.returncode == 0, f"committed macos preview row failed: {proc.stderr}"
+    out = proc.stderr + proc.stdout
+    assert "6 claimed platform/arch" in out or "6 assets" in out, out
+
+
 def main():
     tests = [
         test_claims_all_have_assets,
@@ -163,6 +200,8 @@ def main():
         test_checker_fails_on_false_claim,
         test_no_page_claims_a_platform_without_an_asset,
         test_download_pages_are_platform_specific,
+        test_macos_preview_row_must_keep_the_preview_qualifier,
+        test_macos_preview_qualifier_holds_on_committed_tree,
     ]
     for t in tests:
         try:

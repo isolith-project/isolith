@@ -1,0 +1,134 @@
+# DIST-MACOS (owner decision 2026-12-07, Option B + preview label).
+#
+# macOS preview build lane on GitHub-hosted Apple silicon (arm64). The repo is
+# public, so hosted macOS minutes on standard runners are free - this is the
+# "no new hardware, no subscription" path the owner chose for the macOS desktop
+# build question (see workstreams/release-engineering/packaging/macos-build-
+# decision.md v1.0.1).
+#
+# WHAT THIS JOB PROVES, AND ONLY THAT (owner decision item 2):
+#   * the workspace builds for aarch64-apple-darwin on Apple silicon,
+#   * the unit tests pass,
+#   * `isolith --smoke` runs its bounded headless loop and exits 0,
+#   * a preview .tar.gz bundle is produced with install notes + checksums.
+# It does NOT prove a window opened on a real Mac desktop. That gap is stated
+# by the PREVIEW qualifier carried in the artifact name, INSTALL-MACOS notes,
+# release notes, downloads.json and download.html; earning the qualifier off
+# requires the first-run evidence in issue #75, not a code change. The checker
+# (scripts/check-platform-claims.py) fails if a macOS row loses the qualifier.
+#
+# Triggers:
+#   * tag push v20xx.*  -> release cut: build the preview bundle for that tag
+#                          and attach it + checksums to the same GitHub release.
+#   * workflow_dispatch -> manual build (used by the DIST-MACOS card to produce
+#                          the first published preview artifact via
+#                          scripts/release/upload-release.sh).
+#   * pull_request      -> build only (no release upload): proves the lane on
+#                          every PR that touches it, same as the linux/windows
+#                          lanes do on their boxes.
+#
+# Signing: ad-hoc codesign only (codesign -s -), no Developer ID, no Apple
+# Developer Program, no notarization - Gatekeeper override documented.
+name: macOS preview build (arm64, GitHub-hosted Apple silicon)
+on:
+  push:
+    tags:
+      - "v20[0-9][0-9].*"
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "release version string (e.g. 2027.1.1); defaults to crate version"
+        required: false
+      publish:
+        description: "attach the bundle to the release tag of this version (true/false)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: read
+
+jobs:
+  macos-preview:
+    name: macos-preview
+    runs-on: macos-latest
+    permissions:
+      contents: write   # attach the preview bundle to the release on tag/dispatch-publish
+    steps:
+      - name: Checkout
+        # actions/checkout v4 (release line the SHA pins)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 1
+
+      - name: Report the Apple silicon host (what CI actually runs on)
+        run: |
+          uname -a
+          uname -m
+          sw_vers
+          rustc --version || true
+
+      - name: Build the editor, workbench CLI, and local PDM (release, kernel-OFF; fresh runner, deps fetched at build time)
+        run: |
+          cargo build --release -p oep-app
+          cargo build --release -p oep-shell --example workbench
+          # The editor crate's autosave / vault suites spawn a REAL oep-pdm
+          # binary resolved from target/release/oep-pdm (tests/autosave.rs
+          # panics otherwise, measured 2026-12-07 on the first macOS run).
+          cargo build --release -p oep-pdm
+
+      - name: Run the unit tests (the shipped editor crate, on Apple silicon)
+        # Scoped to -p oep-app on purpose (measured 2026-12-07 on hosted Apple
+        # silicon): a full `cargo test --workspace --lib` cannot run on macOS
+        # because oep-sandbox's seccomp tests reference Linux-only libc::SYS_*
+        # constants (seccomp is a Linux kernel feature; there is no seccomp on
+        # macOS). The full-workspace unit leg stays on the existing ubuntu CI
+        # lane. Here we run the editor crate's test suite - the crate the macOS
+        # artifact ships - on the Apple silicon runner's Metal adapter.
+        run: |
+          set -o pipefail
+          cargo test -p oep-app --tests 2>&1 | tail -30
+
+      - name: Package the macOS preview bundle (build-macos.sh runs its own --smoke)
+        run: |
+          # Version resolution: explicit dispatch input wins; on a release tag
+          # push the tag IS the version string (v2027.1.1 -> 2027.1.1); else the
+          # crate version (developer builds). This keeps the artifact name on
+          # the release train (isolith-2027.1.1-arm64-macos-preview.tar.gz),
+          # never the crate's 0.1.0.
+          if [ -n "${{ github.event.inputs.version }}" ]; then
+            OEP_VERSION="${{ github.event.inputs.version }}"
+          elif [ "${{ github.event_name }}" = "push" ] && \
+               [ -n "$GITHUB_REF_NAME" ] && [[ "$GITHUB_REF_NAME" == v20* ]]; then
+            OEP_VERSION="${GITHUB_REF_NAME#v}"
+          else
+            OEP_VERSION="$(sed -n 's/^version = \"\\(.*\\)\"/\\1/p' Cargo.toml)"
+          fi
+          echo "OEP_VERSION=$OEP_VERSION" >> "$GITHUB_ENV"
+          OEP_VERSION="$OEP_VERSION" bash packaging/macos/build-macos.sh --out dist-macos
+
+      - name: Upload the preview bundle as a build artifact
+        # actions/upload-artifact v4 (release line the SHA pins)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: isolith-${{ env.OEP_VERSION }}-arm64-macos-preview
+          path: dist-macos/
+          if-no-files-found: error
+
+      - name: Attach to the release (tag push / explicit publish)
+        if: >
+          (startsWith(github.ref, 'refs/tags/v') && github.event_name == 'push')
+          || (github.event_name == 'workflow_dispatch' && github.event.inputs.publish == 'true')
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "push" ]; then
+            REL="${GITHUB_REF_NAME}"
+          else
+            REL="v${OEP_VERSION}"
+          fi
+          echo "attaching preview bundle to release $REL"
+          gh release upload "$REL" dist-macos/* --clobber
+          echo "attached:"
+          gh release view "$REL" --json assets --jq '.assets[].name' | grep -i preview || true

@@ -1,5 +1,15 @@
 # Isolith OEP macOS install (command line only) — 2027.1
 
+> **Status (2026-12-07): superseded for desktop builds.** The program owner
+> decided the macOS desktop build question via the
+> [macOS desktop build decision](macos-build-decision.md) (v1.0.1,
+> Option B + preview label): a macOS arm64 **preview** editor is built on
+> hosted Apple-silicon CI by `packaging/macos/build-macos.sh`, published
+> unsigned/ad-hoc signed with a documented Gatekeeper override, and tracked by
+> issue #75 ("macOS preview: confirm first run"). This page remains the
+> historical record of the 2027.1.0 command-line source build; follow the
+> decision record and the download page for the shipped artifact.
+
 Status: DOCUMENTED SOURCE BUILD — **NOT TESTED on macOS in this card.**
 No dmg is produced, there is no Developer ID signing, no notarisation, and no
 Apple developer account is used. macOS delivers a command-line install only.
