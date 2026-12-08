@@ -43,7 +43,7 @@ jobs:
       - name: Install git
         run: apt-get update -qq && apt-get install -y -qq git ca-certificates
       - name: Checkout
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 1
       - name: Trust the workspace for git
@@ -93,7 +93,7 @@ jobs:
       - name: Install git
         run: apt-get update -qq && apt-get install -y -qq git ca-certificates
       - name: Checkout
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 1
       - name: Trust the workspace for git
@@ -164,7 +164,7 @@ jobs:
         # driver (bookworm installs its ICD as lvp_icd.x86_64.json).
         run: apt-get update -qq && apt-get install -y -qq git ca-certificates libvulkan1 mesa-vulkan-drivers vulkan-tools
       - name: Checkout
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 1
       - name: Trust the workspace for git
@@ -247,7 +247,7 @@ jobs:
       - name: Install git
         run: apt-get update -qq && apt-get install -y -qq git ca-certificates && python3 -m pip install --quiet pytest
       - name: Checkout
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 1
       - name: Trust the workspace for git
