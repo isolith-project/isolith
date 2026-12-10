@@ -79,4 +79,4 @@ icon = "assets/brand/logo/png/isolith-mark-1024.png"
 binary = "isolith"
 
 [dev-dependencies]
-egui_kittest = { version = "0.37", features = ["eframe"] }
+egui_kittest = { version = "0.38", features = ["eframe"] }
